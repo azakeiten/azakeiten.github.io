@@ -1,0 +1,42 @@
+/* マイページ「学びのコース」（course.js が読みこむ） */
+.cs { color: var(--text, #1f2329); }
+.cs-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 24px; margin-bottom: 18px; }
+.cs-head > div:first-child { flex: 1 1 320px; }
+.cs-h { margin: 0 0 6px; font-family: 'Shippori Mincho', serif; font-size: clamp(26px, 4vw, 34px); font-weight: 800; letter-spacing: .06em; }
+.cs-s { margin: 0; font-size: 14px; line-height: 1.85; opacity: .85; max-width: 44em; }
+.cs-total { display: flex; align-items: baseline; gap: 6px; padding: 10px 18px; border-radius: 16px; background: #fff; color: #1f2329; box-shadow: 0 2px 0 #e3dccf; }
+.cs-total b { font-family: 'Shippori Mincho', serif; font-size: 36px; color: #b5432f; } .cs-total small { font-size: 13px; font-weight: 700; }
+.cs-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.cs-c { position: relative; padding: 16px 18px 14px; border-radius: 22px; background: #fff; color: #1f2329; box-shadow: inset 0 4px 0 var(--c), 0 2px 0 #e3dccf, 0 16px 28px -22px rgba(0, 0, 0, .45); overflow: hidden; animation: cs-in .5s calc(var(--ci) * .08s) both cubic-bezier(.2, .9, .3, 1.1); }
+@keyframes cs-in { from { opacity: 0; transform: translateY(14px); } }
+.cs-top { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.cs-seal { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--c); color: #fff; font-family: 'Shippori Mincho', serif; font-weight: 800; font-size: 22px; }
+.cs-top h3 { margin: 0; font-family: 'Shippori Mincho', serif; font-size: 19px; font-weight: 800; } .cs-top p { margin: 3px 0 0; font-size: 12.5px; line-height: 1.6; color: #5f6470; }
+.cs-n { margin-left: auto; flex: none; font-family: 'DM Sans', sans-serif; font-weight: 800; font-size: 15px; color: var(--c); }
+/* 路線図のような線と駅 */
+.cs-line { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); margin: 0 0 10px; padding: 0; list-style: none; }
+.cs-line::before, .cs-line::after { content: ''; position: absolute; top: 19px; left: 10%; height: 6px; border-radius: 3px; }
+.cs-line::before { right: 10%; background: #ece7de; }
+.cs-line::after { width: calc((80%) * var(--p) / 100); background: var(--c); transition: width .8s; animation: cs-grow 1s .3s both ease-out; }
+@keyframes cs-grow { from { width: 0; } }
+.cs-line li { position: relative; z-index: 1; display: flex; justify-content: center; }
+.cs-line a { display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: inherit; text-align: center; }
+.cs-line a > span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 3px solid #d9d2c6; color: #a29a8e; font-family: 'Shippori Mincho', serif; font-weight: 800; font-size: 17px; transition: transform .2s, background .3s; }
+.cs-line a:hover > span { transform: scale(1.08); }
+.cs-line li.is-on a > span { background: var(--c); border-color: var(--c); color: #fff; animation: cs-pop .45s calc(.4s + var(--k) * .1s) both cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes cs-pop { from { transform: scale(.4); } }
+.cs-line li.is-next a > span { border-color: var(--c); color: var(--c); box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 45%, transparent); animation: cs-ping 2s ease-out infinite; }
+@keyframes cs-ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 45%, transparent); } 70%, 100% { box-shadow: 0 0 0 10px transparent; } }
+.cs-line small { font-size: 10.5px; line-height: 1.35; font-weight: 700; color: #4a4f5a; max-width: 7em; }
+.cs-go { margin: 6px 0 0; font-size: 13.5px; font-weight: 700; } .cs-go a { color: var(--c); }
+.cs-done { display: inline-block; margin-right: 8px; padding: 1px 10px; border-radius: 999px; background: var(--c); color: #fff; font-size: 12px; }
+.cs-stamp { position: absolute; right: 14px; bottom: 10px; display: grid; place-items: center; width: 70px; height: 70px; border: 4px solid var(--c); border-radius: 50%; color: var(--c); font-family: 'Shippori Mincho', serif; font-weight: 800; font-size: 20px; letter-spacing: .1em; transform: rotate(-14deg); opacity: .75; animation: cs-stamp .4s .9s both cubic-bezier(.3, 1.6, .5, 1); pointer-events: none; }
+@keyframes cs-stamp { from { transform: scale(2.2) rotate(-14deg); opacity: 0; } }
+.cs-note { margin: 14px 0 0; font-size: 12px; opacity: .7; }
+@media (max-width: 760px) { .cs-list { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .cs-line a > span { width: 38px; height: 38px; font-size: 15px; } .cs-line::before, .cs-line::after { top: 16px; } .cs-line small { font-size: 9.5px; } }
+@media (prefers-reduced-motion: reduce) { .cs *, .cs *::before, .cs *::after { animation: none !important; transition: none !important; } }
+.cs-head { padding: 16px 20px; border-radius: 22px; background: #fff; color: #1f2329; box-shadow: 0 2px 0 #e3dccf; }
+.cs-s { opacity: 1; color: #4a4f5a; } .cs-total { box-shadow: inset 0 0 0 2px #efe8dc; }
+.cs-stamp { top: 8px; bottom: auto; right: 64px; width: 60px; height: 60px; font-size: 17px; }
+@media (max-width: 560px) { .cs-stamp { top: auto; bottom: 8px; right: 12px; width: 52px; height: 52px; font-size: 14px; } }
