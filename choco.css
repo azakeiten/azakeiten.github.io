@@ -1,0 +1,46 @@
+/* あそび場「100 円のチョコ、だれがいくら？」（choco.js が読みこむ） */
+.ch { --ch-ink: #2a1f18; --ch-ac: #8a4f2a; padding: clamp(16px, 3vw, 28px); border-radius: 28px; color: var(--ch-ink); background: linear-gradient(165deg, #f8efe4, #efe0cc); box-shadow: inset 0 0 0 1px rgba(42, 31, 24, .14), 0 24px 46px -30px rgba(60, 30, 10, .5); }
+.ch button { font: inherit; cursor: pointer; color: inherit; touch-action: manipulation; }
+.ch-intro { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(16px, 3vw, 32px); align-items: center; }
+.ch-choco { position: relative; display: grid; grid-template-columns: repeat(2, 38px); gap: 4px; padding: 8px; border-radius: 8px; background: #5a3220; box-shadow: 0 0 0 6px #e8d6b8, 0 16px 26px -14px rgba(0, 0, 0, .6); transform: rotate(-8deg); animation: ch-bob 4s ease-in-out infinite; }
+.ch-choco i { height: 26px; border-radius: 4px; background: linear-gradient(145deg, #8a5236, #5e3423); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .25), inset 0 2px 0 rgba(255, 255, 255, .12); }
+.ch-choco b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(8deg); padding: 4px 10px; border-radius: 999px; background: #fff7e8; font-family: 'DM Sans', sans-serif; font-size: 20px; box-shadow: 0 4px 10px -4px rgba(0, 0, 0, .5); } .ch-choco b small { font-size: 11px; }
+@keyframes ch-bob { 50% { transform: rotate(-4deg) translateY(-4px); } }
+.ch-kicker { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--ch-ac); }
+.ch-h { margin: 2px 0 8px; font-family: 'Shippori Mincho', serif; font-size: clamp(24px, 3.6vw, 34px); font-weight: 800; letter-spacing: .03em; }
+.ch-p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.85; max-width: 44em; } .ch-p b { color: var(--ch-ac); }
+.ch-best { margin: 0 0 12px; font-size: 13px; } .ch-best b { font-size: 18px; color: var(--ch-ac); }
+.ch-go { display: inline-flex; padding: 12px 24px; border: 0; border-radius: 14px; background: var(--ch-ink); color: #fff !important; font-weight: 800; font-size: 15px; box-shadow: 0 5px 0 #000; transition: transform .15s, box-shadow .15s, opacity .2s; }
+.ch-go:active { transform: translateY(4px); box-shadow: 0 1px 0 #000; } .ch-go:disabled { opacity: .35; cursor: default; }
+.ch-ask { margin: 0 0 10px; font-weight: 800; font-size: 16px; }
+/* 板チョコの棒（4 つのかけら） */
+.ch-bar { display: flex; height: 46px; margin-bottom: 14px; padding: 4px; gap: 4px; border-radius: 10px; background: #e8d6b8; }
+.ch-pc { position: relative; flex: 0 0 calc(var(--w) * 1% - 3px); min-width: 0; border-radius: 6px; background: linear-gradient(145deg, color-mix(in srgb, var(--c) 80%, #fff), var(--c)); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .2); transition: flex-basis .35s cubic-bezier(.3, .9, .3, 1.1); overflow: hidden; }
+.ch-pc b { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-family: 'DM Sans', sans-serif; font-size: 15px; text-shadow: 0 1px 2px rgba(0, 0, 0, .4); }
+.ch-pc[style*="--w:0;"] { flex-basis: 0; } .ch-pc[style*="--w:0;"] b { display: none; }
+.ch-bar.is-break .ch-pc { animation: ch-break .6s calc(.4s + var(--k) * .12s) both cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes ch-break { from { transform: translateY(-14px) rotate(-6deg); opacity: 0; } }
+.ch-list { display: grid; gap: 8px; margin: 0 0 10px; padding: 0; list-style: none; }
+.ch-list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #fff; box-shadow: inset 4px 0 0 var(--c), 0 2px 0 #e6d6bf; }
+.ch-seal { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--c); color: #fff; font-family: 'Shippori Mincho', serif; font-weight: 800; font-size: 18px; }
+.ch-list b { display: block; font-size: 15px; } .ch-list small { font-size: 11.5px; color: #6f6156; line-height: 1.5; }
+.ch-step { display: flex; align-items: center; gap: 6px; }
+.ch-step button { width: 38px; height: 38px; border: 0; border-radius: 50%; background: #f3e8d8; font-size: 20px; font-weight: 800; box-shadow: inset 0 0 0 1px #e1cfb3; transition: transform .1s; }
+.ch-step button:active { transform: scale(.9); } .ch-step button:disabled { opacity: .3; cursor: default; }
+.ch-step output { min-width: 3.4em; text-align: center; font-family: 'DM Sans', sans-serif; font-size: 22px; font-weight: 800; } .ch-step output small { font-size: 11px; }
+.ch-left { margin: 0 0 10px; font-weight: 700; } .ch-left b { font-size: 20px; color: var(--ch-ac); } .ch-left.is-zero { color: #2f7a4a; }
+.ch-res { animation: ch-in .45s; } @keyframes ch-in { from { opacity: 0; transform: translateY(12px); } }
+.ch-rl { margin: 0 0 4px; font-size: 12px; font-weight: 800; color: #6f6156; }
+.ch-cmp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.ch-cmp li { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 's n' 's g' 's a'; column-gap: 10px; padding: 10px 12px; border-radius: 12px; background: #fff; }
+.ch-cmp .ch-seal { grid-area: s; align-self: center; } .ch-cmp b { grid-area: n; font-size: 13.5px; } .ch-cmp span:not(.ch-seal) { grid-area: g; font-size: 12px; color: #6f6156; } .ch-cmp strong { grid-area: a; font-family: 'DM Sans', sans-serif; font-size: 18px; color: var(--c); }
+.ch-score { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; padding: 12px 14px; border-radius: 14px; background: #fff; }
+.ch-sseal { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--ch-ac); color: #fff; font-family: 'Shippori Mincho', serif; font-size: 24px; font-weight: 800; }
+.ch-score p { margin: 0; font-weight: 700; } .ch-score b { display: block; font-family: 'Shippori Mincho', serif; font-size: 22px; color: var(--ch-ac); } .ch-score em { margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: #b5432f; color: #fff; font-style: normal; font-size: 12px; } .ch-score small { margin-left: 8px; font-size: 12px; color: #6f6156; }
+.ch-tip { margin: 0 0 10px; font-size: 13.5px; font-weight: 700; }
+.ch-fact, .ch-fair { margin-bottom: 10px; padding: 12px 14px; border-radius: 14px; background: #fff; font-size: 13.5px; line-height: 1.85; } .ch-fact p, .ch-fair p { margin: 0; } .ch-fact b { color: #5c8a3a; }
+.ch-fair { display: flex; gap: 10px; box-shadow: inset 0 0 0 2px #5c8a3a; } .ch-fair > span { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #5c8a3a; color: #fff; font-family: 'Shippori Mincho', serif; font-weight: 800; } .ch-fair b { display: block; font-size: 15px; }
+.ch-note { margin: 0 0 14px; font-size: 12px; color: #6f6156; }
+.ch-res .lt { text-align: left; }
+@media (max-width: 560px) { .ch-intro { grid-template-columns: 1fr; } .ch-choco { justify-self: start; margin: 8px 0 0 8px; } .ch-list li { grid-template-columns: auto minmax(0, 1fr); } .ch-step { grid-column: 1 / -1; justify-content: flex-end; } .ch-cmp { grid-template-columns: 1fr; } .ch-pc b { font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .ch *, .ch *::before, .ch *::after { animation: none !important; transition: none !important; } }
