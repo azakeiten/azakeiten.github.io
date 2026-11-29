@@ -8,7 +8,7 @@
 (function () {
   const box = document.querySelector('[data-trophy]');
   if (!box) return;
-  if (!document.querySelector('link[href^="trophy.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'trophy.css?v=20261130b'; document.head.appendChild(l); }
+  if (!document.querySelector('link[href^="trophy.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'trophy.css?v=20261130c'; document.head.appendChild(l); }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* [棚, id, 一字, 名前, 記録のキー, 単位, 配列の長さで数える] */
   const T = [
@@ -77,7 +77,8 @@
     ['lab','danryoku','弾','値上げしたら、売上は？','azakei_danryoku','/ 8',0],
     ['lab','kibo','規','どの工場でつくる？','azakei_kibo','/ 5',0],
     ['lab','cf','募','クラウドファンディング','azakei_cf','円',0],
-    ['lab','saimu','債','まちの借金 10 年','azakei_saimu','点',0]
+    ['lab','saimu','債','まちの借金 10 年','azakei_saimu','点',0],
+    ['lab','butsuryu','配','荷物はふえる、運転手はへる','azakei_butsuryu','点',0]
   ];
   const raw = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const arr = k => { try { const v = JSON.parse(raw(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
