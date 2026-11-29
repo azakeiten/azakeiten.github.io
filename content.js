@@ -9,7 +9,7 @@ window.AZAKEI = {
 
   /* ---- トップ「新しく、遊べるもの」（新しい順。date はその遊びを公開した日） ---- */
   newPlay: [
-    { date: '2026-11-29', seal: '路', tone: 'green', href: 'mypage.html#course', eyebrow: 'わたしの記録', title: '学びのコース', text: 'お店・買い物・社会のしくみ・市場。5 つの遊びをつないだ 4 つのコースで、修了のハンコを集めよう。' },
+    { date: '2026-11-29', seal: '路', tone: 'green', href: 'mypage.html#course', eyebrow: 'わたしの記録', title: '学びのコース', text: 'お店・買い物・社会・市場・暮らし。5 つの遊びをつないだ 5 つのコースで、修了のハンコを集めよう。' },
     { date: '2026-11-29', seal: '募', tone: 'shu', href: 'sim.html#cf', eyebrow: '経済ラボ', title: 'クラウドファンディングで集めよう', text: '目標 12 万円。ステッカー・T シャツ・記念プレートをいくらにする？ 60 人の応援者から集めよう。' },
     { date: '2026-11-29', seal: '誘', tone: 'dark', href: 'quiz.html#incen', eyebrow: 'あそび場', title: 'ルールで、みんなは動く？', text: '放置自転車を届けたら 100 円。いいルールに見えて、思わぬことが起きるかも。4 つのこまりごとに挑戦。' },
     { date: '2026-11-29', seal: '規', tone: 'gold', href: 'sim.html#kibo', eyebrow: '経済ラボ', title: 'どの工場でつくる？', text: '100 個と 5 万個、いちばん安くつくれる工場は同じ？ 固定費と変動費で、規模の経済を体験しよう。' },

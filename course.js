@@ -5,8 +5,9 @@
    ・記録はこのブラウザの中だけ（localStorage を読むだけで、書きかえない）。見た目は course.css
    ================================================================ */
 (function () {
-  const box = document.querySelector('[data-course]');
-  if (!box) return;
+  // マイページは [data-course]（路線図つきの全部）、トップは [data-course-mini]（コンパクトな帯）
+  const box = document.querySelector('[data-course]'), mini = document.querySelector('[data-course-mini]');
+  if (!box && !mini) return;
   const ver = (document.currentScript && document.currentScript.src.split('v=')[1]) || '1';
   if (!document.querySelector('link[href^="course.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'course.css?v=' + ver; document.head.appendChild(l); }
   // [棚, id, 印, 名前, 記録のキー, ページ]
@@ -30,15 +31,22 @@
     seri: ['lab', 'seri', '競', 'せりの会場', 'azakei_seri_best', 'sim.html#seri'],
     infl: ['lab', 'infl', '昇', 'インフレのタイムマシン', 'azakei_infl_best', 'sim.html#infl'],
     fx: ['lab', 'fx', '為', '円高・円安の両替所', 'azakei_fx_best', 'sim.html#fx'],
-    ginko: ['lab', 'ginko', '銀', '銀行のふしぎ', 'azakei_bank_best', 'sim.html#ginko']
+    ginko: ['lab', 'ginko', '銀', '銀行のふしぎ', 'azakei_bank_best', 'sim.html#ginko'],
+    okozukai: ['lab', 'okozukai', '遣', 'おこづかいチャレンジ', 'azakei_ozk_master', 'sim.html#okozukai'],
+    kyuyo: ['play', 'kyuyo', '給', 'はじめての給料明細', 'azakei_kyuyo', 'quiz.html#kyuyo'],
+    zeidan: ['play', 'zeidan', '段', '税の階段', 'azakei_zeidan_best', 'quiz.html#zeidan'],
+    hoken: ['lab', 'hoken', '備', 'みんなで備える箱', 'azakei_hoken', 'sim.html#hoken'],
+    nenkin: ['play', 'nenkin', '支', '胴上げから肩車へ', 'azakei_nenkin_best', 'quiz.html#nenkin']
   };
-  // [印, コース名, ひとこと, 色, 駅の順]
+  // [印, コース名, ひとこと, 色, 駅の順, 修了したときのお札マンのひとこと（labtalk.js の course_* と同じ文。声は voice/vv）]
   const C = [
-    ['店', 'お店をひらくコース', '値段・費用・ライバル・お金の集め方。お店の社長になったつもりで。', '#c8642c', ['shop', 'kibo', 'danryoku', 'nesage', 'cf']],
-    ['買', 'かしこい買い物コース', '値札のしかけ、止めどき、見えないねだん、後払い、あやしい話。', '#2f7a6a', ['nefuda', 'sara', 'kikai', 'atobarai', 'sagi']],
-    ['社', '社会のしくみコース', 'お金のめぐり、国の予算、みんなのもの、ルールと人の動き。', '#5a4fb0', ['meguri', 'budget', 'koen', 'kawa', 'incen']],
-    ['市', 'お金と市場コース', '値段が決まるしくみ、せり、物価、為替、そして銀行。', '#a8432f', ['market', 'seri', 'infl', 'fx', 'ginko']]
+    ['店', 'お店をひらくコース', '値段・費用・ライバル・お金の集め方。お店の社長になったつもりで。', '#c8642c', ['shop', 'kibo', 'danryoku', 'nesage', 'cf'], 'お店をひらくコース、修了！ 値段も費用もライバルも、社長の目で見られるようになったね。'],
+    ['買', 'かしこい買い物コース', '値札のしかけ、止めどき、見えないねだん、後払い、あやしい話。', '#2f7a6a', ['nefuda', 'sara', 'kikai', 'atobarai', 'sagi'], 'かしこい買い物コース、修了！ 値札のしかけにも、うまい話にも、もうだまされないね。'],
+    ['社', '社会のしくみコース', 'お金のめぐり、国の予算、みんなのもの、ルールと人の動き。', '#5a4fb0', ['meguri', 'budget', 'koen', 'kawa', 'incen'], '社会のしくみコース、修了！ お金とルールで町がどう動くか、見えてきたね。'],
+    ['市', 'お金と市場コース', '値段が決まるしくみ、せり、物価、為替、そして銀行。', '#a8432f', ['market', 'seri', 'infl', 'fx', 'ginko'], 'お金と市場コース、修了！ 値段の決まり方から銀行まで、市場のことならまかせてね。'],
+    ['暮', '暮らしとお金コース', 'おこづかい、給料と税金、みんなで備える保険、そして年金。', '#3f6fa0', ['okozukai', 'kyuyo', 'zeidan', 'hoken', 'nenkin'], '暮らしとお金コース、修了！ おこづかいから年金まで、一生のお金の地図ができたね。']
   ];
+  const ALL = 'ぜんぶのコースを修了！ 町のお金のことなら、もうなんでも話せるね。';
   const arr = k => { try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
   const tried = { play: arr('azakei_play_tried'), lab: arr('azakei_lab_tried') };
   const has = k => { try { return localStorage.getItem(k) !== null; } catch (e) { return false; } };
@@ -46,7 +54,22 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const res = C.map(c => ({ c, d: c[4].map(done) }));
   const full = res.filter(r => r.d.every(Boolean)).length;
-  box.innerHTML = `<div class="cs-head"><div><h2 class="cs-h">学びのコース</h2><p class="cs-s">あそび場と経済ラボの遊びを、テーマごとに 5 つずつつなぎました。遊ぶと駅に印がつき、5 つそろうと修了のハンコ。どのコースから始めてもだいじょうぶです。</p></div>
+  // トップの帯：コースごとに、印・名前・進み具合だけ
+  if (mini) {
+    mini.innerHTML = `<div class="csm-head"><p class="csm-h"><span aria-hidden="true">路</span>学びのコース</p><p class="csm-s">5 つの遊びをつないだ ${C.length} つのコース。${full ? `${full} コース修了しています。` : '遊ぶと駅に印がつきます。'}</p><a class="csm-all" href="mypage.html#course">コースを見る →</a></div>
+      <ul class="csm-list">${res.map(({ c, d }, ci) => { const n = d.filter(Boolean).length; return `<li style="--c:${c[3]};--ci:${ci}"><a href="mypage.html#course"><span class="csm-seal" aria-hidden="true">${c[0]}</span><b>${c[1]}</b><span class="csm-dots" aria-label="${n} / 5">${d.map(x => `<i class="${x ? 'is-on' : ''}"></i>`).join('')}</span>${n === d.length ? '<em>修了</em>' : ''}</a></li>`; }).join('')}</ul>`;
+  }
+  if (!box) return;
+  const talk = text => `<div class="cs-talk"><span class="cs-face" aria-hidden="true">札</span><p>${esc(text)}</p><button type="button" class="cs-say" data-say="${esc(text)}">声で聞く</button></div>`;
+  box.addEventListener('click', async e => {
+    const b = e.target.closest('[data-say]'); if (!b) return;
+    const go = () => window.AZAKEI_TALK && window.AZAKEI_TALK.say;
+    if (!go()) { b.textContent = '声を出せませんでした'; return; }
+    b.textContent = '再生中…'; b.classList.add('is-on');
+    try { await window.AZAKEI_TALK.say(b.dataset.say); b.textContent = 'もう一度聞く'; } catch (er) { b.textContent = '声を出せませんでした'; }
+    b.classList.remove('is-on');
+  });
+  box.innerHTML =`<div class="cs-head"><div><h2 class="cs-h">学びのコース</h2><p class="cs-s">あそび場と経済ラボの遊びを、テーマごとに 5 つずつつなぎました。遊ぶと駅に印がつき、5 つそろうと修了のハンコ。どのコースから始めてもだいじょうぶです。</p></div>
       <div class="cs-total"><b>${full}</b><small>/ ${C.length} コース修了</small></div></div>
     <div class="cs-list">${res.map(({ c, d }, ci) => {
       const n = d.filter(Boolean).length, all = n === d.length, next = c[4].find((id, k) => !d[k]);
@@ -54,8 +77,9 @@
         <div class="cs-top"><span class="cs-seal" aria-hidden="true">${c[0]}</span><div><h3>${c[1]}</h3><p>${c[2]}</p></div><span class="cs-n">${n} / ${d.length}</span></div>
         <ol class="cs-line" style="--p:${(n / d.length * 100).toFixed(0)}">${c[4].map((id, k) => `<li class="${d[k] ? 'is-on' : ''}${id === next ? ' is-next' : ''}" style="--k:${k}"><a href="${S[id][5]}"><span aria-hidden="true">${S[id][2]}</span><small>${esc(S[id][3])}</small></a></li>`).join('')}</ol>
         <p class="cs-go">${all ? '<span class="cs-done">修了</span>このコースは、ぜんぶ遊びました。' : `<a href="${S[next][5]}">次は「${esc(S[next][3])}」 →</a>`}</p>
-        ${all ? '<span class="cs-stamp" aria-hidden="true">修了</span>' : ''}
+        ${all ? talk(c[5]) + '<span class="cs-stamp" aria-hidden="true">修了</span>' : ''}
       </article>`;
     }).join('')}</div>
+    ${full === C.length ? `<div class="cs-allfin"><span class="cs-medal" aria-hidden="true">極</span><div><b>全コース修了</b>${talk(ALL)}</div></div>` : ''}
     <p class="cs-note">印は、自己ベストなどの記録があるか、遊びのボタンを押したときにつきます。記録はこのブラウザの中だけにあります。</p>`;
 })();

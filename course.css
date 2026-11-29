@@ -40,3 +40,34 @@
 .cs-s { opacity: 1; color: #4a4f5a; } .cs-total { box-shadow: inset 0 0 0 2px #efe8dc; }
 .cs-stamp { top: 8px; bottom: auto; right: 64px; width: 60px; height: 60px; font-size: 17px; }
 @media (max-width: 560px) { .cs-stamp { top: auto; bottom: 8px; right: 12px; width: 52px; height: 52px; font-size: 14px; } }
+/* 修了したときのお札マンのひとこと */
+.cs-talk { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, var(--c, #b5432f) 9%, #fff); animation: cs-in .5s 1s both; }
+.cs-face { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #2f6b3a; color: #fff; font-family: 'Shippori Mincho', serif; font-weight: 800; box-shadow: 0 0 0 2px #e8c860; }
+.cs-talk p { margin: 0; flex: 1; font-size: 13px; line-height: 1.65; font-weight: 700; }
+.cs-say { flex: none; padding: 6px 12px; border: 0; border-radius: 999px; background: #2f6b3a; color: #fff; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
+.cs-say.is-on { background: #b5432f; }
+.cs-c.is-full .cs-top { padding-right: 64px; }
+.cs-allfin { display: flex; align-items: center; gap: 16px; margin-top: 16px; padding: 18px 20px; border-radius: 22px; background: linear-gradient(120deg, #fff7df, #fff); color: #1f2329; box-shadow: 0 0 0 3px #e8c860, 0 18px 30px -20px rgba(0, 0, 0, .5); animation: cs-in .6s 1.2s both; }
+.cs-allfin > div { flex: 1; } .cs-allfin b { font-family: 'Shippori Mincho', serif; font-size: 22px; letter-spacing: .1em; color: #a5701a; }
+.cs-allfin .cs-talk { --c: #e8c860; }
+.cs-medal { flex: none; display: grid; place-items: center; width: 70px; height: 70px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe8a3, #e2a93a 65%, #b07a1a); color: #6b4a0e; font-family: 'Shippori Mincho', serif; font-weight: 800; font-size: 32px; box-shadow: 0 6px 14px -4px rgba(90, 60, 0, .6); animation: cs-pop .6s 1.4s both cubic-bezier(.3, 1.6, .5, 1); }
+@media (max-width: 560px) { .cs-stamp { top: 6px; bottom: auto; right: 6px; width: 46px; height: 46px; font-size: 12px; } .cs-c.is-full .cs-top { padding-right: 34px; } .cs-talk { flex-wrap: wrap; } .cs-allfin { flex-direction: column; text-align: center; } }
+/* トップの帯（data-course-mini） */
+.csm { color: var(--color-text, inherit); }
+.csm-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 12px; color: var(--color-text, inherit); }
+.csm-h { margin: 0; display: flex; align-items: center; gap: 8px; font-family: 'Shippori Mincho', serif; font-size: clamp(22px, 3vw, 28px); font-weight: 800; letter-spacing: .06em; }
+.csm-h span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: #b5432f; color: #fff; font-size: 16px; }
+.csm-s { margin: 0; font-size: 13.5px; opacity: .8; } .csm-all { margin-left: auto; font-size: 13.5px; font-weight: 800; color: inherit; }
+.csm-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.csm-list a { position: relative; display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 12px 12px 10px; border-radius: 16px; background: #fff; color: #1f2329; text-decoration: none; box-shadow: inset 0 3px 0 var(--c), 0 2px 0 #e3dccf; transition: transform .2s; animation: cs-in .45s calc(var(--ci) * .07s) both; }
+.csm-list a:hover { transform: translateY(-3px); }
+.csm-seal { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--c); color: #fff; font-family: 'Shippori Mincho', serif; font-weight: 800; }
+.csm-list b { font-size: 13.5px; line-height: 1.4; }
+.csm-dots { display: flex; gap: 4px; margin-top: auto; } .csm-dots i { flex: 1; height: 6px; border-radius: 3px; background: #ece7de; } .csm-dots i.is-on { background: var(--c); }
+.csm-list em { position: absolute; top: 10px; right: 10px; padding: 1px 8px; border: 2px solid var(--c); border-radius: 999px; color: var(--c); font-style: normal; font-size: 11px; font-weight: 800; transform: rotate(-8deg); }
+@media (max-width: 900px) { .csm-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .csm-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .csm-all { margin-left: 0; } }
+.csm-wrap { margin-top: 28px; }
+.cs-c.is-full .cs-n { display: none; } .cs-c.is-full .cs-top { padding-right: 60px; }
+.cs-stamp { top: 8px; right: 12px; }
+@media (max-width: 560px) { .cs-stamp { top: 6px; right: 6px; } .cs-c.is-full .cs-top { padding-right: 44px; } }
