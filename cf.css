@@ -1,0 +1,63 @@
+/* 経済ラボ「クラウドファンディングで集めよう」（cf.js が読みこむ） */
+.cf { --cf-ink: #22252c; --cf-ac: #d2553b; --cf-ok: #2f7a4a; padding: clamp(16px, 3vw, 28px); border-radius: 28px; color: var(--cf-ink); background: linear-gradient(165deg, #fbf3ee, #f1e5dc); box-shadow: inset 0 0 0 1px rgba(34, 37, 44, .14), 0 24px 46px -30px rgba(60, 25, 10, .5); }
+.cf button { font: inherit; cursor: pointer; color: inherit; touch-action: manipulation; }
+.cf-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(14px, 3vw, 28px); align-items: center; margin-bottom: 14px; }
+.cf-art { position: relative; display: grid; grid-template-columns: repeat(2, 34px); gap: 4px; padding: 10px; border-radius: 14px; background: #fff; box-shadow: 0 10px 18px -12px rgba(0, 0, 0, .4); transform: rotate(-5deg); }
+.cf-art span { position: absolute; inset: 0; display: grid; place-items: center; font-family: 'Shippori Mincho', serif; font-weight: 800; font-size: 26px; color: #fff; text-shadow: 0 2px 4px rgba(0, 0, 0, .3); z-index: 1; }
+.cf-art i { width: 34px; height: 34px; border-radius: 6px; background: #e0a33a; animation: cf-tile 3s ease-in-out infinite; } .cf-art i:nth-of-type(2) { background: #2f7a8a; animation-delay: -.75s; } .cf-art i:nth-of-type(3) { background: #7a4fb0; animation-delay: -1.5s; } .cf-art i:nth-of-type(4) { background: var(--cf-ac); animation-delay: -2.25s; }
+@keyframes cf-tile { 0%, 100% { transform: scale(1); } 50% { transform: scale(.85); } }
+.cf-kicker { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--cf-ac); }
+.cf-h { margin: 2px 0 8px; font-family: 'Shippori Mincho', serif; font-size: clamp(22px, 3.4vw, 30px); font-weight: 800; }
+.cf-p { margin: 0 0 8px; font-size: 14.5px; line-height: 1.85; max-width: 44em; } .cf-p b { color: var(--cf-ac); }
+.cf-best { margin: 0; font-size: 13px; } .cf-best b { font-size: 17px; color: var(--cf-ac); }
+.cf-rts { display: grid; gap: 10px; margin-bottom: 14px; }
+.cf-rt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: #fff; box-shadow: 0 2px 0 #eadbd0; }
+.cf-ri { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--c); color: #fff; font-family: 'Shippori Mincho', serif; font-weight: 800; font-size: 20px; }
+.cf-rt b { display: block; font-size: 15px; } .cf-rt small { font-size: 11.5px; color: #7a6f66; }
+.cf-ps { display: flex; gap: 6px; }
+.cf-ps button { min-width: 68px; padding: 8px 8px; border: 0; border-radius: 10px; background: #f5ede7; font-weight: 800; font-size: 14px; box-shadow: inset 0 0 0 1px #e3d3c6; transition: background .15s, color .15s, transform .15s; }
+.cf-ps button small { font-size: 10px; margin-left: 1px; }
+.cf-ps button[aria-checked="true"] { background: var(--c); color: #fff; box-shadow: none; transform: translateY(-2px); }
+.cf-go { display: inline-flex; padding: 13px 26px; border: 0; border-radius: 14px; background: var(--cf-ink); color: #fff !important; font-weight: 800; font-size: 15px; box-shadow: 0 5px 0 #000; transition: transform .15s, box-shadow .15s; }
+.cf-go:active { transform: translateY(4px); box-shadow: 0 1px 0 #000; }
+.cf-goal { padding: 14px 16px; border-radius: 16px; background: #fff; box-shadow: 0 2px 0 #eadbd0; transition: box-shadow .4s; }
+.cf-goal p { display: flex; align-items: baseline; gap: 10px; margin: 0 0 8px; } .cf-goal span { font-size: 12px; font-weight: 800; } .cf-goal b { font-family: 'DM Sans', sans-serif; font-size: clamp(26px, 4vw, 34px); } .cf-goal small { margin-left: auto; font-size: 12px; color: #7a6f66; }
+.cf-bar { position: relative; height: 16px; border-radius: 8px; background: #f3ebe4; }
+.cf-bar i { display: block; height: 100%; width: 0; border-radius: 8px; background: linear-gradient(90deg, #f0a37a, var(--cf-ac)); transition: width .15s; }
+.cf-gl { position: absolute; left: calc(100% / 1.6); top: -6px; bottom: -6px; width: 2px; background: var(--cf-ink); font-style: normal; }
+.cf-gl::after { content: '目標'; position: absolute; top: -16px; left: -10px; font-size: 10px; font-weight: 800; }
+.cf-goal.is-hit { box-shadow: 0 0 0 3px var(--cf-ok), 0 2px 0 #eadbd0; } .cf-goal.is-hit .cf-bar i { background: linear-gradient(90deg, #7cc28f, var(--cf-ok)); } .cf-goal.is-hit b { color: var(--cf-ok); }
+.cf-crowd { display: grid; grid-template-columns: repeat(15, 1fr); gap: 6px 4px; margin: 14px 0 10px; padding: 12px; border-radius: 16px; background: rgba(255, 255, 255, .6); }
+.cf-man { position: relative; justify-self: center; width: 16px; height: 24px; opacity: .35; transition: opacity .25s, transform .25s; }
+.cf-man::before { content: ''; position: absolute; top: 0; left: 4px; width: 8px; height: 8px; border-radius: 50%; background: #4a4f58; }
+.cf-man::after { content: ''; position: absolute; bottom: 0; left: 1px; width: 14px; height: 14px; border-radius: 7px 7px 3px 3px; background: #b9b2aa; }
+.cf-man.is-t1::before { box-shadow: 0 0 0 2px #fff, 0 0 0 3px #e0a33a; } .cf-man.is-t2::before { box-shadow: 0 0 0 2px #fff, 0 0 0 3px #7a4fb0; }
+.cf-man.is-r0, .cf-man.is-r1, .cf-man.is-r2 { opacity: 1; animation: cf-hop .4s cubic-bezier(.3, 1.6, .5, 1); }
+.cf-man.is-r0::after { background: #e0a33a; } .cf-man.is-r1::after { background: #2f7a8a; } .cf-man.is-r2::after { background: #7a4fb0; }
+.cf-man.is-no { opacity: .2; transform: translateY(4px); }
+@keyframes cf-hop { 40% { transform: translateY(-8px); } }
+.cf-cnt { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.cf-cnt li { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: #fff; font-size: 12px; font-weight: 700; }
+.cf-cnt span { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--c, #9aa0a8); color: #fff; font-size: 11px; font-family: 'Shippori Mincho', serif; } .cf-cnt b { font-family: 'DM Sans', sans-serif; font-size: 14px; }
+.cf-msg { margin: 10px 0 0; font-size: 13px; font-weight: 700; color: var(--cf-ok); min-height: 1.4em; }
+.cf-res { margin-top: 12px; padding: 16px; border-radius: 18px; background: #fff; font-size: 14px; line-height: 1.75; animation: cf-in .45s cubic-bezier(.2, .9, .3, 1.1); }
+@keyframes cf-in { from { opacity: 0; transform: translateY(14px); } }
+.cf-rh { margin: 0 0 10px; font-family: 'Shippori Mincho', serif; font-size: 24px; font-weight: 800; } .cf-res.is-hit .cf-rh { color: var(--cf-ok); } .cf-res.is-miss .cf-rh { color: var(--cf-ac); }
+.cf-math { display: grid; gap: 4px; max-width: 360px; margin-bottom: 10px; } .cf-math p { display: flex; justify-content: space-between; margin: 0; padding: 4px 0; border-bottom: 1px dashed #e3d3c6; font-size: 13.5px; } .cf-math b { font-family: 'DM Sans', sans-serif; } .cf-math .is-sum { border: 0; font-weight: 800; } .cf-math .is-sum b { font-size: 20px; color: var(--cf-ac); }
+.cf-res.is-hit .cf-math .is-sum b { color: var(--cf-ok); }
+.cf-zero { padding: 8px 12px; border-left: 4px solid var(--cf-ac); border-radius: 6px; background: #fdf0ec; font-size: 13px; }
+.cf-l { margin: 12px 0 6px; font-size: 12px; font-weight: 800; letter-spacing: .1em; color: var(--cf-ac); }
+.cf-tbl { width: 100%; max-width: 420px; border-collapse: separate; border-spacing: 4px; font-size: 13px; }
+.cf-tbl th { font-weight: 800; text-align: center; } .cf-tbl tbody th { text-align: left; } .cf-tbl th small { display: block; font-size: 10px; color: #7a6f66; font-weight: 600; }
+.cf-tbl td { text-align: center; padding: 6px 0; border-radius: 8px; background: #f5efea; color: #a99d92; font-family: 'DM Sans', sans-serif; font-weight: 800; }
+.cf-tbl td.is-on { background: var(--c); color: #fff; }
+.cf-tip { margin: 10px 0; padding: 10px 12px; border-radius: 10px; background: #f8f3ee; }
+.cf-bt { margin: 0 0 10px; font-size: 12.5px; color: #7a6f66; } .cf-bt em { padding: 2px 10px; border-radius: 999px; background: var(--cf-ac); color: #fff; font-style: normal; font-weight: 800; }
+.cf-sum { display: flex; gap: 10px; margin: 0 0 14px; padding: 12px 14px; border-radius: 14px; background: #f8f3ee; font-size: 13.5px; line-height: 1.8; }
+.cf-sum > span { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--cf-ink); color: #fff; font-family: 'Shippori Mincho', serif; font-weight: 800; }
+.cf-sum p { margin: 0; } .cf-sum b { display: block; font-size: 15px; }
+@media (max-width: 640px) { .cf-rt { grid-template-columns: auto minmax(0, 1fr); } .cf-ps { grid-column: 1 / -1; } .cf-ps button { flex: 1; min-width: 0; } .cf-crowd { grid-template-columns: repeat(10, 1fr); } .cf-head { grid-template-columns: 1fr; } .cf-art { justify-self: start; } }
+@media (prefers-reduced-motion: reduce) { .cf *, .cf *::before, .cf *::after { animation: none !important; transition: none !important; } }
+.cf-gl::after { white-space: nowrap; }
+.cf-goal p { flex-wrap: wrap; } .cf-goal b { white-space: nowrap; }
+@media (max-width: 640px) { .cf-goal b { font-size: 26px; } .cf-goal small { margin-left: 0; width: 100%; } }
