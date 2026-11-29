@@ -67,3 +67,4 @@
 @media (max-width: 720px) { .sg-wrap { grid-template-columns: 1fr; } .sg-phone { max-width: 360px; width: 100%; margin: 0 auto; } }
 @media (max-width: 560px) { .sg-intro { grid-template-columns: 1fr; } .sg-mini { width: 60px; height: 108px; } .sg-rules { grid-template-columns: 1fr; } .sg-chat { min-height: 200px; } }
 @media (prefers-reduced-motion: reduce) { .sg *, .sg *::before, .sg *::after { animation: none !important; transition: none !important; } }
+.sg-rules a { display: inline-block; margin-top: 2px; color: var(--sg-red); font-weight: 700; }

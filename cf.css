@@ -61,3 +61,4 @@
 .cf-gl::after { white-space: nowrap; }
 .cf-goal p { flex-wrap: wrap; } .cf-goal b { white-space: nowrap; }
 @media (max-width: 640px) { .cf-goal b { font-size: 26px; } .cf-goal small { margin-left: 0; width: 100%; } }
+.cf-sum a { display: inline-block; margin-top: 4px; color: var(--cf-ac); font-weight: 700; }

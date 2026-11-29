@@ -90,7 +90,7 @@
       <p class="dr-title">${TITLE[ti][1]}${ok > prev && prev ? '<em>自己ベスト更新</em>' : prev && ok <= prev ? `<small>自己ベスト ${prev} 問</small>` : ''}</p>
       <div class="dr-axis"><p class="dr-al"><span>代わりがない・欠かせない<small>値上げしても減りにくい</small></span><span>代わりがある・なくても困らない<small>値上げすると減りやすい</small></span></p>
         <div class="dr-bar"><span class="dr-mid" aria-hidden="true">売上が増える ｜ 減る</span>${IT.slice().sort((a, b) => a[4] - b[4]).map((q, k) => `<span class="dr-pin ${q[4] < 1 ? 'is-up' : 'is-down'}" style="--x:${pos(q[4]).toFixed(1)};--d:${k};--row:${k % 4}"><i aria-hidden="true">${q[1]}</i><small>${q[0]}</small></span>`).join('')}</div></div>
-      <div class="dr-sum"><span aria-hidden="true">弾</span><p><b>価格弾力性</b>値段が変わったとき、買う量がどれだけ変わるか。代わりがあるもの、なくても困らないものは大きく、生活に欠かせないものは小さい。お店や国が値段や税を決めるときに、大事な考え方です。<a href="glossary.html#supply-demand">需要と供給へ</a></p></div>
+      <div class="dr-sum"><span aria-hidden="true">弾</span><p><b>価格弾力性</b>値段が変わったとき、買う量がどれだけ変わるか。代わりがあるもの、なくても困らないものは大きく、生活に欠かせないものは小さい。お店や国が値段や税を決めるときに、大事な考え方です。<a href="glossary.html#price-elasticity">用語辞典へ</a></p></div>
       <button type="button" class="dr-go" data-a="start">もう一度、別の順番で</button></div>`;
     window.AZAKEI_TALK && window.AZAKEI_TALK(box.querySelector('.dr-end'), 'danryoku', ti, TITLE.length);
   };

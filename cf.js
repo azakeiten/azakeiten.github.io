@@ -73,7 +73,7 @@
       <p class="cf-l">だれが、どのリターンを選んだ？</p>${tbl}
       <p class="cf-tip">${tip}</p>
       <p class="cf-bt">${isBest && prev ? '<em>自己ベスト更新</em>' : prev ? `自己ベスト ${yen(prev)}` : ''}</p>
-      <div class="cf-sum"><span aria-hidden="true">段</span><p><b>値段の段階で、いろいろな人から</b>払ってもいい額は人によってちがう。安いリターンと高いリターンを用意すると、それぞれの人が選べて、全体で多く集まる（価格差別）。原価との差も忘れずに。</p></div>
+      <div class="cf-sum"><span aria-hidden="true">段</span><p><b>値段の段階で、いろいろな人から</b>払ってもいい額は人によってちがう。安いリターンと高いリターンを用意すると、それぞれの人が選べて、全体で多く集まる（価格差別）。原価との差も忘れずに。<a href="glossary.html#crowdfunding">クラウドファンディング（用語辞典）</a></p></div>
       <button type="button" class="cf-go" data-a="again">値段を変えて、もう一度</button></div>`);
     const tier = !hit ? 'low' : keep >= 105000 ? 'top' : 'mid';
     window.AZAKEI_TALK && window.AZAKEI_TALK(box.querySelector('.cf-res'), 'cf', tier);

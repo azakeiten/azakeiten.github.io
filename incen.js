@@ -86,7 +86,7 @@
       <p class="ic-big"><b>${ok}</b> / ${P.length} 問</p>
       <p class="ic-title">${TITLE[ti][1]}${ok > prev && prev ? '<em>自己ベスト更新</em>' : prev && ok <= prev ? `<small>自己ベスト ${prev} 問</small>` : ''}</p>
       <div class="ic-sumgrid">
-        <div><span aria-hidden="true">誘</span><p><b>インセンティブ</b>ごほうびや罰（インセンティブ）が変わると、人の動きが変わる。ルールをつくるときは「人はどう動くか」を考える。</p></div>
+        <div><span aria-hidden="true">誘</span><p><b>インセンティブ</b>ごほうびや罰（インセンティブ）が変わると、人の動きが変わる。ルールをつくるときは「人はどう動くか」を考える。<a href="glossary.html#incentive">用語辞典へ</a></p></div>
         <div><span aria-hidden="true">逆</span><p><b>思わぬ動き</b>ごほうびをつける場所をまちがえたり、罰金が「ゆるし」になったりすると、こまりごとがかえって増えることがある。</p></div>
         <div><span aria-hidden="true">押</span><p><b>そっと背中を押す</b>お知らせや、置き場所をつくるなど、選びやすくするしかけで動く人も多い。</p></div>
       </div>

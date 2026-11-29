@@ -122,7 +122,7 @@
       <p class="sg-title">${TITLE[ti][1]}${ok > prev && prev ? '<em>自己ベスト更新</em>' : prev && ok <= prev ? `<small>自己ベスト ${prev} 通</small>` : ''}</p>
       <div class="sg-rules">
         <div><span aria-hidden="true">止</span><p><b>「もうかる」「当たった」「急いで」は、立ち止まる</b>うまい話や、こわがらせる話は、考える時間をうばうためのことばです。</p></div>
-        <div><span aria-hidden="true">押</span><p><b>メッセージのリンクは押さない</b>確かめたいときは、自分で知っている公式アプリやサイトから。</p></div>
+        <div><span aria-hidden="true">押</span><p><b>メッセージのリンクは押さない</b>確かめたいときは、自分で知っている公式アプリやサイトから。<a href="glossary.html#phishing">フィッシング詐欺（用語辞典）</a></p></div>
         <div><span aria-hidden="true">守</span><p><b>パスワード・身分証・カードの番号は送らない</b>先にお金を払わせる話も、ことわってだいじょうぶ。</p></div>
         <div><span aria-hidden="true">話</span><p><b>こまったら、ひとりで決めない</b>家の人や先生に相談を。消費者ホットライン <b>188</b>、警察の相談は <b>#9110</b>。</p></div>
       </div>

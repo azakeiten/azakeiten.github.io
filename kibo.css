@@ -72,3 +72,4 @@
 @media (prefers-reduced-motion: reduce) { .kb *, .kb *::before, .kb *::after { animation: none !important; transition: none !important; } .kb-ln { stroke-dashoffset: 0; } }
 .kb-rb { position: relative; }
 .kb-row.is-over .kb-rb::after { content: '≈ 省略'; position: absolute; right: 10%; top: 50%; transform: translateY(-50%); padding: 0 6px; border-radius: 4px; background: #fff; font-size: 9.5px; font-weight: 800; color: #6b6156; box-shadow: -6px 0 0 #fff, 6px 0 0 #fff; }
+.kb-sum a { margin-left: 4px; color: var(--kb-ac); font-weight: 700; }

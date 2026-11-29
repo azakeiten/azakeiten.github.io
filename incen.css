@@ -57,3 +57,4 @@
 @media (max-width: 720px) { .ic-sumgrid { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .ic-intro { grid-template-columns: 1fr; } .ic-sign { width: 96px; margin-top: 22px; } .ic-stamp { width: 60px; height: 60px; font-size: 12px; right: 10px; top: 10px; } .ic-t { padding-right: 60px; } }
 @media (prefers-reduced-motion: reduce) { .ic *, .ic *::before, .ic *::after { animation: none !important; transition: none !important; } }
+.ic-sumgrid a { margin-left: 4px; color: var(--ic-ac); font-weight: 700; }

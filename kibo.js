@@ -87,8 +87,8 @@
       <p class="kb-title">${TITLE[ti][1]}${ok > prev && prev ? '<em>自己ベスト更新</em>' : prev && ok <= prev ? `<small>自己ベスト ${prev} 問</small>` : ''}</p>
       <div class="kb-chart"><p class="kb-ch">つくる数と、1 個あたりの費用<small>丸は 5 つの注文。いちばん下の線が、その数でいちばん安い工場</small></p>${chart()}</div>
       <div class="kb-sum">
-        <div><span aria-hidden="true">規</span><p><b>規模の経済</b>たくさんつくるほど、固定費を多くの個数で分けられて、1 個あたりが安くなる。大きな会社が安く売れる理由のひとつです。</p></div>
-        <div><span aria-hidden="true">固</span><p><b>固定費と変動費</b>つくる数に関係なくかかるのが固定費、1 個ごとに増えるのが変動費。小さな注文には、固定費の小さいつくり方が向いています。</p></div>
+        <div><span aria-hidden="true">規</span><p><b>規模の経済</b>たくさんつくるほど、固定費を多くの個数で分けられて、1 個あたりが安くなる。大きな会社が安く売れる理由のひとつです。<a href="glossary.html#scale">用語辞典へ</a></p></div>
+        <div><span aria-hidden="true">固</span><p><b>固定費と変動費</b>つくる数に関係なくかかるのが固定費、1 個ごとに増えるのが変動費。小さな注文には、固定費の小さいつくり方が向いています。<a href="glossary.html#fixed-variable">用語辞典へ</a></p></div>
       </div>
       <button type="button" class="kb-go" data-a="start">もう一度、はじめから</button></div>`;
     window.AZAKEI_TALK && window.AZAKEI_TALK(box.querySelector('.kb-end'), 'kibo', ti, TITLE.length);
