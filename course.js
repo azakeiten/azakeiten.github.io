@@ -36,7 +36,12 @@
     kyuyo: ['play', 'kyuyo', '給', 'はじめての給料明細', 'azakei_kyuyo', 'quiz.html#kyuyo'],
     zeidan: ['play', 'zeidan', '段', '税の階段', 'azakei_zeidan_best', 'quiz.html#zeidan'],
     hoken: ['lab', 'hoken', '備', 'みんなで備える箱', 'azakei_hoken', 'sim.html#hoken'],
-    nenkin: ['play', 'nenkin', '支', '胴上げから肩車へ', 'azakei_nenkin_best', 'quiz.html#nenkin']
+    nenkin: ['play', 'nenkin', '支', '胴上げから肩車へ', 'azakei_nenkin_best', 'quiz.html#nenkin'],
+    robot: ['lab', 'robot', '機', 'ロボットがやってきた工場', 'azakei_robot', 'sim.html#robot'],
+    butsuryu: ['lab', 'butsuryu', '配', '荷物はふえる、運転手はへる', 'azakei_butsuryu', 'sim.html#butsuryu'],
+    saimu: ['lab', 'saimu', '債', 'まちの借金 10 年', 'azakei_saimu', 'sim.html#saimu'],
+    ike: ['lab', 'ike', '池', 'みんなの池', 'azakei_ike_best', 'sim.html#ike'],
+    choco: ['play', 'choco', '豆', '100 円のチョコ、だれがいくら？', 'azakei_choco', 'quiz.html#choco']
   };
   // [印, コース名, ひとこと, 色, 駅の順, 修了したときのお札マンのひとこと（labtalk.js の course_* と同じ文。声は voice/vv）]
   const C = [
@@ -44,7 +49,8 @@
     ['買', 'かしこい買い物コース', '値札のしかけ、止めどき、見えないねだん、後払い、あやしい話。', '#2f7a6a', ['nefuda', 'sara', 'kikai', 'atobarai', 'sagi'], 'かしこい買い物コース、修了！ 値札のしかけにも、うまい話にも、もうだまされないね。'],
     ['社', '社会のしくみコース', 'お金のめぐり、国の予算、みんなのもの、ルールと人の動き。', '#5a4fb0', ['meguri', 'budget', 'koen', 'kawa', 'incen'], '社会のしくみコース、修了！ お金とルールで町がどう動くか、見えてきたね。'],
     ['市', 'お金と市場コース', '値段が決まるしくみ、せり、物価、為替、そして銀行。', '#a8432f', ['market', 'seri', 'infl', 'fx', 'ginko'], 'お金と市場コース、修了！ 値段の決まり方から銀行まで、市場のことならまかせてね。'],
-    ['暮', '暮らしとお金コース', 'おこづかい、給料と税金、みんなで備える保険、そして年金。', '#3f6fa0', ['okozukai', 'kyuyo', 'zeidan', 'hoken', 'nenkin'], '暮らしとお金コース、修了！ おこづかいから年金まで、一生のお金の地図ができたね。']
+    ['暮', '暮らしとお金コース', 'おこづかい、給料と税金、みんなで備える保険、そして年金。', '#3f6fa0', ['okozukai', 'kyuyo', 'zeidan', 'hoken', 'nenkin'], '暮らしとお金コース、修了！ おこづかいから年金まで、一生のお金の地図ができたね。'],
+    ['未', 'これからの社会コース', '機械と仕事、人手不足、国の借金、みんなの資源、世界とのつながり。', '#2f6b5a', ['robot', 'butsuryu', 'saimu', 'ike', 'choco'], 'これからの社会コース、修了！ 人手不足も、国の借金も、世界とのつながりも、自分ごととして考えられるね。']
   ];
   const ALL = 'ぜんぶのコースを修了！ 町のお金のことなら、もうなんでも話せるね。';
   const arr = k => { try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
