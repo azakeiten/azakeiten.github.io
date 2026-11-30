@@ -1,5 +1,5 @@
 /* ================================================================
-   trophy.js — わたしの記録：「記録のトロフィー棚」（あそび場 26 ＋ 経済ラボ 30 の、すべての遊びの記録）
+   trophy.js — わたしの記録：「記録のトロフィー棚」（あそび場と経済ラボ の、すべての遊びの記録）
    ・遊びの一覧（下の T）は、quiz.html と sim.html のカード（data-k ＝ 記録のキー、data-u ＝ 単位）から作ったもの
      遊びを足したら、ここにも 1 行足す
    ・金：自己ベストなどの記録がある ／ 銀：ためした（中のボタンを押した）／ 空：まだ
@@ -8,7 +8,7 @@
 (function () {
   const box = document.querySelector('[data-trophy]');
   if (!box) return;
-  if (!document.querySelector('link[href^="trophy.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'trophy.css?v=20261201f'; document.head.appendChild(l); }
+  if (!document.querySelector('link[href^="trophy.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'trophy.css?v=20261202a'; document.head.appendChild(l); }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* [棚, id, 一字, 名前, 記録のキー, 単位, 配列の長さで数える] */
   const T = [

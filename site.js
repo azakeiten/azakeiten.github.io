@@ -1031,7 +1031,7 @@ try {
     // 前に来たときから、新しく遊べるものがふえていたら（content.js の newPlay の日付で数える）
     const np = (window.AZAKEI && AZAKEI.newPlay || []).filter(n => Date.parse(n.date + 'T00:00:00+09:00') > prev).length;
     if (np) items.push(`<a href="#newplay">前に来たときから、新しく遊べるものが <b>${np}</b> こふえています</a>`);
-    // トロフィー棚：ためした遊びの数（あそび場 26 ＋ 経済ラボ 30）
+    // トロフィー棚：ためした遊びの数（あそび場と経済ラボ）
     const tried = new Set([].concat(get('azakei_play_tried', []) || [], get('azakei_lab_tried', []) || []).map(String)).size;
     if (tried) items.push(`<a href="mypage.html#trophy">トロフィー棚：ためした遊び <b>${Math.min(56, tried)}</b> / 56</a>`);
     if (window.AZAKEI_BADGES) items.push(`<a href="mypage.html">わたしの記録：バッジ <b>${AZAKEI_BADGES.filter(b => b[2]).length}</b> / ${AZAKEI_BADGES.length}</a>`);
@@ -1293,7 +1293,7 @@ try {
   const jget = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
   const len = k => { const v = jget(k, []); return Array.isArray(v) ? v.length : (+v || 0); };
   const labN = () => { const a = jget('azakei_lab_tried', []); return Array.isArray(a) ? a.length : 0; };
-  // ためした遊び（あそび場 26 ＋ 経済ラボ 30）
+  // ためした遊び（あそび場と経済ラボ）
   const triedN = () => new Set([].concat(jget('azakei_play_tried', []) || [], jget('azakei_lab_tried', []) || []).map(String)).size;
   const num = k => +jget(k, 0) || 0;
   // [id, お題, どこで, 今の数を読む関数]
@@ -1402,7 +1402,7 @@ try {
 /* 「1 分でわかる麻経」スライド：[data-deck] を押したとき・#deck で来たときだけ deck.js を読みこむ */
 (function() {
   let loading = null;
-  const V = '20261201f';
+  const V = '20261202a';
   const css = () => new Promise(ok => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'deck.css?v=' + V; l.onload = l.onerror = ok; document.head.appendChild(l); });
   const js = () => new Promise((ok, ng) => { const s = document.createElement('script'); s.src = 'deck.js?v=' + V; s.onload = ok; s.onerror = ng; document.body.appendChild(s); });
   const load = () => loading || (loading = Promise.all([css(), js()]).catch(e => { loading = null; throw e; }));
@@ -1428,7 +1428,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-tour]'); if (!b) return;
   e.preventDefault();
   if (window.AZAKEI_TOUR) { window.AZAKEI_TOUR.start(); return; }
-  const s = document.createElement('script'); s.src = 'tour.js?v=20261201f'; s.onload = () => window.AZAKEI_TOUR && window.AZAKEI_TOUR.start(); document.body.appendChild(s);
+  const s = document.createElement('script'); s.src = 'tour.js?v=20261202a'; s.onload = () => window.AZAKEI_TOUR && window.AZAKEI_TOUR.start(); document.body.appendChild(s);
 });
 
 /* [data-until="YYYY-MM-DD"]：その日まで「あと ○ 日」を出す（過ぎたら出さない） */

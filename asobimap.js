@@ -1,5 +1,5 @@
 /* ================================================================
-   asobimap.js — あそび場：「あそび場のきっぷ」（このページの 35 の遊びの地図）
+   asobimap.js — あそび場：「あそび場のきっぷ」（このページの遊びの地図）
    ・きっぷの形のカードで、すべての遊びへ。上に「遊んだ数」の輪と「次はこれ」
    ・なかま（クイズとゲーム／お金のしくみ／くらしと社会／つくる）で絞りこみ
    ・遊んだしるし：記録があるか、その遊びの中でボタンなどを押したら「済」のはんこ（このブラウザの中だけ。azakei_play_tried）
@@ -21,6 +21,13 @@
   let tried = []; try { tried = JSON.parse(get(KEY) || '[]'); } catch (e) {}
   const items = [...board.children];
   const href = li => li.querySelector('a').getAttribute('href');
+  /* 「新」の印は、トップの「新しく遊べるもの」（content.js の newPlay）で、サイトの最終更新日から 5 日以内に足した遊びだけ（今日ではなく最終更新日から数えるので、しばらく更新がなくても、いちばん新しいものには印が残る）。
+     HTML の data-new は書きかえず、ここで付けたり外したりする（遊びがふえても、印がふえすぎない） */
+  const NP = (window.AZAKEI && window.AZAKEI.newPlay) || [], page = location.pathname.split('/').pop() || 'index.html';
+  const upd = Date.parse((window.AZAKEI && window.AZAKEI.siteUpdated) || '') || Date.now();
+  const recent = {};
+  NP.forEach(n => { const [p, h] = String(n.href || '').split('#'); if (p === page && h && upd - Date.parse(n.date) <= 5 * 864e5) recent['#' + h] = n.date; });
+  if (NP.length) items.forEach(li => { const h = href(li), d = recent[h]; if (d) { li.setAttribute('data-new', ''); li.dataset.newDate = d; } else li.removeAttribute('data-new'); });
   const stamp = li => { const a = li.querySelector('a'); if (!a.querySelector('.am-done')) a.insertAdjacentHTML('beforeend', `<span class="am-done" aria-label="${T.doneWord}">済</span>`); li.classList.add('is-done'); };
   items.forEach(li => {
     const a = li.querySelector('a');
@@ -46,8 +53,14 @@
     sec.addEventListener('click', mark, true); sec.addEventListener('input', mark, true);
   });
 
-  const CATS = CFG.cats || [['all', 'すべて'], ['game', 'クイズとゲーム'], ['money', 'お金のしくみ'], ['life', 'くらしと社会'], ['make', 'つくる']];
-  const cnt = k => k === 'all' ? items.length : items.filter(li => catsOf(li).includes(k)).length;
+  // ページの上の「◯ の遊び／◯ の実験」の数を、一覧の数に合わせる（site.js のカウントアップより先に動く）
+  document.querySelectorAll('.ph-stats b[data-count]').forEach(b => { if ((b.parentElement.textContent || '').includes('の' + T.unit)) b.textContent = items.length; });
+  const CATS0 = CFG.cats || [['all', 'すべて'], ['game', 'クイズとゲーム'], ['money', 'お金のしくみ'], ['life', 'くらしと社会'], ['make', 'つくる']];
+  // 「新しい」：「新」の印がついた遊びだけ（あれば「すべて」のとなりに出す）
+  const isNew = li => li.hasAttribute('data-new');
+  const CATS = items.some(isNew) ? [CATS0[0], ['new', '新しい'], ...CATS0.slice(1)] : CATS0;
+  const inCat = (li, k) => k === 'all' || (k === 'new' ? isNew(li) : catsOf(li).includes(k));
+  const cnt = k => items.filter(li => inCat(li, k)).length;
   const R = 24, LEN = 2 * Math.PI * R;
   const head = document.createElement('div');
   head.className = 'am-head';
@@ -71,7 +84,7 @@
     const c = e.target.closest('[data-c]'); if (!c) return;
     head.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', b === c));
     items.forEach((li, i) => {
-      const on = c.dataset.c === 'all' || catsOf(li).includes(c.dataset.c);
+      const on = inCat(li, c.dataset.c);
       li.hidden = !on;
       if (on && !reduce) { li.classList.remove('is-in'); void li.offsetWidth; li.style.setProperty('--d', (i % 8) * 35 + 'ms'); li.classList.add('is-in'); }
     });
