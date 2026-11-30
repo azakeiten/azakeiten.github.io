@@ -25,7 +25,9 @@
   const W1 = Math.floor((Date.UTC(2026, 9, 26) / 864e5 - 4) / 7);
   // 2026.11.26 にも問題を増やしたので（added: 3）、11/30（月）の週から使う
   const W2 = Math.floor((Date.UTC(2026, 10, 30) / 864e5 - 4) / 7);
-  const pickFor = w => { const pool = w < W0 ? all.filter(x => !x.added) : w < W1 ? all.filter(x => !x.added || x.added === 1) : w < W2 ? all.filter(x => x.added !== 3) : all; let s = 17; while (gcd(s, pool.length) !== 1) s++; return pool[((w * s) % pool.length + pool.length) % pool.length]; };
+  // 2026.12.02 にも問題を増やしたので（added: 4）、12/7（月）の週から使う（今週の 1 問が途中で変わらないように）
+  const W3 = Math.floor((Date.UTC(2026, 11, 7) / 864e5 - 4) / 7);
+  const pickFor = w => { const pool = w < W0 ? all.filter(x => !x.added) : w < W1 ? all.filter(x => !x.added || x.added === 1) : w < W2 ? all.filter(x => x.added !== 3 && x.added !== 4) : w < W3 ? all.filter(x => x.added !== 4) : all; let s = 17; while (gcd(s, pool.length) !== 1) s++; return pool[((w * s) % pool.length + pool.length) % pool.length]; };
   const q = pickFor(weekNo);
   // 選択肢の並びも週で決める
   let seed = Math.abs(weekNo) + 1;
