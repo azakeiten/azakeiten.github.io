@@ -1,0 +1,72 @@
+/* 経済ラボ「値段を決めてしまうと？」（kisei.js が読みこむ） */
+.ks { --ks-ink: #26221f; --ks-short: #c2412e; --ks-over: #2f6fa0; --ks-eq: #2f7a4a; --ks-d: #c8642c; --ks-s: #3c7f5a; padding: clamp(16px, 3vw, 28px); border-radius: 28px; color: var(--ks-ink); background: radial-gradient(100% 70% at 0 0, #fff4dc, transparent 60%), linear-gradient(165deg, #f8f1e6, #ece2d2); box-shadow: inset 0 0 0 1px rgba(38, 34, 31, .14), 0 24px 46px -30px rgba(50, 25, 10, .5); }
+.ks button { font: inherit; cursor: pointer; color: inherit; touch-action: manipulation; }
+.ks-intro { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(16px, 3vw, 32px); align-items: center; }
+.ks-kicker { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--ks-short); }
+.ks-h { margin: 2px 0 8px; font-family: 'Shippori Mincho', serif; font-size: clamp(26px, 4vw, 36px); font-weight: 800; letter-spacing: .04em; }
+.ks-p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.85; max-width: 44em; } .ks-p b { color: var(--ks-short); }
+.ks-best { margin: 0 0 12px; font-size: 13px; } .ks-best b { font-size: 18px; color: var(--ks-short); }
+.ks-go { display: inline-flex; padding: 12px 24px; border: 0; border-radius: 14px; background: var(--ks-ink); color: #fff !important; font-weight: 800; font-size: 15px; box-shadow: 0 5px 0 #000; transition: transform .15s, box-shadow .15s; }
+.ks-go:active { transform: translateY(4px); box-shadow: 0 1px 0 #000; }
+.ks-next[hidden] { display: none; } .ks-next { margin: 6px auto 0; }
+/* 屋台 */
+.ks-stall, .ks-shop { position: relative; display: grid; justify-items: center; gap: 6px; padding: 26px 14px 12px; border-radius: 6px 6px 12px 12px; background: #fffaf0; box-shadow: inset 0 0 0 2px var(--ks-ink); }
+.ks-stall { width: 150px; }
+.ks-roof { position: absolute; left: -8px; right: -8px; top: -10px; height: 26px; border-radius: 6px; background: repeating-linear-gradient(90deg, var(--ks-short) 0 18px, #fff 18px 36px); box-shadow: 0 3px 0 rgba(0, 0, 0, .15); }
+.ks-stall b, .ks-shop b { font-family: 'Shippori Mincho', serif; font-size: 18px; font-weight: 800; }
+.ks-q { display: flex; gap: 4px; } .ks-q i { width: 12px; height: 18px; border-radius: 6px 6px 3px 3px; background: var(--ks-ink); animation: ks-bob 1.6s calc(var(--n, 0) * .15s) ease-in-out infinite; }
+.ks-q i:nth-child(2) { --n: 1; } .ks-q i:nth-child(3) { --n: 2; } .ks-q i:nth-child(4) { --n: 3; } .ks-q i:nth-child(5) { --n: 4; }
+@keyframes ks-bob { 50% { transform: translateY(-3px); } }
+/* 遊ぶ画面 */
+.ks-mission { display: flex; flex-direction: column; gap: 2px; margin-bottom: 12px; padding: 12px 16px; border-radius: 14px; background: var(--ks-ink); color: #fff; }
+.ks-mission.is-in { animation: ks-in .4s cubic-bezier(.2, .9, .3, 1.2); }
+@keyframes ks-in { from { opacity: 0; transform: translateY(-10px); } }
+.ks-mno { font-size: 11.5px; font-weight: 800; letter-spacing: .12em; color: #f1b43a; } .ks-mission b { font-size: 15.5px; line-height: 1.6; }
+.ks-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.ks-gw { padding: 8px 10px 4px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1px rgba(38, 34, 31, .1); }
+.ks-g { display: block; width: 100%; height: auto; max-height: 300px; }
+.ks-ax { fill: none; stroke: var(--ks-ink); stroke-width: 2; } .ks-axl { font-size: 11px; font-weight: 800; fill: #5d5f68; }
+.ks-eq { stroke: var(--ks-eq); stroke-width: 1.2; stroke-dasharray: 3 4; } .ks-eql { font-size: 10px; font-weight: 800; fill: var(--ks-eq); }
+.ks-dl { stroke: var(--ks-d); stroke-width: 3.5; stroke-linecap: round; } .ks-dt { font-size: 11px; font-weight: 800; fill: var(--ks-d); }
+.ks-sl { stroke: var(--ks-s); stroke-width: 3.5; stroke-linecap: round; } .ks-st { font-size: 11px; font-weight: 800; fill: var(--ks-s); }
+.ks-pl { stroke: var(--ks-ink); stroke-width: 1.6; }
+.ks-gap { stroke-width: 10; stroke-linecap: round; opacity: .55; } .ks-gap.is-short { stroke: var(--ks-short); } .ks-gap.is-over { stroke: var(--ks-over); }
+.ks-dd { fill: var(--ks-d); stroke: #fff; stroke-width: 2; } .ks-sd { fill: var(--ks-s); stroke: #fff; stroke-width: 2; }
+.ks-pt { font-size: 12px; font-weight: 800; fill: var(--ks-ink); }
+.ks-scene { display: flex; flex-direction: column; gap: 10px; }
+.ks-shop { grid-template-columns: auto auto; justify-content: center; align-items: baseline; column-gap: 12px; }
+.ks-price { font-size: 13px; font-weight: 700; } .ks-price em { font-style: normal; font-family: 'Shippori Mincho', serif; font-size: 26px; font-weight: 800; }
+.ks-left { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; min-height: 0; }
+.ks-left i { width: 16px; height: 13px; border-radius: 2px 2px 5px 5px; background: var(--ks-over); box-shadow: inset 0 3px 0 rgba(255, 255, 255, .35); animation: ks-pop .3s calc(var(--i) * 25ms) both; }
+.ks-line { display: flex; flex-wrap: wrap; gap: 4px; min-height: 26px; padding: 4px 2px; }
+.ks-line i { width: 13px; height: 22px; border-radius: 7px 7px 3px 3px; animation: ks-pop .3s calc(var(--i) * 20ms) both; }
+.ks-line i.is-got { background: var(--ks-ink); } .ks-line i.is-no { background: color-mix(in srgb, var(--ks-short) 30%, #fff); box-shadow: inset 0 0 0 1.5px var(--ks-short); }
+@keyframes ks-pop { from { transform: scale(.4); opacity: 0; } }
+.ks-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0; }
+.ks-stats div { padding: 6px 8px; border-radius: 10px; background: #fff; } .ks-stats dt { font-size: 11px; color: #5d5f68; } .ks-stats dd { margin: 0; font-weight: 800; font-size: 14px; }
+.ks-state { margin: 0; padding: 8px 12px; border-radius: 12px; font-size: 13px; background: #fff; box-shadow: inset 4px 0 0 var(--c, var(--ks-ink)); transition: box-shadow .2s; }
+.ks-state b { margin-right: 8px; font-size: 16px; color: var(--c); } .ks-state.is-short { --c: var(--ks-short); } .ks-state.is-over { --c: var(--ks-over); } .ks-state.is-eq { --c: var(--ks-eq); }
+.ks-slide { display: grid; gap: 2px; margin: 4px 4px 6px; font-size: 13px; font-weight: 800; }
+.ks-slide input { width: 100%; accent-color: var(--ks-short); height: 28px; } .ks-slide input:disabled { opacity: .45; }
+.ks-ends { display: flex; justify-content: space-between; font-weight: 400; color: #5d5f68; }
+.ks-ans { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.ks-ans button { padding: 10px 16px; border: 0; border-radius: 12px; background: #fff; font-weight: 800; font-size: 14px; box-shadow: inset 0 0 0 2px var(--ks-ink), 0 3px 0 var(--ks-ink); transition: transform .12s; }
+.ks-ans button:hover:not(:disabled) { transform: translateY(-2px); } .ks-ans button:disabled { cursor: default; opacity: .5; }
+.ks-ans button.is-ok { opacity: 1; background: color-mix(in srgb, var(--ks-eq) 15%, #fff); box-shadow: inset 0 0 0 3px var(--ks-eq), 0 3px 0 var(--ks-eq); }
+.ks-ans button.is-ng { opacity: 1; animation: ks-sh .35s; }
+@keyframes ks-sh { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.ks-fb { min-height: 2.4em; margin: 10px 0 0; font-size: 13.5px; line-height: 1.75; } .ks-fb b { display: block; font-size: 15px; } .ks-fb.is-ok b { color: var(--ks-eq); } .ks-fb.is-ng b { color: var(--ks-short); }
+/* 結果 */
+.ks-end { text-align: center; animation: ks-in .45s; }
+.ks-eseal { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--ks-short); color: #fff; font-family: 'Shippori Mincho', serif; font-size: 30px; font-weight: 800; box-shadow: 0 0 0 6px rgba(194, 65, 46, .16); }
+.ks-big { margin: 8px 0 0; font-size: 18px; font-weight: 700; } .ks-big b { font-family: 'Shippori Mincho', serif; font-size: 52px; color: var(--ks-short); }
+.ks-title { margin: 0 0 14px; font-size: 19px; font-weight: 800; } .ks-title em { margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: var(--ks-short); color: #fff; font-style: normal; font-size: 12px; } .ks-title small { margin-left: 8px; font-size: 12px; color: #5d5f68; }
+.ks-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; text-align: left; }
+.ks-three > div { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: #fff; box-shadow: inset 0 4px 0 var(--c); }
+.ks-three .is-short { --c: var(--ks-short); } .ks-three .is-eq { --c: var(--ks-eq); } .ks-three .is-over { --c: var(--ks-over); }
+.ks-three p { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--c); } .ks-three b { font-size: 16px; } .ks-three small { font-size: 12px; line-height: 1.6; color: #5d5f68; }
+.ks-sum { margin-bottom: 14px; padding: 12px 14px; border-radius: 14px; background: #fff; text-align: left; font-size: 13.5px; line-height: 1.85; } .ks-sum p { margin: 0; } .ks-sum b { display: block; font-size: 15px; } .ks-sum a { color: var(--ks-short); font-weight: 700; }
+.ks-end .lt { text-align: left; }
+@media (max-width: 700px) { .ks-intro, .ks-main { grid-template-columns: 1fr; } .ks-gw { max-width: 340px; width: 100%; margin: 0 auto; } .ks-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ks-three { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .ks *, .ks *::before, .ks *::after { animation: none !important; transition: none !important; } }
+.ks-key { margin: -6px 0 0; font-size: 11.5px; color: #5d5f68; }
