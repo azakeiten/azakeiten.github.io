@@ -9,6 +9,7 @@ window.AZAKEI = {
 
   /* ---- トップ「新しく、遊べるもの」（新しい順。date はその遊びを公開した日） ---- */
   newPlay: [
+    { date: '2026-12-01', seal: '広', tone: 'gold', href: 'sim.html#kokoku', eyebrow: '経済ラボ', title: '広告をどこに出す？', text: '広告費 100 万円。テレビ？ SNS？ チラシ？ 売りたい相手にいちばん届く組み合わせをさがそう。' },
     { date: '2026-12-01', seal: '契', tone: 'dark', href: 'quiz.html#cooling', eyebrow: 'あそび場', title: 'その契約、やめられる？', text: '18 歳からはひとりで契約。ネット通販の服、家に来た人の浄水器。クーリング・オフできるのはどれ？' },
     { date: '2026-12-01', seal: '分', tone: 'shu', href: 'quiz.html#wakeru', eyebrow: 'あそび場', title: '1,000 円、どう分ける？', text: '断られたら 2 人とも 0 円。5 人の相手の気持ちを読んで、1,000 円をどう分ける？ 最後通牒ゲームに挑戦。' },
     { date: '2026-12-01', seal: '積', tone: 'green', href: 'sim.html#tsumitate', eyebrow: '経済ラボ', title: 'つみたてか、タイミングか', text: '「安い！」と思ったときに買えば、毎月のつみたてに勝てる？ 5 年分の値動きで勝負。暴落もあります。' },
@@ -17,7 +18,7 @@ window.AZAKEI = {
     { date: '2026-11-30', seal: '配', tone: 'green', href: 'sim.html#butsuryu', eyebrow: '経済ラボ', title: '荷物はふえる、運転手はへる', text: '物流の 2024 年問題。宅配会社の社長として、賃上げ・置き配・共同配送・機械化で 5 年を乗りきろう。' },
     { date: '2026-11-30', seal: '豆', tone: 'paper', href: 'quiz.html#choco', eyebrow: 'あそび場', title: '100 円のチョコ、だれがいくら？', text: '板チョコの 100 円、カカオ農家にはいくら届く？ 4 つに配って予想して、フェアトレードも知ろう。' },
     { date: '2026-11-30', seal: '債', tone: 'paper', href: 'sim.html#saimu', eyebrow: '経済ラボ', title: 'まちの借金 10 年', text: '町長として 10 年。税と支出を決めて、借金と利子にのまれずに町を守れる？ 金利が上がる年もあります。' },
-    { date: '2026-11-29', seal: '路', tone: 'green', href: 'mypage.html#course', eyebrow: 'わたしの記録', title: '学びのコース', text: 'お店・買い物・社会・市場・暮らし。5 つの遊びをつないだ 6 つのコースで、修了のハンコを集めよう。' },
+    { date: '2026-11-29', seal: '路', tone: 'green', href: 'mypage.html#course', eyebrow: 'わたしの記録', title: '学びのコース', text: 'お店・買い物・社会・市場・暮らし。5 つの遊びをつないだ 7 つのコースで、修了のハンコを集めよう。' },
     { date: '2026-11-29', seal: '募', tone: 'shu', href: 'sim.html#cf', eyebrow: '経済ラボ', title: 'クラウドファンディングで集めよう', text: '目標 12 万円。ステッカー・T シャツ・記念プレートをいくらにする？ 60 人の応援者から集めよう。' },
     { date: '2026-11-29', seal: '誘', tone: 'dark', href: 'quiz.html#incen', eyebrow: 'あそび場', title: 'ルールで、みんなは動く？', text: '放置自転車を届けたら 100 円。いいルールに見えて、思わぬことが起きるかも。4 つのこまりごとに挑戦。' },
     { date: '2026-11-29', seal: '規', tone: 'gold', href: 'sim.html#kibo', eyebrow: '経済ラボ', title: 'どの工場でつくる？', text: '100 個と 5 万個、いちばん安くつくれる工場は同じ？ 固定費と変動費で、規模の経済を体験しよう。' },
@@ -27,7 +28,7 @@ window.AZAKEI = {
     { date: '2026-11-28', seal: '巡', tone: 'gold', href: 'sim.html#meguri', eyebrow: '経済ラボ', title: 'お金の配達 40 秒', text: 'おにぎりの代金は？ 所得税は？ 家計・企業・銀行・政府のどこからどこへ、お金を配達しよう。' },
     { date: '2026-11-28', seal: '択', tone: 'dark', href: 'quiz.html#kikai', eyebrow: 'あそび場', title: 'えらばなかった道のねだん', text: '映画の 3 時間、バイトをしていたら？ 6 つの分かれ道で、目に見えない「本当のコスト」を当てよう。' },
     { date: '2026-11-28', seal: '単', tone: 'green', href: 'quiz.html#nefuda', eyebrow: 'あそび場', title: '単価くらべ 40 秒', text: '大きい袋と小さい袋、1 g あたり安いのはどっち？ 「2 割引」「20% 増量」もまざる棚で、40 秒のスピード勝負。' },
-    { date: '2026-11-27', seal: '札', tone: 'green', href: 'mypage.html#talkbook', eyebrow: 'わたしの記録', title: 'お札マンのことば帳', text: 'ゲームの結果でもらえるお札マンのひとことは、全部で 183 まい。何まい集められる？' },
+    { date: '2026-11-27', seal: '札', tone: 'green', href: 'mypage.html#talkbook', eyebrow: 'わたしの記録', title: 'お札マンのことば帳', text: 'ゲームの結果でもらえるお札マンのひとことは、全部で 186 まい。何まい集められる？' },
     { date: '2026-11-26', seal: '訳', tone: 'shu', href: 'sim.html#uchiwake', eyebrow: '経済ラボ', title: 'おにぎり屋の値上げ会議', text: 'お米も電気代も値上がり。値上げ？ 小さくする？ 工夫する？ 社長として 6 か月を乗りきろう。' },
     { date: '2026-11-26', seal: '図', tone: 'paper', href: 'sim.html#gurafu', eyebrow: '経済ラボ', title: '見出しチェック 40 秒', text: '「A 社の 3 倍に！」その見出し、グラフの数字と合ってる？ 新聞のデスクになってチェック。' },
     { date: '2026-11-26', seal: '旅', tone: 'dark', href: 'sim.html#asagohan', eyebrow: '経済ラボ', title: '朝ごはん港の荷受け', text: 'トーストの小麦は、どの国から？ 地図の国を押して、材料の輸入先を当てよう。' },

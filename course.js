@@ -41,7 +41,12 @@
     butsuryu: ['lab', 'butsuryu', '配', '荷物はふえる、運転手はへる', 'azakei_butsuryu', 'sim.html#butsuryu'],
     saimu: ['lab', 'saimu', '債', 'まちの借金 10 年', 'azakei_saimu', 'sim.html#saimu'],
     ike: ['lab', 'ike', '池', 'みんなの池', 'azakei_ike_best', 'sim.html#ike'],
-    choco: ['play', 'choco', '豆', '100 円のチョコ、だれがいくら？', 'azakei_choco', 'quiz.html#choco']
+    choco: ['play', 'choco', '豆', '100 円のチョコ、だれがいくら？', 'azakei_choco', 'quiz.html#choco'],
+    cooling: ['play', 'cooling', '契', 'その契約、やめられる？', 'azakei_cooling', 'quiz.html#cooling'],
+    hitori: ['play', 'hitori', '住', 'はじめての一人暮らし 1 か月', 'azakei_hitori', 'quiz.html#hitori'],
+    subsc: ['play', 'subsc', '月', 'サブスクと買い切り', 'azakei_subsc', 'quiz.html#subsc'],
+    tsumitate: ['lab', 'tsumitate', '積', 'つみたてか、タイミングか', 'azakei_tsumitate', 'sim.html#tsumitate'],
+    loan: ['play', 'loan', '家', '固定か、変動か', 'azakei_loan', 'quiz.html#loan']
   };
   // [印, コース名, ひとこと, 色, 駅の順, 修了したときのお札マンのひとこと（labtalk.js の course_* と同じ文。声は voice/vv）]
   const C = [
@@ -50,7 +55,8 @@
     ['社', '社会のしくみコース', 'お金のめぐり、国の予算、みんなのもの、ルールと人の動き。', '#5a4fb0', ['meguri', 'budget', 'koen', 'kawa', 'incen'], '社会のしくみコース、修了！ お金とルールで町がどう動くか、見えてきたね。'],
     ['市', 'お金と市場コース', '値段が決まるしくみ、せり、物価、為替、そして銀行。', '#a8432f', ['market', 'seri', 'infl', 'fx', 'ginko'], 'お金と市場コース、修了！ 値段の決まり方から銀行まで、市場のことならまかせてね。'],
     ['暮', '暮らしとお金コース', 'おこづかい、給料と税金、みんなで備える保険、そして年金。', '#3f6fa0', ['okozukai', 'kyuyo', 'zeidan', 'hoken', 'nenkin'], '暮らしとお金コース、修了！ おこづかいから年金まで、一生のお金の地図ができたね。'],
-    ['未', 'これからの社会コース', '機械と仕事、人手不足、国の借金、みんなの資源、世界とのつながり。', '#2f6b5a', ['robot', 'butsuryu', 'saimu', 'ike', 'choco'], 'これからの社会コース、修了！ 人手不足も、国の借金も、世界とのつながりも、自分ごととして考えられるね。']
+    ['未', 'これからの社会コース', '機械と仕事、人手不足、国の借金、みんなの資源、世界とのつながり。', '#2f6b5a', ['robot', 'butsuryu', 'saimu', 'ike', 'choco'], 'これからの社会コース、修了！ 人手不足も、国の借金も、世界とのつながりも、自分ごととして考えられるね。'],
+    ['十', '18 歳からのくらしコース', '契約、一人暮らしの家計、サブスク、つみたて、住宅ローン。大人になったら出会うお金。', '#b0562a', ['cooling', 'hitori', 'subsc', 'tsumitate', 'loan'], '18 歳からのくらしコース、修了！ 契約も家計も投資も、自分で考えて選べるね。']
   ];
   const ALL = 'ぜんぶのコースを修了！ 町のお金のことなら、もうなんでも話せるね。';
   const arr = k => { try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
