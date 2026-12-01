@@ -64,7 +64,7 @@ for my $b (blocks($css)) {
 #  ・「最初に読む HTML と <script src> の JS（＋それが読む JS 1 段）」に、クラス名が全部そろっているルールは、最初の CSS に残す
 #  ・そろわないルール（近づいてから読みこむ遊びの JS にしか出てこない）は、late に移す。late はページを開いたあとすぐ、後回しで読む
 #  ・クラスのないルール、@keyframes などは、最初の CSS に残す
-my @LATE = ('sim.html', 'quiz.html', 'index.html');
+my @LATE = ('sim.html', 'quiz.html', 'index.html', 'glossary.html', 'mypage.html', 'festival.html');
 my %late;
 for my $p (@LATE) {
   next unless exists $out{$p};
