@@ -8,7 +8,7 @@
 (function () {
   const box = document.querySelector('[data-trophy]');
   if (!box) return;
-  if (!document.querySelector('link[href^="trophy.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'trophy.css?v=20261202s'; document.head.appendChild(l); }
+  if (!document.querySelector('link[href^="trophy.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'trophy.css?v=20261202t'; document.head.appendChild(l); }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* [棚, id, 一字, 名前, 記録のキー, 単位, 配列の長さで数える] */
   const T = [
@@ -95,7 +95,8 @@
     ['lab','gini','均','100 人の村の、お金の分け方','azakei_gini','/ 3',0],
     ['lab','tenbin','簿','お店のバランスシート','azakei_tenbin','/ 5',0],
     ['lab','kago','籠','わたしの物価のものさし','azakei_kago','/ 3',0],
-    ['lab','waku','枠','CO2 の枠を売り買いする','azakei_waku','/ 3',0]
+    ['lab','waku','枠','CO2 の枠を売り買いする','azakei_waku','/ 3',0],
+    ['lab','muryo','料','無料アプリは、どうもうける？','azakei_muryo','/ 3',0]
   ];
   const raw = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const arr = k => { try { const v = JSON.parse(raw(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
