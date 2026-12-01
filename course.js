@@ -46,7 +46,17 @@
     hitori: ['play', 'hitori', '住', 'はじめての一人暮らし 1 か月', 'azakei_hitori', 'quiz.html#hitori'],
     subsc: ['play', 'subsc', '月', 'サブスクと買い切り', 'azakei_subsc', 'quiz.html#subsc'],
     tsumitate: ['lab', 'tsumitate', '積', 'つみたてか、タイミングか', 'azakei_tsumitate', 'sim.html#tsumitate'],
-    loan: ['play', 'loan', '家', '固定か、変動か', 'azakei_loan', 'quiz.html#loan']
+    loan: ['play', 'loan', '家', '固定か、変動か', 'azakei_loan', 'quiz.html#loan'],
+    shift: ['play', 'shift', '動', 'そのニュースで、グラフはどう動く？', 'azakei_shift', 'quiz.html#shift'],
+    gdp: ['play', 'gdp', '産', 'それ、GDP に入る？', 'azakei_gdp', 'quiz.html#gdp'],
+    kago: ['lab', 'kago', '籠', 'わたしの物価のものさし', 'azakei_kago', 'sim.html#kago'],
+    kisei: ['lab', 'kisei', '規', '値段を決めてしまうと？', 'azakei_kisei', 'sim.html#kisei'],
+    gini: ['lab', 'gini', '均', '100 人の村の、お金の分け方', 'azakei_gini', 'sim.html#gini'],
+    kokoro: ['play', 'kokoro', '心', '心のくせ実験室', 'azakei_kokoro', 'quiz.html#kokoro'],
+    wakeru: ['play', 'wakeru', '分', '1,000 円、どう分ける？', 'azakei_wakeru', 'quiz.html#wakeru'],
+    shiire: ['play', 'shiire', '仕', 'おにぎり、何個仕入れる？', 'azakei_shiire', 'quiz.html#shiire'],
+    tenbin: ['lab', 'tenbin', '簿', 'お店のバランスシート', 'azakei_tenbin', 'sim.html#tenbin'],
+    zeibako: ['play', 'zeibako', '箱', 'その税金、どの箱？', 'azakei_zeibako', 'quiz.html#zeibako']
   };
   // [印, コース名, ひとこと, 色, 駅の順, 修了したときのお札マンのひとこと（labtalk.js の course_* と同じ文。声は voice/vv）]
   const C = [
@@ -56,8 +66,12 @@
     ['市', 'お金と市場コース', '値段が決まるしくみ、せり、物価、為替、そして銀行。', '#a8432f', ['market', 'seri', 'infl', 'fx', 'ginko'], 'お金と市場コース、修了！ 値段の決まり方から銀行まで、市場のことならまかせてね。'],
     ['暮', '暮らしとお金コース', 'おこづかい、給料と税金、みんなで備える保険、そして年金。', '#3f6fa0', ['okozukai', 'kyuyo', 'zeidan', 'hoken', 'nenkin'], '暮らしとお金コース、修了！ おこづかいから年金まで、一生のお金の地図ができたね。'],
     ['未', 'これからの社会コース', '機械と仕事、人手不足、国の借金、みんなの資源、世界とのつながり。', '#2f6b5a', ['robot', 'butsuryu', 'saimu', 'ike', 'choco'], 'これからの社会コース、修了！ 人手不足も、国の借金も、世界とのつながりも、自分ごととして考えられるね。'],
-    ['十', '18 歳からのくらしコース', '契約、一人暮らしの家計、サブスク、つみたて、住宅ローン。大人になったら出会うお金。', '#b0562a', ['cooling', 'hitori', 'subsc', 'tsumitate', 'loan'], '18 歳からのくらしコース、修了！ 契約も家計も投資も、自分で考えて選べるね。']
+    ['十', '18 歳からのくらしコース', '契約、一人暮らしの家計、サブスク、つみたて、住宅ローン。大人になったら出会うお金。', '#b0562a', ['cooling', 'hitori', 'subsc', 'tsumitate', 'loan'], '18 歳からのくらしコース、修了！ 契約も家計も投資も、自分で考えて選べるね。'],
+    ['新', 'ニュースが読めるコース', '需要と供給、GDP、物価、値段のルール、格差。ニュースに出てくる数字の意味がわかる。', '#1f5f8a', ['shift', 'gdp', 'kago', 'kisei', 'gini'], 'ニュースが読めるコース、修了！ 物価も GDP も格差も、数字の意味がわかるようになったね。'],
+    ['考', '数字と心で考えるコース', '心のくせ、公平さ、確率で決める仕入れ、会社の表、税の種類。', '#7b4f9a', ['kokoro', 'wakeru', 'shiire', 'tenbin', 'zeibako'], '数字と心で考えるコース、修了！ 気持ちと数字の両方で、落ち着いて決められるね。']
   ];
+  // 新しく足したコース（名前の横に「新しいコース」の札）
+  const NEWC = ['ニュースが読めるコース', '数字と心で考えるコース'];
   const ALL = 'ぜんぶのコースを修了！ 町のお金のことなら、もうなんでも話せるね。';
   const arr = k => { try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
   const tried = { play: arr('azakei_play_tried'), lab: arr('azakei_lab_tried') };
@@ -69,7 +83,7 @@
   // トップの帯：コースごとに、印・名前・進み具合だけ
   if (mini) {
     mini.innerHTML = `<div class="csm-head"><p class="csm-h"><span aria-hidden="true">路</span>学びのコース</p><p class="csm-s">5 つの遊びをつないだ ${C.length} つのコース。${full ? `${full} コース修了しています。` : '遊ぶと駅に印がつきます。'}</p><a class="csm-all" href="mypage.html#course">コースを見る →</a></div>
-      <ul class="csm-list">${res.map(({ c, d }, ci) => { const n = d.filter(Boolean).length; return `<li style="--c:${c[3]};--ci:${ci}"><a href="mypage.html#course"><span class="csm-seal" aria-hidden="true">${c[0]}</span><b>${c[1]}</b><span class="csm-dots" aria-label="${n} / 5">${d.map(x => `<i class="${x ? 'is-on' : ''}"></i>`).join('')}</span>${n === d.length ? '<em>修了</em>' : ''}</a></li>`; }).join('')}</ul>`;
+      <ul class="csm-list">${res.map(({ c, d }, ci) => { const n = d.filter(Boolean).length; return `<li style="--c:${c[3]};--ci:${ci}"><a href="mypage.html#course"><span class="csm-seal" aria-hidden="true">${c[0]}</span><b>${c[1]}${NEWC.includes(c[1]) ? '<em class="csm-new">新</em>' : ''}</b><span class="csm-dots" aria-label="${n} / 5">${d.map(x => `<i class="${x ? 'is-on' : ''}"></i>`).join('')}</span>${n === d.length ? '<em>修了</em>' : ''}</a></li>`; }).join('')}</ul>`;
   }
   if (!box) return;
   const talk = text => `<div class="cs-talk"><span class="cs-face" aria-hidden="true">札</span><p>${esc(text)}</p><button type="button" class="cs-say" data-say="${esc(text)}">声で聞く</button></div>`;
@@ -86,7 +100,7 @@
     <div class="cs-list">${res.map(({ c, d }, ci) => {
       const n = d.filter(Boolean).length, all = n === d.length, next = c[4].find((id, k) => !d[k]);
       return `<article class="cs-c${all ? ' is-full' : ''}" style="--c:${c[3]};--ci:${ci}">
-        <div class="cs-top"><span class="cs-seal" aria-hidden="true">${c[0]}</span><div><h3>${c[1]}</h3><p>${c[2]}</p></div><span class="cs-n">${n} / ${d.length}</span></div>
+        <div class="cs-top"><span class="cs-seal" aria-hidden="true">${c[0]}</span><div><h3>${c[1]}${NEWC.includes(c[1]) ? '<em class="cs-new">新しいコース</em>' : ''}</h3><p>${c[2]}</p></div><span class="cs-n">${n} / ${d.length}</span></div>
         <ol class="cs-line" style="--p:${(n / d.length * 100).toFixed(0)}">${c[4].map((id, k) => `<li class="${d[k] ? 'is-on' : ''}${id === next ? ' is-next' : ''}" style="--k:${k}"><a href="${S[id][5]}"><span aria-hidden="true">${S[id][2]}</span><small>${esc(S[id][3])}</small></a></li>`).join('')}</ol>
         <p class="cs-go">${all ? '<span class="cs-done">修了</span>このコースは、ぜんぶ遊びました。' : `<a href="${S[next][5]}">次は「${esc(S[next][3])}」 →</a>`}</p>
         ${all ? talk(c[5]) + '<span class="cs-stamp" aria-hidden="true">修了</span>' : ''}

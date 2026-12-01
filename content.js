@@ -27,7 +27,7 @@ window.AZAKEI = {
     { date: '2026-11-30', seal: '配', tone: 'green', href: 'sim.html#butsuryu', eyebrow: '経済ラボ', title: '荷物はふえる、運転手はへる', text: '物流の 2024 年問題。宅配会社の社長として、賃上げ・置き配・共同配送・機械化で 5 年を乗りきろう。' },
     { date: '2026-11-30', seal: '豆', tone: 'paper', href: 'quiz.html#choco', eyebrow: 'あそび場', title: '100 円のチョコ、だれがいくら？', text: '板チョコの 100 円、カカオ農家にはいくら届く？ 4 つに配って予想して、フェアトレードも知ろう。' },
     { date: '2026-11-30', seal: '債', tone: 'paper', href: 'sim.html#saimu', eyebrow: '経済ラボ', title: 'まちの借金 10 年', text: '町長として 10 年。税と支出を決めて、借金と利子にのまれずに町を守れる？ 金利が上がる年もあります。' },
-    { date: '2026-11-29', seal: '路', tone: 'green', href: 'mypage.html#course', eyebrow: 'わたしの記録', title: '学びのコース', text: 'お店・買い物・社会・市場・暮らし。5 つの遊びをつないだ 7 つのコースで、修了のハンコを集めよう。' },
+    { date: '2026-11-29', seal: '路', tone: 'green', href: 'mypage.html#course', eyebrow: 'わたしの記録', title: '学びのコース', text: 'お店・買い物・社会・市場・暮らし。5 つの遊びをつないだ 9 つのコースで、修了のハンコを集めよう。' },
     { date: '2026-11-29', seal: '募', tone: 'shu', href: 'sim.html#cf', eyebrow: '経済ラボ', title: 'クラウドファンディングで集めよう', text: '目標 12 万円。ステッカー・T シャツ・記念プレートをいくらにする？ 60 人の応援者から集めよう。' },
     { date: '2026-11-29', seal: '誘', tone: 'dark', href: 'quiz.html#incen', eyebrow: 'あそび場', title: 'ルールで、みんなは動く？', text: '放置自転車を届けたら 100 円。いいルールに見えて、思わぬことが起きるかも。4 つのこまりごとに挑戦。' },
     { date: '2026-11-29', seal: '規', tone: 'gold', href: 'sim.html#kibo', eyebrow: '経済ラボ', title: 'どの工場でつくる？', text: '100 個と 5 万個、いちばん安くつくれる工場は同じ？ 固定費と変動費で、規模の経済を体験しよう。' },
