@@ -8,7 +8,7 @@
 (function () {
   const box = document.querySelector('[data-trophy]');
   if (!box) return;
-  if (!document.querySelector('link[href^="trophy.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'trophy.css?v=20261202h'; document.head.appendChild(l); }
+  if (!document.querySelector('link[href^="trophy.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'trophy.css?v=20261202i'; document.head.appendChild(l); }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* [棚, id, 一字, 名前, 記録のキー, 単位, 配列の長さで数える] */
   const T = [
@@ -46,6 +46,7 @@
     ['play','zeibako','箱','その税金、どの箱？','azakei_zeibako','点',0],
     ['play','shift','動','そのニュースで、グラフはどう動く？','azakei_shift','/ 8',0],
     ['play','gdp','産','それ、GDP に入る？','azakei_gdp','/ 10',0],
+    ['play','kokoro','心','心のくせ実験室','azakei_kokoro','/ 5',0],
     ['play','zeidan','段','税の階段','azakei_zeidan_best','点',0],
     ['play','kawa','川','川上の工場','azakei_kawa','',0],
     ['play','koen','園','みんなの公園','azakei_koen','',0],

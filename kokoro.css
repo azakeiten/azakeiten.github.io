@@ -1,0 +1,84 @@
+/* あそび場「心のくせ実験室」（kokoro.js が読みこむ） */
+.kr { --kr-ink: #2a2140; --kr-ac: #7b5fb0; --kr-shaken: #c8642c; --kr-seen: #2f7a52; overflow: clip; padding: clamp(16px, 3vw, 28px); border-radius: 28px; color: var(--kr-ink); background: radial-gradient(90% 70% at 100% 0, #efe6fb, transparent 60%), linear-gradient(165deg, #f6f3f9, #e8e2ee); box-shadow: inset 0 0 0 1px rgba(42, 33, 64, .14), 0 24px 46px -30px rgba(40, 20, 60, .5); }
+.kr button { font: inherit; cursor: pointer; color: inherit; touch-action: manipulation; }
+.kr-intro { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(16px, 3vw, 32px); align-items: center; }
+.kr-brain { position: relative; display: grid; place-items: center; width: 130px; height: 130px; }
+.kr-brain span { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--kr-ac); color: #fff; font-family: 'Shippori Mincho', serif; font-size: 40px; font-weight: 800; box-shadow: 0 0 0 8px rgba(123, 95, 176, .16); }
+.kr-brain i { position: absolute; inset: 0; border-radius: 50%; border: 2px dashed rgba(123, 95, 176, .45); animation: kr-rot 14s linear infinite; }
+.kr-brain i:nth-child(3) { inset: 10px; animation-duration: 9s; animation-direction: reverse; border-style: dotted; } .kr-brain i:nth-child(4) { inset: -8px; animation-duration: 20s; opacity: .5; }
+@keyframes kr-rot { to { transform: rotate(360deg); } }
+.kr-kicker { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--kr-ac); }
+.kr-h { margin: 2px 0 8px; font-family: 'Shippori Mincho', serif; font-size: clamp(26px, 4vw, 36px); font-weight: 800; letter-spacing: .04em; }
+.kr-p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.85; max-width: 44em; } .kr-p b { color: var(--kr-ac); }
+.kr-best { margin: 0 0 12px; font-size: 13px; } .kr-best b { font-size: 18px; color: var(--kr-ac); }
+.kr-go { display: inline-flex; padding: 12px 24px; border: 0; border-radius: 14px; background: var(--kr-ink); color: #fff !important; font-weight: 800; font-size: 15px; box-shadow: 0 5px 0 #000; transition: transform .15s, box-shadow .15s, opacity .2s; }
+.kr-go:active { transform: translateY(4px); box-shadow: 0 1px 0 #000; } .kr-go:disabled { opacity: .45; cursor: default; }
+/* 遊ぶ画面 */
+.kr-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-weight: 800; }
+.kr-no { font-family: 'Shippori Mincho', serif; font-size: 18px; }
+.kr-dots { display: flex; gap: 6px; } .kr-dots i { width: 22px; height: 6px; border-radius: 3px; background: rgba(42, 33, 64, .15); } .kr-dots i.is-done { background: var(--kr-ac); } .kr-dots i.is-now { background: var(--kr-ink); }
+.kr-stage { display: flex; flex-direction: column; gap: 14px; }
+.kr-stage.is-in > :first-child { animation: kr-in .4s cubic-bezier(.2, .9, .3, 1.2); }
+@keyframes kr-in { from { opacity: 0; transform: translateY(-10px); } }
+.kr-q { margin: 0; font-size: clamp(16px, 2.2vw, 19px); font-weight: 700; line-height: 1.7; } .kr-q b { color: var(--kr-ac); } .kr-q .kr-lose { color: var(--kr-shaken); }
+.kr-stage button[data-c].is-picked { box-shadow: inset 0 0 0 3px var(--kr-ac), 0 4px 0 var(--kr-ac) !important; }
+.kr-stage button[data-c]:disabled:not(.is-picked) { opacity: .5; cursor: default; }
+/* 1 ひき肉 */
+.kr-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.kr-pack { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 10px; border: 0; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 2px rgba(42, 33, 64, .2), 0 4px 0 rgba(42, 33, 64, .2); transition: transform .12s; }
+.kr-pack:hover:not(:disabled) { transform: translateY(-2px); }
+.kr-meat { width: 86%; height: 56px; border-radius: 10px; background: radial-gradient(circle at 30% 40%, #f5d6cf 0 7%, transparent 8%), radial-gradient(circle at 70% 60%, #f5d6cf 0 6%, transparent 7%), radial-gradient(circle at 50% 25%, #f5d6cf 0 5%, transparent 6%), #c9554a; box-shadow: inset 0 0 0 4px #fff, 0 0 0 1px #ddd; }
+.kr-pack b { font-family: 'Shippori Mincho', serif; font-size: 22px; } .kr-pack small { font-size: 12px; color: #5d5f68; }
+.kr-same { align-self: center; padding: 8px 22px; border: 0; border-radius: 999px; background: #fff; font-weight: 800; box-shadow: inset 0 0 0 2px rgba(42, 33, 64, .25); }
+/* 2 コイン */
+.kr-coin { display: flex; justify-content: center; gap: 14px; }
+.kr-coin span { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3c4, #e3b341 60%, #b98a1c); color: #6b4a0c; font-family: 'Shippori Mincho', serif; font-size: 24px; font-weight: 800; box-shadow: 0 4px 0 #8a6612; animation: kr-flip 2.4s ease-in-out infinite; }
+.kr-coin span:last-child { animation-delay: 1.2s; filter: saturate(.6) brightness(.95); }
+@keyframes kr-flip { 0%, 70%, 100% { transform: rotateY(0); } 85% { transform: rotateY(180deg); } }
+.kr-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.kr-opts button { padding: 12px; border: 0; border-radius: 12px; background: #fff; font-weight: 800; box-shadow: inset 0 0 0 2px rgba(42, 33, 64, .2), 0 3px 0 rgba(42, 33, 64, .2); transition: transform .12s; }
+.kr-opts button:hover:not(:disabled) { transform: translateY(-2px); }
+/* 3 くじ */
+.kr-wheel { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.kr-num { display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; background: conic-gradient(#7b5fb0 0 25%, #c8642c 0 50%, #2f7a52 0 75%, #e3b341 0); color: #fff; font-family: 'Shippori Mincho', serif; font-size: 34px; font-weight: 800; text-shadow: 0 2px 0 rgba(0, 0, 0, .3); box-shadow: inset 0 0 0 10px rgba(255, 255, 255, .25); }
+.kr-num.is-stop { animation: kr-pop .4s cubic-bezier(.3, 1.6, .5, 1); } @keyframes kr-pop { from { transform: scale(.7); } }
+.kr-spin { padding: 10px 18px; border: 0; border-radius: 12px; background: var(--kr-ac); color: #fff; font-weight: 800; } .kr-spin[hidden] { display: none; }
+.kr-ask { display: flex; flex-direction: column; gap: 10px; animation: kr-in .4s; } .kr-ask[hidden] { display: none; }
+.kr-slide { display: flex; align-items: center; gap: 12px; } .kr-slide input { flex: 1; accent-color: var(--kr-ac); height: 28px; }
+.kr-slide output { min-width: 2.4em; font-family: 'Shippori Mincho', serif; font-size: 30px; font-weight: 800; color: var(--kr-ac); text-align: right; }
+.kr-ask .kr-go { align-self: flex-start; }
+/* 4 登録 */
+.kr-form { display: flex; flex-direction: column; gap: 10px; max-width: 460px; padding: 16px 18px; border-radius: 12px; background: #fff; box-shadow: 0 1px 0 #ddd, 0 10px 20px -14px rgba(0, 0, 0, .4); }
+.kr-fh { margin: 0; padding-bottom: 8px; border-bottom: 1px solid #e5e1ea; font-weight: 800; }
+.kr-form label { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: #5d5f68; line-height: 1.6; } .kr-form input { margin-top: 3px; accent-color: var(--kr-ac); }
+.kr-form .kr-go { align-self: flex-start; }
+/* 5 ポップコーン */
+.kr-pops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: end; }
+.kr-pops button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 6px; border: 0; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 2px rgba(42, 33, 64, .2), 0 4px 0 rgba(42, 33, 64, .2); transition: transform .12s; }
+.kr-pops button:hover:not(:disabled) { transform: translateY(-2px); }
+.kr-cup { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 96px; }
+.kr-cup i { display: block; width: calc(.7 * var(--s, 100%)); height: var(--s, 100%); background: radial-gradient(circle at 20% 8%, #fff8e0 0 9%, transparent 10%), radial-gradient(circle at 55% 4%, #fff8e0 0 10%, transparent 11%), radial-gradient(circle at 82% 10%, #fff8e0 0 9%, transparent 10%), repeating-linear-gradient(90deg, #c2412e 0 8px, #fff 8px 16px); clip-path: polygon(0 12%, 100% 12%, 88% 100%, 12% 100%); border-radius: 30% 30% 0 0 / 14% 14% 0 0; }
+.kr-pops b { font-family: 'Shippori Mincho', serif; font-size: 22px; } .kr-pops small { font-weight: 800; }
+/* 種明かし */
+.kr-rev { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 16px; background: #fff; box-shadow: inset 5px 0 0 var(--c); animation: kr-in .45s cubic-bezier(.2, .9, .3, 1.2); }
+.kr-rev.is-shaken { --c: var(--kr-shaken); } .kr-rev.is-seen { --c: var(--kr-seen); }
+.kr-rev p { margin: 0; font-size: 13.5px; line-height: 1.85; } .kr-rev p b { color: var(--kr-ac); }
+.kr-tag { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--c); }
+.kr-tag b { padding: 2px 10px; border-radius: 999px; background: var(--c); color: #fff !important; font-size: 13px; }
+.kr-rev .kr-go { align-self: flex-start; }
+/* 結果 */
+.kr-end { text-align: center; animation: kr-in .45s; }
+.kr-eseal { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--kr-ac); color: #fff; font-family: 'Shippori Mincho', serif; font-size: 30px; font-weight: 800; box-shadow: 0 0 0 6px rgba(123, 95, 176, .18); }
+.kr-big { margin: 8px 0 0; font-size: 16px; font-weight: 700; } .kr-big b { font-family: 'Shippori Mincho', serif; font-size: 52px; color: var(--kr-ac); }
+.kr-title { margin: 0 0 8px; font-size: 19px; font-weight: 800; } .kr-title em { margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: var(--kr-ac); color: #fff; font-style: normal; font-size: 12px; }
+.kr-note { max-width: 40em; margin: 0 auto 14px; font-size: 13.5px; line-height: 1.8; color: #4a4458; }
+.kr-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin-bottom: 12px; text-align: left; }
+.kr-cards > div { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 12px; background: #fff; box-shadow: inset 0 4px 0 var(--c); }
+.kr-cards .is-shaken { --c: var(--kr-shaken); } .kr-cards .is-seen { --c: var(--kr-seen); }
+.kr-cards p { margin: 0; font-weight: 800; font-size: 15px; } .kr-cards p span { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 999px; background: var(--c); color: #fff; font-size: 11px; vertical-align: 2px; }
+.kr-cards small { font-size: 12.5px; line-height: 1.6; color: #4a4458; }
+.kr-cards dl { margin: 4px 0 0; font-size: 12px; line-height: 1.6; } .kr-cards dt { font-weight: 800; color: var(--kr-ac); } .kr-cards dd { margin: 0 0 4px; color: #5d5f68; }
+.kr-sum { margin-bottom: 14px; padding: 12px 14px; border-radius: 14px; background: #fff; text-align: left; font-size: 13.5px; line-height: 1.85; } .kr-sum p { margin: 0; } .kr-sum b { display: block; font-size: 15px; } .kr-sum a { color: var(--kr-ac); font-weight: 700; }
+.kr-end .lt { text-align: left; }
+@media (max-width: 600px) { .kr-intro { grid-template-columns: 1fr; } .kr-brain { margin: 0 auto; } .kr-opts { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .kr *, .kr *::before, .kr *::after { animation: none !important; transition: none !important; } }
