@@ -1,0 +1,60 @@
+/* 経済ラボ「わたしの物価のものさし」（kago.js が読みこむ） */
+.kg { --kg-ink: #26231f; --kg-hot: #c2412e; --kg-cool: #2f6fa0; overflow: clip; padding: clamp(16px, 3vw, 28px); border-radius: 28px; color: var(--kg-ink); background: radial-gradient(100% 70% at 100% 0, #fdeede, transparent 60%), linear-gradient(165deg, #f7f2ea, #e9e3d8); box-shadow: inset 0 0 0 1px rgba(38, 35, 31, .14), 0 24px 46px -30px rgba(50, 25, 10, .5); }
+.kg button { font: inherit; cursor: pointer; color: inherit; touch-action: manipulation; }
+.kg-intro { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(16px, 3vw, 32px); align-items: center; }
+.kg-basket { position: relative; width: 150px; padding-top: 34px; }
+.kg-handle { position: absolute; left: 22px; right: 22px; top: 0; height: 60px; border: 6px solid #a8743a; border-bottom: 0; border-radius: 60px 60px 0 0; }
+.kg-in { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; padding: 8px 6px 12px; border-radius: 6px 6px 22px 22px; background: repeating-linear-gradient(90deg, #c99456 0 8px, #b07c42 8px 16px); box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .15); }
+.kg-in i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--c); color: #fff; font-style: normal; font-family: 'Shippori Mincho', serif; font-weight: 800; font-size: 14px; animation: kg-drop .5s var(--d) cubic-bezier(.3, 1.5, .5, 1) both; }
+@keyframes kg-drop { from { transform: translateY(-40px); opacity: 0; } }
+.kg-kicker { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--kg-hot); }
+.kg-h { margin: 2px 0 8px; font-family: 'Shippori Mincho', serif; font-size: clamp(26px, 4vw, 36px); font-weight: 800; letter-spacing: .04em; }
+.kg-p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.85; max-width: 46em; } .kg-p b { color: var(--kg-hot); }
+.kg-best { margin: 0 0 12px; font-size: 13px; } .kg-best b { font-size: 18px; color: var(--kg-hot); }
+.kg-go { display: inline-flex; padding: 12px 24px; border: 0; border-radius: 14px; background: var(--kg-ink); color: #fff !important; font-weight: 800; font-size: 15px; box-shadow: 0 5px 0 #000; transition: transform .15s, box-shadow .15s; }
+.kg-go:active { transform: translateY(4px); box-shadow: 0 1px 0 #000; }
+.kg-next[hidden] { display: none; } .kg-next { margin: 8px auto 0; }
+.kg-play { display: flex; flex-direction: column; gap: 12px; }
+.kg-mission { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; border-radius: 14px; background: var(--kg-ink); color: #fff; }
+.kg-mission.is-in { animation: kg-in .4s cubic-bezier(.2, .9, .3, 1.2); } @keyframes kg-in { from { opacity: 0; transform: translateY(-10px); } }
+.kg-mno { font-size: 11.5px; font-weight: 800; letter-spacing: .12em; color: #f1b43a; } .kg-mission b { font-size: 15px; line-height: 1.6; }
+/* 温度計のようなメーター */
+.kg-meters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kg-meter { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; align-items: center; gap: 4px 10px; padding: 10px 14px; border-radius: 16px; background: #fff; }
+.kg-meter p { grid-column: 1 / -1; margin: 0; font-size: 12px; font-weight: 800; color: #5d5f68; }
+.kg-tube { position: relative; height: 16px; border-radius: 8px; background: linear-gradient(90deg, #e3edf6, #fbe3da); overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); }
+.kg-tube i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--v, 0%); border-radius: 8px; background: linear-gradient(90deg, #f1b43a, var(--kg-hot)); transition: width .5s cubic-bezier(.3, 1.3, .5, 1); }
+.kg-meter.is-fam .kg-tube i { background: linear-gradient(90deg, #b9b4aa, #7d776c); }
+.kg-meter b { font-family: 'Shippori Mincho', serif; font-size: 26px; font-weight: 800; min-width: 3.2em; text-align: right; transition: color .3s; }
+.kg-meter b.is-hot { color: var(--kg-hot); } .kg-meter b.is-cool { color: var(--kg-cool); }
+/* 品目 */
+.kg-rows { display: grid; gap: 6px; padding: 10px; border-radius: 16px; background: #fff; }
+.kg-row { display: grid; grid-template-columns: 34px minmax(6.5em, 9em) minmax(0, 1fr) 3em auto; align-items: center; gap: 10px; }
+.kg-s { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--c); color: #fff; font-family: 'Shippori Mincho', serif; font-weight: 800; }
+.kg-n b { display: block; font-size: 13.5px; } .kg-n small { font-weight: 800; font-size: 12px; color: #5d5f68; } .kg-n small.is-up { color: var(--kg-hot); } .kg-n small.is-down { color: var(--kg-cool); }
+.kg-bar { height: 14px; border-radius: 7px; background: rgba(38, 35, 31, .07); overflow: hidden; } .kg-bar i { display: block; height: 100%; border-radius: 7px; background: var(--c); transition: width .35s; }
+.kg-pct { font-weight: 800; font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
+.kg-step { display: flex; gap: 4px; } .kg-step button { width: 34px; height: 34px; border: 0; border-radius: 50%; background: #f3eee4; font-weight: 800; font-size: 17px; box-shadow: inset 0 0 0 1.5px rgba(38, 35, 31, .25); }
+.kg-step button:active { transform: scale(.92); }
+.kg-lockrows .kg-step button { opacity: .3; cursor: default; }
+.kg-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; } .kg-tools button { padding: 7px 12px; border: 0; border-radius: 10px; background: #fff; font-weight: 800; font-size: 12.5px; box-shadow: inset 0 0 0 1.5px rgba(38, 35, 31, .25); } .kg-tools small { font-size: 11.5px; color: #5d5f68; }
+.kg-ans { display: flex; flex-wrap: wrap; gap: 8px; } .kg-ans:empty { display: none; }
+.kg-ans button { padding: 10px 18px; border: 0; border-radius: 12px; background: #fff; font-weight: 800; box-shadow: inset 0 0 0 2px var(--kg-ink), 0 3px 0 var(--kg-ink); }
+.kg-ans button:disabled { cursor: default; opacity: .5; } .kg-ans button.is-ok { opacity: 1; background: #e6f2ea; box-shadow: inset 0 0 0 3px #2f7a52, 0 3px 0 #2f7a52; } .kg-ans button.is-ng { opacity: 1; }
+.kg-fb { min-height: 2.4em; margin: 0; font-size: 13.5px; line-height: 1.8; } .kg-fb b { display: block; font-size: 15px; } .kg-fb.is-ok b { color: #2f7a52; } .kg-fb.is-ng b { color: var(--kg-hot); }
+/* 結果 */
+.kg-end { text-align: center; animation: kg-in .45s; }
+.kg-eseal { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--kg-hot); color: #fff; font-family: 'Shippori Mincho', serif; font-size: 30px; font-weight: 800; box-shadow: 0 0 0 6px rgba(194, 65, 46, .16); }
+.kg-big { margin: 8px 0 0; font-size: 18px; font-weight: 700; } .kg-big b { font-family: 'Shippori Mincho', serif; font-size: 52px; color: var(--kg-hot); }
+.kg-title { margin: 0 0 14px; font-size: 19px; font-weight: 800; } .kg-title em { margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: var(--kg-hot); color: #fff; font-style: normal; font-size: 12px; } .kg-title small { margin-left: 8px; font-size: 12px; color: #5d5f68; }
+.kg-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; text-align: left; }
+.kg-three div { padding: 10px 12px; border-radius: 12px; background: #fff; box-shadow: inset 0 4px 0 var(--kg-hot); } .kg-three p { margin: 0 0 4px; font-weight: 800; } .kg-three small { font-size: 12px; line-height: 1.65; color: #4d5058; }
+.kg-sum { margin-bottom: 14px; padding: 12px 14px; border-radius: 14px; background: #fff; text-align: left; font-size: 13.5px; line-height: 1.85; } .kg-sum p { margin: 0; } .kg-sum b { display: block; font-size: 15px; } .kg-sum a { color: var(--kg-hot); font-weight: 700; }
+.kg-end .lt { text-align: left; }
+@media (max-width: 640px) {
+  .kg-intro { grid-template-columns: 1fr; } .kg-basket { margin: 0 auto; }
+  .kg-meters { position: sticky; top: 64px; z-index: 2; } .kg-meter { padding: 8px 10px; box-shadow: 0 6px 14px -10px rgba(0, 0, 0, .4); } .kg-meter b { font-size: 21px; }
+  .kg-row { grid-template-columns: 30px minmax(0, 1fr) 2.6em auto; gap: 8px; } .kg-bar { grid-column: 2 / 3; grid-row: 2; } .kg-s { grid-row: span 2; width: 30px; height: 30px; }
+  .kg-step { grid-row: span 2; grid-column: 4; } .kg-pct { grid-row: span 2; grid-column: 3; } .kg-three { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .kg *, .kg *::before, .kg *::after { animation: none !important; transition: none !important; } }

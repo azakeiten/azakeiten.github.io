@@ -16,8 +16,8 @@
   const TYPES = { lion: 'ライオンタイプ', fox: 'キツネタイプ', turtle: 'カメタイプ', rabbit: 'ウサギタイプ' };
   const pct = (a, b) => Math.min(100, Math.round(a / b * 100));
   // [印, 名前, 大きな数字, 単位, 説明, 進み具合(0〜100 か null), リンク, リンクの文字, 済み？]
-  // 経済ラボで「済」がついた実験の数（40 の実験。ためした印 azakei_lab_tried ＋ クリアの記録）
-  const LAB_KEYS = { '#sim-main': 'azakei_sim_run', '#updown': 'azakei_chart_reader', '#okozukai': 'azakei_ozk_master', '#fx': 'azakei_fx_master', '#oku': 'azakei_oku', '#budget': 'azakei_budget', '#bungyo': 'azakei_bungyo', '#ginko': 'azakei_ginko', '#nesage': 'azakei_nesage', '#danryoku': 'azakei_danryoku', '#kibo': 'azakei_kibo', '#cf': 'azakei_cf', '#saimu': 'azakei_saimu', '#butsuryu': 'azakei_butsuryu', '#tsumitate': 'azakei_tsumitate', '#kokoku': 'azakei_kokoku', '#kisei': 'azakei_kisei', '#gini': 'azakei_gini', '#tenbin': 'azakei_tenbin', '#pazuru': 'azakei_pazuru', '#koubou': 'azakei_village', '#tsuuka': 'azakei_tsuuka', '#seri': 'azakei_seri', '#asagohan': 'azakei_asagohan', '#kinri': 'azakei_kinri', '#hoken': 'azakei_hoken', '#ike': 'azakei_ike' };
+  // 経済ラボで「済」がついた実験の数（41 の実験。ためした印 azakei_lab_tried ＋ クリアの記録）
+  const LAB_KEYS = { '#sim-main': 'azakei_sim_run', '#updown': 'azakei_chart_reader', '#okozukai': 'azakei_ozk_master', '#fx': 'azakei_fx_master', '#oku': 'azakei_oku', '#budget': 'azakei_budget', '#bungyo': 'azakei_bungyo', '#ginko': 'azakei_ginko', '#nesage': 'azakei_nesage', '#danryoku': 'azakei_danryoku', '#kibo': 'azakei_kibo', '#cf': 'azakei_cf', '#saimu': 'azakei_saimu', '#butsuryu': 'azakei_butsuryu', '#tsumitate': 'azakei_tsumitate', '#kokoku': 'azakei_kokoku', '#kisei': 'azakei_kisei', '#gini': 'azakei_gini', '#tenbin': 'azakei_tenbin', '#kago': 'azakei_kago', '#pazuru': 'azakei_pazuru', '#koubou': 'azakei_village', '#tsuuka': 'azakei_tsuuka', '#seri': 'azakei_seri', '#asagohan': 'azakei_asagohan', '#kinri': 'azakei_kinri', '#hoken': 'azakei_hoken', '#ike': 'azakei_ike' };
   const labSet = new Set([].concat(get('azakei_lab_tried', []) || []));
   Object.entries(LAB_KEYS).forEach(([h, k]) => { try { if (localStorage.getItem(k)) labSet.add(h); } catch (e) {} });
   if (get('azakei_shop', []).length >= 3) labSet.add('#shop');
@@ -50,7 +50,7 @@
   const RANKS = [[0, '見学者', '見', 'まずは、気になるカードから'], [4, '見習い部員', '習', 'いい調子。いろいろ試してみよう'], [10, '研究員', '研', 'サイトのことが、だいぶわかってきたね'], [16, '主任エコノミスト', '主', 'ここまで来た人は、なかなかいません'], [22, '麻経マスター', '極', 'ぜんぶの遊びを知りつくした人']];
   const ri = RANKS.reduce((a, r, i) => score >= r[0] ? i : a, 0), rank = RANKS[ri], nextR = RANKS[ri + 1];
   const nextC = C.find(c => !c[8]);
-  const NUDGE = { 勝: 'ニュースの予報を読んで、預金・株・外貨などのカードを出そう', 字: '毎日ちがう盤。カギを解いて、二重マスの最後の問題へ', 研: '40 の実験のうち、まだ「済」がついていないものから', 貨: '「この国のお金は？」に答えて、コインを図鑑に', 店: '4 つのつまみで、文化祭のお店を黒字にしよう', 為: '1 ドルが何円かを動かして、円高・円安を体験', 歴: '年表のできごとを 2 つ。先に起きたのはどっち？', 探: 'まだ見ていないページに、新しい発見があるかも', 億: 'チップを賭けて答える経済クイズ。まずは 40 枚をめざそう', 復: 'まちがえた問題だけを、もう一度。全問正解でリストが空に', 辞: '1 枚ずつめくって覚える単語カード。まずは 30 語から', 週: '毎週月曜に変わる 1 問。3 週続けて正解しよう', 診: 'YES と NO で答えるだけ。あなたはどの動物タイプ？', 遣: '1 年でおこづかいをやりくり。自転車は買えるかな', 読: '株価のチャートは、上がる？ 下がる？', 歩: '文化祭の教室を、3D で順番に見て回ろう', 種: '6 つの欄をうめると、自分のビジネスプランが完成' };
+  const NUDGE = { 勝: 'ニュースの予報を読んで、預金・株・外貨などのカードを出そう', 字: '毎日ちがう盤。カギを解いて、二重マスの最後の問題へ', 研: '41 の実験のうち、まだ「済」がついていないものから', 貨: '「この国のお金は？」に答えて、コインを図鑑に', 店: '4 つのつまみで、文化祭のお店を黒字にしよう', 為: '1 ドルが何円かを動かして、円高・円安を体験', 歴: '年表のできごとを 2 つ。先に起きたのはどっち？', 探: 'まだ見ていないページに、新しい発見があるかも', 億: 'チップを賭けて答える経済クイズ。まずは 40 枚をめざそう', 復: 'まちがえた問題だけを、もう一度。全問正解でリストが空に', 辞: '1 枚ずつめくって覚える単語カード。まずは 30 語から', 週: '毎週月曜に変わる 1 問。3 週続けて正解しよう', 診: 'YES と NO で答えるだけ。あなたはどの動物タイプ？', 遣: '1 年でおこづかいをやりくり。自転車は買えるかな', 読: '株価のチャートは、上がる？ 下がる？', 歩: '文化祭の教室を、3D で順番に見て回ろう', 種: '6 つの欄をうめると、自分のビジネスプランが完成' };
   box.innerHTML = `<div class="my-rank">
       <span class="my-rank-seal" aria-hidden="true">${rank[2]}</span>
       <div class="my-rank-body"><p class="my-rank-label">いまの称号</p><p class="my-rank-name">${rank[1]}</p><p class="my-rank-msg">${rank[3]}</p>
