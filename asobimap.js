@@ -66,7 +66,8 @@
   head.className = 'am-head';
   head.innerHTML = `<div class="am-top"><p class="am-title"><span class="am-ticket" aria-hidden="true">${T.seal}</span><b>${T.title}</b><small>${T.sub(items.length)}</small></p>
     <div class="am-prog"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="${R}" class="am-ring-bg"/><circle cx="30" cy="30" r="${R}" class="am-ring" style="stroke-dasharray:${LEN.toFixed(1)};stroke-dashoffset:${LEN.toFixed(1)}"/></svg><p><b data-am="n">0</b><small>/ ${items.length} ${T.doneWord}</small></p></div>
-    <a class="am-next" href="#" data-am="next"><small>次はこれ</small><span class="am-s" data-am="ns"></span><b data-am="nn"></b><i aria-hidden="true">→</i></a></div>
+    <a class="am-next" href="#" data-am="next"><small>次はこれ</small><span class="am-s" data-am="ns"></span><b data-am="nn"></b><i aria-hidden="true">→</i></a>
+    <button type="button" class="am-omk" data-am="omk"><span class="am-omk-r" aria-hidden="true"><i></i><i></i><i></i></span><span><small>迷ったら</small><b>おまかせ</b></span></button></div>
     <div class="am-chips" role="group" aria-label="${T.unit}のなかま">${CATS.map(([k, t], i) => `<button type="button" data-c="${k}" aria-pressed="${i === 0}">${t}<small>${cnt(k)}</small></button>`).join('')}</div>`;
   board.before(head);
   const H = k => head.querySelector(`[data-am="${k}"]`);
@@ -80,6 +81,16 @@
     if (nx) { a.href = href(nx); H('ns').textContent = nx.querySelector('.am-s').textContent; H('nn').textContent = nx.querySelector('b').textContent; a.dataset.cat = nx.dataset.cat; const ns = H('ns'); if (CFG.col) ns.style.background = CFG.col[cat1(nx)][0]; }
   }
   refresh();
+  /* 「おまかせ」：スロットで 1 つ選ぶ（omakase.js は、はじめて押したときに読みこむ） */
+  head.addEventListener('click', e => {
+    const b = e.target.closest('[data-am="omk"]'); if (!b) return;
+    if (window.AZAKEI_OMAKASE) { window.AZAKEI_OMAKASE(b); return; }
+    if (b.dataset.busy) return; b.dataset.busy = '1';
+    const s = document.createElement('script');
+    s.src = 'omakase.js?v=' + ((((document.querySelector('script[src*="asobimap.js"]') || {}).src) || '').split('v=')[1] || '1');
+    s.onload = () => { delete b.dataset.busy; if (window.AZAKEI_OMAKASE) window.AZAKEI_OMAKASE(b); };
+    document.body.appendChild(s);
+  });
   head.addEventListener('click', e => {
     const c = e.target.closest('[data-c]'); if (!c) return;
     head.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', b === c));

@@ -1,0 +1,43 @@
+/* 「おまかせ」ルーレット（omakase.js が読みこむ） */
+.omk-lock, .omk-lock body { overflow: hidden; }
+.omk { position: fixed; inset: 0; z-index: 1200; display: grid; place-items: center; padding: 16px; }
+.omk[hidden] { display: none; }
+.omk-back { position: absolute; inset: 0; background: rgba(12, 14, 18, .62); backdrop-filter: blur(3px); opacity: 0; transition: opacity .25s; }
+.omk.is-open .omk-back { opacity: 1; }
+.omk-card { position: relative; width: min(100%, 420px); padding: 22px 20px 18px; border-radius: 26px; color: #22252c; background: radial-gradient(120% 70% at 50% 0, #fff6dc, transparent 60%), #f6f1e6; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(0, 0, 0, .08); text-align: center; transform: translateY(20px) scale(.96); opacity: 0; transition: transform .3s cubic-bezier(.2, .9, .3, 1.2), opacity .25s; }
+.omk.is-open .omk-card { transform: none; opacity: 1; }
+.omk-x { position: absolute; right: 12px; top: 10px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .06); font: inherit; font-size: 20px; cursor: pointer; color: inherit; }
+.omk-k { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .14em; color: #b5432f; }
+.omk-h { margin: 2px 0 12px; font-family: 'Shippori Mincho', serif; font-size: 24px; font-weight: 800; }
+/* スロットの台 */
+.omk-machine { position: relative; padding: 12px; border-radius: 20px; background: linear-gradient(180deg, #c2412e, #8f2a1c); box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .25), 0 10px 20px -12px rgba(0, 0, 0, .6); }
+.omk-win { position: relative; height: 192px; overflow: hidden; border-radius: 12px; background: #fffdf8; box-shadow: inset 0 6px 12px rgba(0, 0, 0, .25); }
+.omk-win::before, .omk-win::after { content: ''; position: absolute; left: 0; right: 0; height: 64px; z-index: 1; pointer-events: none; }
+.omk-win::before { top: 0; background: linear-gradient(#fffdf8, rgba(255, 253, 248, .2)); } .omk-win::after { bottom: 0; background: linear-gradient(rgba(255, 253, 248, .2), #fffdf8); }
+.omk-reel { margin: 0; padding: 0; list-style: none; will-change: transform; }
+.omk-reel li { display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 16px; text-align: left; }
+.omk-reel span { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--c); color: #fff; font-family: 'Shippori Mincho', serif; font-size: 22px; font-weight: 800; }
+.omk-reel b { overflow: hidden; font-size: 15px; white-space: nowrap; text-overflow: ellipsis; }
+.omk.is-spinning .omk-reel { filter: blur(.6px); }
+.omk-reel li.is-hit { animation: omk-hit .6s cubic-bezier(.3, 1.6, .5, 1); } .omk-reel li.is-hit b { color: #b5432f; }
+@keyframes omk-hit { 40% { transform: scale(1.08); } }
+.omk-machine::after { content: ''; position: absolute; left: 12px; right: 12px; top: 50%; height: 64px; translate: 0 -50%; border-radius: 10px; box-shadow: inset 0 0 0 3px #f1b43a; pointer-events: none; }
+.omk-lamp { position: absolute; top: 50%; left: -6px; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: #f1b43a; box-shadow: 0 0 10px #f1b43a; }
+.omk-lamp.is-r { left: auto; right: -6px; }
+.omk.is-spinning .omk-lamp { animation: omk-blink .25s steps(2) infinite; }
+@keyframes omk-blink { 50% { opacity: .3; } }
+/* 当たり */
+.omk-pick { display: flex; align-items: center; gap: 14px; min-height: 76px; margin: 14px 0 8px; padding: 0 4px; text-align: left; opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .3s; }
+.omk-pick.is-show { opacity: 1; transform: none; }
+.omk-seal { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 16px; background: var(--c); color: #fff; font-family: 'Shippori Mincho', serif; font-size: 32px; font-weight: 800; box-shadow: 0 6px 0 rgba(0, 0, 0, .2); }
+.omk-pick b { display: block; font-family: 'Shippori Mincho', serif; font-size: 19px; line-height: 1.4; }
+.omk-pick small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.6; color: #4d5058; }
+.omk-pick em { display: inline-block; margin: 4px 6px 0 0; padding: 1px 8px; border-radius: 999px; background: rgba(0, 0, 0, .07); font-style: normal; font-size: 11.5px; font-weight: 700; } .omk-pick em.is-done { background: #e6f2ea; color: #2f7a52; }
+.omk-new { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 12px; font-size: 13px; cursor: pointer; } .omk-new.is-off { opacity: .45; } .omk-new input { accent-color: #b5432f; }
+.omk-btns { display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px; }
+.omk-spin, .omk-go { display: grid; place-items: center; min-height: 48px; padding: 0 14px; border: 0; border-radius: 14px; font: inherit; font-weight: 800; font-size: 15px; text-decoration: none; cursor: pointer; }
+.omk-spin { background: #fff; color: #22252c; box-shadow: inset 0 0 0 2px #22252c, 0 4px 0 #22252c; }
+.omk-go { background: #22252c; color: #fff !important; box-shadow: 0 4px 0 #000; transition: opacity .2s; }
+.omk-go.is-wait { opacity: .35; pointer-events: none; }
+.omk-spin:active, .omk-go:active { transform: translateY(3px); }
+@media (prefers-reduced-motion: reduce) { .omk *, .omk-card, .omk-back { animation: none !important; transition: none !important; } }

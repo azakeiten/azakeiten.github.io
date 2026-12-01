@@ -9481,3 +9481,16 @@ html.asb-pre body.asb-play > section.asb-keep, html.asb-pre-play body > section.
 .am-chips button[data-c="new"][aria-pressed="true"]{background:#b5432f;border-color:#b5432f;color:#fff}
 .am-wrap:has([data-asobimap="lab"]) .am-chips button[data-c="new"]{border-color:#b5432f;color:#b5432f}
 .am-wrap:has([data-asobimap="lab"]) .am-chips button[data-c="new"][aria-pressed="true"]{background:#b5432f;border-color:#b5432f;color:#fff}
+
+/* 「おまかせ」ボタン（asobimap.js。押すと omakase.js のルーレットが開く） */
+.am-omk { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 8px; border: 0; border-radius: 14px; background: #f1b43a; color: #2a2015; font: inherit; cursor: pointer; box-shadow: 0 3px 0 #a8761a; transition: transform .2s; }
+.am-omk:hover { transform: translateY(-2px); }
+.am-omk:active { transform: translateY(2px); box-shadow: 0 1px 0 #a8761a; }
+.am-omk > span:last-child { display: grid; text-align: left; line-height: 1.2; } .am-omk small { font-size: 10.5px; font-weight: 800; color: #8f2a1c; } .am-omk b { font-size: 14px; }
+.am-omk-r { display: flex; gap: 2px; padding: 4px; border-radius: 8px; background: #c2412e; }
+.am-omk-r i { width: 8px; height: 18px; border-radius: 2px; background: repeating-linear-gradient(180deg, #fffdf8 0 5px, #e9d9b8 5px 6px); background-size: 100% 12px; animation: am-omk-roll 1.2s linear infinite; }
+.am-omk-r i:nth-child(2) { animation-duration: .9s; } .am-omk-r i:nth-child(3) { animation-duration: 1.5s; }
+.am-omk:not(:hover) .am-omk-r i { animation-play-state: paused; }
+@keyframes am-omk-roll { to { background-position: 0 12px; } }
+@media (max-width: 600px) { .am-omk { width: 100%; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .am-omk-r i { animation: none; } }
