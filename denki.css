@@ -1,0 +1,58 @@
+/* 経済ラボ「町の電気をどうつくる？」（denki.js が読みこむ） */
+.dk { --dk-ink: #1d2530; overflow: clip; padding: clamp(16px, 3vw, 28px); border-radius: 28px; color: var(--dk-ink); background: linear-gradient(180deg, #e3eef6, #eef1ea 60%, #e6e4dc); box-shadow: inset 0 0 0 1px rgba(29, 37, 48, .14), 0 24px 46px -30px rgba(10, 30, 50, .5); transition: background .6s; }
+.dk.is-cloud { background: linear-gradient(180deg, #d5d9de, #e6e7e3 60%, #dfddd6); }
+.dk button { font: inherit; cursor: pointer; color: inherit; touch-action: manipulation; }
+.dk-intro { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(16px, 3vw, 32px); align-items: center; }
+.dk-sky { position: relative; width: 150px; height: 120px; border-radius: 16px; background: linear-gradient(#bfe0f3, #e9f3ea); overflow: hidden; }
+.dk-sun { position: absolute; left: 14px; top: 12px; width: 30px; height: 30px; border-radius: 50%; background: #f4c542; box-shadow: 0 0 0 6px rgba(244, 197, 66, .3); animation: dk-glow 3s ease-in-out infinite; }
+@keyframes dk-glow { 50% { box-shadow: 0 0 0 12px rgba(244, 197, 66, .15); } }
+.dk-mill { position: absolute; left: 70px; bottom: 0; width: 4px; height: 64px; background: #fff; }
+.dk-mill i { position: absolute; left: -16px; top: -16px; width: 36px; height: 36px; border-radius: 50%; background: conic-gradient(#fff 0 8%, transparent 8% 33%, #fff 33% 41%, transparent 41% 66%, #fff 66% 74%, transparent 74%); animation: dk-spin 3s linear infinite; }
+@keyframes dk-spin { to { transform: rotate(360deg); } }
+.dk-plant { position: absolute; right: 12px; bottom: 0; width: 34px; height: 30px; background: #7d7f86; box-shadow: 6px -16px 0 -4px #6a6c73; }
+.dk-bat { position: absolute; left: 20px; bottom: 6px; width: 28px; height: 16px; border-radius: 3px; background: linear-gradient(90deg, #6a55b5 60%, #ddd6f3 0); box-shadow: inset 0 0 0 2px #3f2f86; }
+.dk-kicker { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .14em; color: #2f7a52; }
+.dk-h { margin: 2px 0 8px; font-family: 'Shippori Mincho', serif; font-size: clamp(26px, 4vw, 36px); font-weight: 800; letter-spacing: .04em; }
+.dk-p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.85; max-width: 46em; } .dk-p b { color: #2f7a52; }
+.dk-best { margin: 0 0 12px; font-size: 13px; } .dk-best b { font-size: 18px; color: #2f7a52; }
+.dk-go { display: inline-flex; padding: 12px 24px; border: 0; border-radius: 14px; background: var(--dk-ink); color: #fff !important; font-weight: 800; font-size: 15px; box-shadow: 0 5px 0 #000; transition: transform .15s, box-shadow .15s; }
+.dk-go:active { transform: translateY(4px); box-shadow: 0 1px 0 #000; }
+.dk-play { display: flex; flex-direction: column; gap: 12px; }
+.dk-next[hidden] { display: none; } .dk-next { align-self: center; }
+.dk-mission { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; border-radius: 14px; background: var(--dk-ink); color: #fff; }
+.dk-mission.is-in { animation: dk-in .4s cubic-bezier(.2, .9, .3, 1.2); } @keyframes dk-in { from { opacity: 0; transform: translateY(-10px); } }
+.dk-mno { font-size: 11.5px; font-weight: 800; letter-spacing: .12em; color: #f1b43a; } .dk-mission b { font-size: 15px; line-height: 1.6; }
+.dk-ctl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 14px; background: #fff; }
+.dk-ctl label { display: grid; gap: 2px; font-size: 12.5px; font-weight: 800; color: var(--c); } .dk-ctl b { font-size: 15px; }
+.dk-ctl input { width: 100%; height: 26px; accent-color: var(--c); }
+.dk-wx { display: inline-flex; padding: 3px; border-radius: 10px; background: rgba(29, 37, 48, .08); } .dk-wx button { padding: 7px 10px; border: 0; border-radius: 8px; background: transparent; font-weight: 800; font-size: 12.5px; }
+.dk-wx button[aria-pressed="true"] { background: var(--dk-ink); color: #fff; }
+/* グラフ */
+.dk-chart { padding: 12px 12px 8px; border-radius: 16px; background: #fff; }
+.dk-bars { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 2px; height: 180px; align-items: stretch; }
+.dk-col { position: relative; display: flex; flex-direction: column; justify-content: flex-end; }
+.dk-col i { display: block; width: 100%; transition: height .4s cubic-bezier(.3, 1.1, .5, 1); }
+.dk-col i:last-of-type { border-radius: 0; } .dk-col i.is-gap { background: repeating-linear-gradient(45deg, #c2412e 0 3px, #f3c9c0 3px 6px); }
+.dk-col i.is-extra { background: repeating-linear-gradient(0deg, rgba(232, 169, 44, .35) 0 2px, transparent 2px 4px); }
+.dk-dem { position: absolute; left: -1px; right: -1px; height: 0; border-top: 2px solid var(--dk-ink); transition: bottom .4s; }
+.dk-hours { display: flex; justify-content: space-between; margin-top: 4px; font-size: 10.5px; color: #5d5f68; }
+.dk-leg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 4px; margin: 6px 0 0; font-size: 11.5px; } .dk-leg i { display: inline-block; width: 10px; height: 10px; margin: 0 2px 0 8px; border-radius: 2px; } .dk-leg i:first-child { margin-left: 0; }
+.dk-leg i.is-gap { background: repeating-linear-gradient(45deg, #c2412e 0 2px, #f3c9c0 2px 4px); } .dk-leg i.is-line { height: 0; border-top: 2px solid var(--dk-ink); border-radius: 0; }
+.dk-meters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.dk-meters > div { padding: 10px 12px; border-radius: 14px; background: #fff; } .dk-meters p { margin: 0; font-size: 12px; font-weight: 800; color: #5d5f68; }
+.dk-meters b { font-family: 'Shippori Mincho', serif; font-size: 24px; } .dk-meters b.is-ng { color: #c2412e; } .dk-meters b.is-ok { color: #2f7a52; } .dk-meters small { display: block; font-size: 11px; color: #5d5f68; }
+.dk-mbar { position: relative; display: block; height: 8px; margin-top: 4px; border-radius: 4px; background: rgba(29, 37, 48, .08); } .dk-mbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: #7d7f86; transition: width .4s; } .dk-mbar em { position: absolute; top: -3px; bottom: -3px; border-left: 2px dashed #2f7a52; }
+.dk-ans { display: flex; flex-wrap: wrap; gap: 8px; } .dk-ans:empty { display: none; }
+.dk-ans button { padding: 10px 16px; border: 0; border-radius: 12px; background: #fff; font-weight: 800; box-shadow: inset 0 0 0 2px var(--dk-ink), 0 3px 0 var(--dk-ink); }
+.dk-ans button:disabled { cursor: default; opacity: .5; } .dk-ans button.is-ok { opacity: 1; background: #e6f2ea; box-shadow: inset 0 0 0 3px #2f7a52, 0 3px 0 #2f7a52; } .dk-ans button.is-ng { opacity: 1; }
+.dk-fb { min-height: 2.4em; margin: 0; font-size: 13.5px; line-height: 1.8; } .dk-fb b { display: block; font-size: 15px; } .dk-fb.is-ok b { color: #2f7a52; } .dk-fb.is-ng b { color: #c2412e; }
+.dk-end { text-align: center; animation: dk-in .45s; }
+.dk-eseal { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #2f7a52; color: #fff; font-family: 'Shippori Mincho', serif; font-size: 30px; font-weight: 800; box-shadow: 0 0 0 6px rgba(47, 122, 82, .16); }
+.dk-big { margin: 8px 0 0; font-size: 18px; font-weight: 700; } .dk-big b { font-family: 'Shippori Mincho', serif; font-size: 52px; color: #2f7a52; }
+.dk-title { margin: 0 0 14px; font-size: 19px; font-weight: 800; } .dk-title em { margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: #2f7a52; color: #fff; font-style: normal; font-size: 12px; } .dk-title small { margin-left: 8px; font-size: 12px; color: #5d5f68; }
+.dk-four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; text-align: left; }
+.dk-four div { padding: 10px 12px; border-radius: 12px; background: #fff; box-shadow: inset 0 4px 0 var(--c); } .dk-four p { margin: 0 0 4px; font-weight: 800; color: var(--c); } .dk-four small { font-size: 12px; line-height: 1.65; color: #4d5058; }
+.dk-sum { margin-bottom: 14px; padding: 12px 14px; border-radius: 14px; background: #fff; text-align: left; font-size: 13.5px; line-height: 1.85; } .dk-sum p { margin: 0; } .dk-sum b { display: block; font-size: 15px; } .dk-sum a { color: #2f7a52; font-weight: 700; }
+.dk-end .lt { text-align: left; }
+@media (max-width: 760px) { .dk-intro { grid-template-columns: 1fr; } .dk-sky { margin: 0 auto; } .dk-ctl { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dk-wx { grid-column: 1 / -1; justify-self: start; } .dk-bars { height: 140px; } .dk-meters, .dk-four { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dk-meters > div:first-child { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .dk *, .dk *::before, .dk *::after { animation: none !important; transition: none !important; } }
