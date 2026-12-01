@@ -9,6 +9,7 @@ window.AZAKEI = {
 
   /* ---- トップ「新しく、遊べるもの」（新しい順。date はその遊びを公開した日） ---- */
   newPlay: [
+    { date: '2026-12-02', seal: '簿', tone: 'green', href: 'sim.html#tenbin', eyebrow: '経済ラボ', title: 'お店のバランスシート', text: 'ミキサーを買ったら、損？ 5 つのできごとで箱が動いても、天びんはいつもつりあいます。' },
     { date: '2026-12-02', seal: '均', tone: 'green', href: 'sim.html#gini', eyebrow: '経済ラボ', title: '100 人の村の、お金の分け方', text: 'いちばん多い組は、少ない組の 15 倍。税を集めて配ると、ローレンツ曲線とジニ係数はどう動く？' },
     { date: '2026-12-02', seal: '心', tone: 'shu', href: 'quiz.html#kokoro', eyebrow: 'あそび場', title: '心のくせ実験室', text: '「赤身 80%」と「脂身 20%」、どっちを買う？ 正解のない 5 つの実験で、あなたの心のくせを見つけよう。' },
     { date: '2026-12-02', seal: '産', tone: 'green', href: 'quiz.html#gdp', eyebrow: 'あそび場', title: 'それ、GDP に入る？', text: 'お年玉は？ 中古の自転車は？ 小麦粉は？ 国の 1 年の成績表に数えるものを見分けて、GDP の塔を積み上げよう。' },
@@ -34,7 +35,7 @@ window.AZAKEI = {
     { date: '2026-11-28', seal: '巡', tone: 'gold', href: 'sim.html#meguri', eyebrow: '経済ラボ', title: 'お金の配達 40 秒', text: 'おにぎりの代金は？ 所得税は？ 家計・企業・銀行・政府のどこからどこへ、お金を配達しよう。' },
     { date: '2026-11-28', seal: '択', tone: 'dark', href: 'quiz.html#kikai', eyebrow: 'あそび場', title: 'えらばなかった道のねだん', text: '映画の 3 時間、バイトをしていたら？ 6 つの分かれ道で、目に見えない「本当のコスト」を当てよう。' },
     { date: '2026-11-28', seal: '単', tone: 'green', href: 'quiz.html#nefuda', eyebrow: 'あそび場', title: '単価くらべ 40 秒', text: '大きい袋と小さい袋、1 g あたり安いのはどっち？ 「2 割引」「20% 増量」もまざる棚で、40 秒のスピード勝負。' },
-    { date: '2026-11-27', seal: '札', tone: 'green', href: 'mypage.html#talkbook', eyebrow: 'わたしの記録', title: 'お札マンのことば帳', text: 'ゲームの結果でもらえるお札マンのひとことは、全部で 204 まい。何まい集められる？' },
+    { date: '2026-11-27', seal: '札', tone: 'green', href: 'mypage.html#talkbook', eyebrow: 'わたしの記録', title: 'お札マンのことば帳', text: 'ゲームの結果でもらえるお札マンのひとことは、全部で 207 まい。何まい集められる？' },
     { date: '2026-11-26', seal: '訳', tone: 'shu', href: 'sim.html#uchiwake', eyebrow: '経済ラボ', title: 'おにぎり屋の値上げ会議', text: 'お米も電気代も値上がり。値上げ？ 小さくする？ 工夫する？ 社長として 6 か月を乗りきろう。' },
     { date: '2026-11-26', seal: '図', tone: 'paper', href: 'sim.html#gurafu', eyebrow: '経済ラボ', title: '見出しチェック 40 秒', text: '「A 社の 3 倍に！」その見出し、グラフの数字と合ってる？ 新聞のデスクになってチェック。' },
     { date: '2026-11-26', seal: '旅', tone: 'dark', href: 'sim.html#asagohan', eyebrow: '経済ラボ', title: '朝ごはん港の荷受け', text: 'トーストの小麦は、どの国から？ 地図の国を押して、材料の輸入先を当てよう。' },
