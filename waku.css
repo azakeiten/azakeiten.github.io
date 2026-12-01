@@ -1,0 +1,68 @@
+/* 経済ラボ「CO2 の枠を売り買いする」（waku.js が読みこむ） */
+.et { --et-ink: #1f2a2a; --et-a: #2f7a52; --et-b: #8a5a2f; --et-sky: #dcebf2; overflow: clip; padding: clamp(16px, 3vw, 28px); border-radius: 28px; color: var(--et-ink); background: linear-gradient(180deg, #e6f0f3, #eef0e6 55%, #e5e3d6); box-shadow: inset 0 0 0 1px rgba(31, 42, 42, .14), 0 24px 46px -30px rgba(10, 40, 40, .5); }
+.et button { font: inherit; cursor: pointer; color: inherit; touch-action: manipulation; }
+.et-intro { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(16px, 3vw, 32px); align-items: center; }
+.et-mini { position: relative; width: 140px; height: 110px; }
+.et-cloud { position: absolute; left: 10px; top: 10px; display: grid; place-items: center; width: 90px; height: 52px; border-radius: 30px; background: #9aa4a6; color: #fff; font-weight: 800; box-shadow: 18px 8px 0 -6px #b5bdbf, -10px 10px 0 -8px #b5bdbf; animation: et-drift 5s ease-in-out infinite; }
+@keyframes et-drift { 50% { transform: translateX(10px); } }
+.et-tag { position: absolute; right: 6px; bottom: 8px; display: grid; place-items: center; width: 44px; height: 30px; border-radius: 4px; background: #fffdf6; color: var(--et-a); font-family: 'Shippori Mincho', serif; font-weight: 800; box-shadow: 0 2px 0 rgba(0, 0, 0, .15); transform: rotate(8deg); animation: et-swap 3s ease-in-out infinite; }
+.et-tag.is-2 { right: 54px; bottom: 2px; transform: rotate(-6deg); animation-delay: 1.5s; color: var(--et-b); }
+@keyframes et-swap { 50% { translate: 0 -8px; } }
+.et-kicker { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--et-a); }
+.et-h { margin: 2px 0 8px; font-family: 'Shippori Mincho', serif; font-size: clamp(26px, 4vw, 36px); font-weight: 800; letter-spacing: .04em; }
+.et-p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.85; max-width: 46em; } .et-p b { color: var(--et-a); }
+.et-best { margin: 0 0 12px; font-size: 13px; } .et-best b { font-size: 18px; color: var(--et-a); }
+.et-go { display: inline-flex; padding: 12px 24px; border: 0; border-radius: 14px; background: var(--et-ink); color: #fff !important; font-weight: 800; font-size: 15px; box-shadow: 0 5px 0 #000; transition: transform .15s, box-shadow .15s; }
+.et-go:active { transform: translateY(4px); box-shadow: 0 1px 0 #000; }
+.et-next[hidden] { display: none; } .et-next { align-self: center; }
+.et-play { display: flex; flex-direction: column; gap: 12px; }
+.et-mission { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; border-radius: 14px; background: var(--et-ink); color: #fff; }
+.et-mission.is-in { animation: et-in .4s cubic-bezier(.2, .9, .3, 1.2); } @keyframes et-in { from { opacity: 0; transform: translateY(-10px); } }
+.et-mno { font-size: 11.5px; font-weight: 800; letter-spacing: .12em; color: #f1b43a; } .et-mission b { font-size: 15px; line-height: 1.6; }
+.et-ctl label { display: grid; gap: 4px; padding: 10px 14px; border-radius: 14px; background: #fff; font-size: 13.5px; font-weight: 700; } .et-ctl b { font-size: 18px; color: var(--et-a); }
+.et-ctl input { width: 100%; height: 28px; accent-color: var(--et-a); }
+/* 工場 */
+.et-facs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.et-fac { --c: var(--et-a); display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 18px; background: #fff; box-shadow: inset 0 4px 0 var(--c); }
+.et-fac.is-b { --c: var(--et-b); }
+.et-fn { margin: 0; font-weight: 800; font-size: 15px; color: var(--c); } .et-fn small { display: block; font-weight: 500; font-size: 11.5px; color: #5d5f68; }
+.et-scene { position: relative; height: 120px; border-radius: 12px; background: linear-gradient(var(--et-sky), #f3f1e6); overflow: hidden; }
+.et-bld { position: absolute; left: 18%; right: 18%; bottom: 0; height: 40px; border-radius: 4px 4px 0 0; background: var(--c); display: flex; justify-content: space-around; align-items: center; }
+.et-bld i { width: 14px; height: 12px; border-radius: 2px; background: #fbe8b0; }
+.et-chim { position: absolute; right: 26%; bottom: 40px; width: 14px; height: 30px; background: color-mix(in srgb, var(--c) 70%, #000); }
+.et-smoke { position: absolute; right: calc(26% - 56px); bottom: 66px; width: 90px; height: 60px; }
+.et-smoke i { position: absolute; left: calc(var(--i) * 7px); bottom: calc((var(--i) % 3) * 9px); width: 18px; height: 18px; border-radius: 50%; background: rgba(110, 118, 120, .55); animation: et-puff 3s calc(var(--i) * -.3s) ease-out infinite; }
+@keyframes et-puff { from { transform: translateY(10px) scale(.5); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(-30px) scale(1.4); opacity: 0; } }
+.et-cut { margin: 0; font-size: 12.5px; } .et-cut b { font-size: 15px; margin-right: 6px; }
+.et-cost { display: flex; flex-direction: column; gap: 4px; }
+.et-blocks { display: flex; align-items: flex-end; gap: 3px; height: 110px; padding: 4px; border-radius: 8px; background: rgba(31, 42, 42, .05); }
+.et-blocks i { position: relative; flex: 1; max-width: 22px; height: var(--h); min-height: 6px; border-radius: 3px 3px 0 0; background: var(--c); animation: et-grow .35s cubic-bezier(.3, 1.3, .5, 1); transform-origin: bottom; }
+.et-blocks i span { position: absolute; left: 0; right: 0; top: -14px; font-size: 9.5px; font-weight: 800; text-align: center; color: var(--c); }
+@keyframes et-grow { from { transform: scaleY(0); } }
+.et-cost p { margin: 0; font-size: 13px; } .et-cost b { font-size: 17px; color: var(--c); }
+/* 合計 */
+.et-sum { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.et-cap, .et-tot { padding: 10px 14px; border-radius: 14px; background: #fff; } .et-cap p, .et-tot p { margin: 0 0 4px; font-size: 12px; font-weight: 800; color: #5d5f68; }
+.et-capbar { position: relative; height: 14px; border-radius: 7px; background: rgba(31, 42, 42, .08); } .et-capbar i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--w); border-radius: 7px; background: #9aa4a6; }
+.et-capbar span { position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 2px dashed #c2412e; padding-left: 4px; font-size: 10px; font-weight: 800; color: #c2412e; line-height: 20px; white-space: nowrap; }
+.et-cap b { display: block; margin-top: 4px; font-size: 14px; }
+.et-tot b { font-family: 'Shippori Mincho', serif; font-size: 30px; transition: color .3s; } .et-tot b.is-best { color: var(--et-a); } .et-tot small { display: block; font-size: 12px; color: #5d5f68; }
+.et-ans { display: flex; flex-wrap: wrap; gap: 8px; } .et-ans:empty { display: none; }
+.et-ans button { padding: 10px 18px; border: 0; border-radius: 12px; background: #fff; font-weight: 800; box-shadow: inset 0 0 0 2px var(--et-ink), 0 3px 0 var(--et-ink); }
+.et-ans button:disabled { cursor: default; opacity: .5; } .et-ans button.is-ok { opacity: 1; background: #e6f2ea; box-shadow: inset 0 0 0 3px var(--et-a), 0 3px 0 var(--et-a); } .et-ans button.is-ng { opacity: 1; }
+.et-fb { min-height: 2.4em; margin: 0; font-size: 13.5px; line-height: 1.8; } .et-fb b { display: block; font-size: 15px; } .et-fb.is-ok b { color: var(--et-a); } .et-fb.is-ng b { color: #c2412e; }
+/* 結果 */
+.et-end { text-align: center; animation: et-in .45s; }
+.et-eseal { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--et-a); color: #fff; font-family: 'Shippori Mincho', serif; font-size: 30px; font-weight: 800; box-shadow: 0 0 0 6px rgba(47, 122, 82, .16); }
+.et-big { margin: 8px 0 0; font-size: 18px; font-weight: 700; } .et-big b { font-family: 'Shippori Mincho', serif; font-size: 52px; color: var(--et-a); }
+.et-title { margin: 0 0 14px; font-size: 19px; font-weight: 800; } .et-title em { margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: var(--et-a); color: #fff; font-style: normal; font-size: 12px; } .et-title small { margin-left: 8px; font-size: 12px; color: #5d5f68; }
+.et-trade { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; margin-bottom: 12px; text-align: left; }
+.et-trade > div { padding: 10px 12px; border-radius: 12px; background: #fff; } .et-trade > div:first-child { box-shadow: inset 0 4px 0 var(--et-a); } .et-trade > div:last-child { box-shadow: inset 0 4px 0 var(--et-b); }
+.et-trade p { margin: 0; font-weight: 800; } .et-trade b { display: block; font-size: 20px; color: var(--et-a); } .et-trade small { font-size: 12px; line-height: 1.6; color: #4d5058; }
+.et-trade > span { padding: 6px 10px; border-radius: 999px; background: var(--et-ink); color: #fff; font-size: 12px; font-weight: 800; white-space: nowrap; }
+.et-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; text-align: left; }
+.et-three div { padding: 10px 12px; border-radius: 12px; background: #fff; box-shadow: inset 0 4px 0 var(--et-a); } .et-three p { margin: 0 0 4px; font-weight: 800; } .et-three small { font-size: 12px; line-height: 1.65; color: #4d5058; }
+.et-sumtext { margin-bottom: 14px; padding: 12px 14px; border-radius: 14px; background: #fff; text-align: left; font-size: 13.5px; line-height: 1.85; } .et-sumtext p { margin: 0; } .et-sumtext b { display: block; font-size: 15px; } .et-sumtext a { color: var(--et-a); font-weight: 700; }
+.et-end .lt { text-align: left; }
+@media (max-width: 640px) { .et-intro { grid-template-columns: 1fr; } .et-mini { margin: 0 auto; } .et-sum, .et-three { grid-template-columns: 1fr; } .et-trade { grid-template-columns: 1fr; } .et-trade > span { justify-self: center; } .et-ctl { position: sticky; top: 64px; z-index: 2; } .et-ctl label { box-shadow: 0 6px 14px -10px rgba(0, 0, 0, .4); } }
+@media (prefers-reduced-motion: reduce) { .et *, .et *::before, .et *::after { animation: none !important; transition: none !important; } }
