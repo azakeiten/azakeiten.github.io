@@ -9,6 +9,7 @@ window.AZAKEI = {
 
   /* ---- トップ「新しく、遊べるもの」（新しい順。date はその遊びを公開した日） ---- */
   newPlay: [
+    { date: '2026-12-02', seal: '辞', tone: 'green', href: 'glossary.html', eyebrow: '用語辞典', title: '辞典が 317 語に', text: 'ナッジ、損失回避、ローレンツ曲線、排出量取引、知的財産権。新しい遊びで出会う言葉を、5 つのせました。' },
     { date: '2026-12-02', seal: '権', tone: 'shu', href: 'quiz.html#chizai', eyebrow: 'あそび場', title: 'そのアイデア、守られる？', text: '発明・作品・ロゴ・思いつき。特許・著作権・商標・守られない、の 4 つの盾に分けよう。' },
     { date: '2026-12-02', seal: '枠', tone: 'green', href: 'sim.html#waku', eyebrow: '経済ラボ', title: 'CO2 の枠を売り買いする', text: '同じだけ CO2 をへらして、費用は 60 万円から 45 万円に？ 2 つの工場で、排出量取引のしくみを確かめよう。' },
     { date: '2026-12-02', seal: '籠', tone: 'shu', href: 'sim.html#kago', eyebrow: '経済ラボ', title: 'わたしの物価のものさし', text: 'ニュースは物価 3%。でも、わたしのかごでは何 %？ 8 つの品目で、自分の物価の上がり方を計ろう。' },
