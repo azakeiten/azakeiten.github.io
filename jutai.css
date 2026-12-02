@@ -1,0 +1,51 @@
+/* 経済ラボ「朝の道路、どうすいてもらう？」（jutai.js が読みこむ） */
+.jt { --jt-ink: #1f2430; --jt-car: #c8642c; --jt-train: #2f6fa0; overflow: clip; padding: clamp(16px, 3vw, 28px); border-radius: 28px; color: var(--jt-ink); background: linear-gradient(180deg, #fdf0dc, #f1efe8 50%, #e3e4e0); box-shadow: inset 0 0 0 1px rgba(31, 36, 48, .14), 0 24px 46px -30px rgba(40, 25, 10, .5); }
+.jt button { font: inherit; cursor: pointer; color: inherit; touch-action: manipulation; }
+.jt-intro { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(16px, 3vw, 32px); align-items: center; }
+.jt-mini { display: grid; gap: 10px; width: 160px; }
+.jt-road { position: relative; height: 40px; border-radius: 6px; background: #4a4d55; overflow: hidden; box-shadow: inset 0 18px 0 -16px #fff, inset 0 -18px 0 -16px #fff; }
+.jt-road i { position: absolute; top: 12px; left: -20px; width: 18px; height: 14px; border-radius: 4px; background: var(--jt-car); animation: jt-drive 3.4s calc(var(--i) * -.48s) linear infinite; }
+.jt-rail { position: relative; height: 26px; border-radius: 6px; background: repeating-linear-gradient(90deg, #c9c2b3 0 3px, transparent 3px 12px), #e8e3d8; overflow: hidden; }
+.jt-rail span { position: absolute; top: 4px; left: -70px; width: 70px; height: 18px; border-radius: 9px 4px 4px 9px; background: var(--jt-train); animation: jt-drive 2.4s linear infinite; }
+@keyframes jt-drive { to { transform: translateX(240px); } }
+.jt-kicker { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--jt-car); }
+.jt-h { margin: 2px 0 8px; font-family: 'Shippori Mincho', serif; font-size: clamp(26px, 4vw, 36px); font-weight: 800; letter-spacing: .04em; }
+.jt-p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.85; max-width: 46em; } .jt-p b { color: var(--jt-car); }
+.jt-best { margin: 0 0 12px; font-size: 13px; } .jt-best b { font-size: 18px; color: var(--jt-car); }
+.jt-go { display: inline-flex; padding: 12px 24px; border: 0; border-radius: 14px; background: var(--jt-ink); color: #fff !important; font-weight: 800; font-size: 15px; box-shadow: 0 5px 0 #000; transition: transform .15s, box-shadow .15s; }
+.jt-go:active { transform: translateY(4px); box-shadow: 0 1px 0 #000; }
+.jt-play { display: flex; flex-direction: column; gap: 12px; }
+.jt-next[hidden] { display: none; } .jt-next { align-self: center; }
+.jt-mission { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; border-radius: 14px; background: var(--jt-ink); color: #fff; }
+.jt-mission.is-in { animation: jt-in .4s cubic-bezier(.2, .9, .3, 1.2); } @keyframes jt-in { from { opacity: 0; transform: translateY(-10px); } }
+.jt-mno { font-size: 11.5px; font-weight: 800; letter-spacing: .12em; color: #f1b43a; } .jt-mission b { font-size: 15px; line-height: 1.6; }
+.jt-slide { display: grid; gap: 4px; padding: 10px 14px; border-radius: 14px; background: #fff; font-weight: 800; font-size: 13.5px; } .jt-slide b { font-size: 20px; color: var(--jt-car); }
+.jt-slide input { width: 100%; height: 28px; accent-color: var(--jt-car); }
+/* 道路と電車 */
+.jt-scene { display: grid; gap: 10px; padding: 12px; border-radius: 18px; background: #fff; }
+.jt-lane p { margin: 0 0 6px; font-size: 13px; } .jt-lane b { font-family: 'Shippori Mincho', serif; font-size: 20px; }
+.jt-cars { position: relative; height: 70px; border-radius: 8px; background: #4a4d55; overflow: hidden; box-shadow: inset 0 3px 0 #fff, inset 0 -3px 0 #fff; transition: background .4s; }
+.jt-cars::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed rgba(255, 255, 255, .5); }
+.jt-cars.is-jam { background: #5a3f3a; }
+.jt-cars i { position: absolute; top: calc(8px + var(--h) * .44px); left: -24px; width: 20px; height: 12px; border-radius: 4px; background: var(--jt-car); box-shadow: inset -4px 0 0 rgba(255, 255, 255, .45); animation: jt-go var(--dur, 3s) calc(var(--i) * -0.37s) linear infinite; }
+@keyframes jt-go { to { left: calc(100% + 4px); } }
+.jt-train { position: relative; height: 40px; border-radius: 8px; background: repeating-linear-gradient(90deg, #c9c2b3 0 3px, transparent 3px 14px), #eee9de; overflow: hidden; }
+.jt-tr { position: absolute; top: 6px; left: -40%; width: 40%; height: 28px; border-radius: 14px 6px 6px 14px; background: linear-gradient(90deg, var(--jt-train) var(--fill, 60%), #9fbad3 0); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .15); animation: jt-tr 3s linear infinite; }
+@keyframes jt-tr { to { left: 100%; } }
+.jt-meters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.jt-meters > div { padding: 10px 14px; border-radius: 14px; background: #fff; } .jt-meters p { margin: 0; font-size: 12px; font-weight: 800; color: #5d5f68; }
+.jt-meters b { font-family: 'Shippori Mincho', serif; font-size: 26px; transition: color .3s; } .jt-meters b.is-best { color: #2f7a52; } .jt-meters small { display: block; font-size: 11.5px; color: #5d5f68; }
+.jt-ans { display: flex; flex-direction: column; gap: 8px; } .jt-ans:empty { display: none; }
+.jt-ans button { padding: 10px 14px; border: 0; border-radius: 12px; background: #fff; text-align: left; font-weight: 700; box-shadow: inset 0 0 0 2px var(--jt-ink), 0 3px 0 var(--jt-ink); }
+.jt-ans button:disabled { cursor: default; opacity: .5; } .jt-ans button.is-ok { opacity: 1; background: #e6f2ea; box-shadow: inset 0 0 0 3px #2f7a52, 0 3px 0 #2f7a52; } .jt-ans button.is-ng { opacity: 1; }
+.jt-fb { min-height: 2.4em; margin: 0; font-size: 13.5px; line-height: 1.8; } .jt-fb b { display: block; font-size: 15px; } .jt-fb.is-ok b { color: #2f7a52; } .jt-fb.is-ng b { color: #c2412e; }
+.jt-end { text-align: center; animation: jt-in .45s; }
+.jt-eseal { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--jt-car); color: #fff; font-family: 'Shippori Mincho', serif; font-size: 30px; font-weight: 800; box-shadow: 0 0 0 6px rgba(200, 100, 44, .16); }
+.jt-big { margin: 8px 0 0; font-size: 18px; font-weight: 700; } .jt-big b { font-family: 'Shippori Mincho', serif; font-size: 52px; color: var(--jt-car); }
+.jt-title { margin: 0 0 14px; font-size: 19px; font-weight: 800; } .jt-title em { margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: var(--jt-car); color: #fff; font-style: normal; font-size: 12px; } .jt-title small { margin-left: 8px; font-size: 12px; color: #5d5f68; }
+.jt-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; text-align: left; }
+.jt-three div { padding: 10px 12px; border-radius: 12px; background: #fff; box-shadow: inset 0 4px 0 var(--jt-car); } .jt-three p { margin: 0 0 4px; font-weight: 800; } .jt-three small { font-size: 12px; line-height: 1.65; color: #4d5058; }
+.jt-sum { margin-bottom: 14px; padding: 12px 14px; border-radius: 14px; background: #fff; text-align: left; font-size: 13.5px; line-height: 1.85; } .jt-sum p { margin: 0; } .jt-sum b { display: block; font-size: 15px; } .jt-sum a { color: var(--jt-car); font-weight: 700; }
+.jt-end .lt { text-align: left; }
+@media (max-width: 640px) { .jt-intro { grid-template-columns: 1fr; } .jt-mini { margin: 0 auto; } .jt-meters, .jt-three { grid-template-columns: 1fr; } .jt-slide { position: sticky; top: 64px; z-index: 2; box-shadow: 0 6px 14px -10px rgba(0, 0, 0, .4); } }
+@media (prefers-reduced-motion: reduce) { .jt *, .jt *::before, .jt *::after { animation: none !important; transition: none !important; } }

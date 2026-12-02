@@ -8,7 +8,7 @@
 (function () {
   const box = document.querySelector('[data-trophy]');
   if (!box) return;
-  if (!document.querySelector('link[href^="trophy.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'trophy.css?v=20261202x'; document.head.appendChild(l); }
+  if (!document.querySelector('link[href^="trophy.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'trophy.css?v=20261202y'; document.head.appendChild(l); }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* [棚, id, 一字, 名前, 記録のキー, 単位, 配列の長さで数える] */
   const T = [
@@ -98,7 +98,8 @@
     ['lab','kago','籠','わたしの物価のものさし','azakei_kago','/ 3',0],
     ['lab','waku','枠','CO2 の枠を売り買いする','azakei_waku','/ 3',0],
     ['lab','muryo','料','無料アプリは、どうもうける？','azakei_muryo','/ 3',0],
-    ['lab','denki','電','町の電気をどうつくる？','azakei_denki','/ 3',0]
+    ['lab','denki','電','町の電気をどうつくる？','azakei_denki','/ 3',0],
+    ['lab','jutai','渋','朝の道路、どうすいてもらう？','azakei_jutai','/ 3',0]
   ];
   const raw = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const arr = k => { try { const v = JSON.parse(raw(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
