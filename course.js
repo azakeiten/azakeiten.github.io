@@ -56,7 +56,12 @@
     wakeru: ['play', 'wakeru', '分', '1,000 円、どう分ける？', 'azakei_wakeru', 'quiz.html#wakeru'],
     shiire: ['play', 'shiire', '仕', 'おにぎり、何個仕入れる？', 'azakei_shiire', 'quiz.html#shiire'],
     tenbin: ['lab', 'tenbin', '簿', 'お店のバランスシート', 'azakei_tenbin', 'sim.html#tenbin'],
-    zeibako: ['play', 'zeibako', '箱', 'その税金、どの箱？', 'azakei_zeibako', 'quiz.html#zeibako']
+    zeibako: ['play', 'zeibako', '箱', 'その税金、どの箱？', 'azakei_zeibako', 'quiz.html#zeibako'],
+    denki: ['lab', 'denki', '電', '町の電気をどうつくる？', 'azakei_denki', 'sim.html#denki'],
+    waku: ['lab', 'waku', '枠', 'CO2 の枠を売り買いする', 'azakei_waku', 'sim.html#waku'],
+    jutai: ['lab', 'jutai', '渋', '朝の道路、どうすいてもらう？', 'azakei_jutai', 'sim.html#jutai'],
+    suido: ['lab', 'suido', '水', '人がへる町の水道代', 'azakei_suido', 'sim.html#suido'],
+    esg: ['play', 'esg', '応', 'どの会社を応援する？', 'azakei_esg', 'quiz.html#esg']
   };
   // [印, コース名, ひとこと, 色, 駅の順, 修了したときのお札マンのひとこと（labtalk.js の course_* と同じ文。声は voice/vv）]
   const C = [
@@ -68,10 +73,11 @@
     ['未', 'これからの社会コース', '機械と仕事、人手不足、国の借金、みんなの資源、世界とのつながり。', '#2f6b5a', ['robot', 'butsuryu', 'saimu', 'ike', 'choco'], 'これからの社会コース、修了！ 人手不足も、国の借金も、世界とのつながりも、自分ごととして考えられるね。'],
     ['十', '18 歳からのくらしコース', '契約、一人暮らしの家計、サブスク、つみたて、住宅ローン。大人になったら出会うお金。', '#b0562a', ['cooling', 'hitori', 'subsc', 'tsumitate', 'loan'], '18 歳からのくらしコース、修了！ 契約も家計も投資も、自分で考えて選べるね。'],
     ['新', 'ニュースが読めるコース', '需要と供給、GDP、物価、値段のルール、格差。ニュースに出てくる数字の意味がわかる。', '#1f5f8a', ['shift', 'gdp', 'kago', 'kisei', 'gini'], 'ニュースが読めるコース、修了！ 物価も GDP も格差も、数字の意味がわかるようになったね。'],
-    ['考', '数字と心で考えるコース', '心のくせ、公平さ、確率で決める仕入れ、会社の表、税の種類。', '#7b4f9a', ['kokoro', 'wakeru', 'shiire', 'tenbin', 'zeibako'], '数字と心で考えるコース、修了！ 気持ちと数字の両方で、落ち着いて決められるね。']
+    ['考', '数字と心で考えるコース', '心のくせ、公平さ、確率で決める仕入れ、会社の表、税の種類。', '#7b4f9a', ['kokoro', 'wakeru', 'shiire', 'tenbin', 'zeibako'], '数字と心で考えるコース、修了！ 気持ちと数字の両方で、落ち着いて決められるね。'],
+    ['地', 'まちと地球の課題コース', '電気の組み合わせ、CO2 の枠、道路の混雑、人がへる町の水道、会社の応援。', '#2f7a72', ['denki', 'waku', 'jutai', 'suido', 'esg'], 'まちと地球の課題コース、修了！ 電気も道路も水道も、みんなで分けあう方法が見えたね。']
   ];
   // 新しく足したコース（名前の横に「新しいコース」の札）
-  const NEWC = ['ニュースが読めるコース', '数字と心で考えるコース'];
+  const NEWC = ['まちと地球の課題コース'];
   const ALL = 'ぜんぶのコースを修了！ 町のお金のことなら、もうなんでも話せるね。';
   const arr = k => { try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
   const tried = { play: arr('azakei_play_tried'), lab: arr('azakei_lab_tried') };
