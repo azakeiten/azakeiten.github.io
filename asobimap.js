@@ -68,7 +68,8 @@
     <div class="am-prog"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="${R}" class="am-ring-bg"/><circle cx="30" cy="30" r="${R}" class="am-ring" style="stroke-dasharray:${LEN.toFixed(1)};stroke-dashoffset:${LEN.toFixed(1)}"/></svg><p><b data-am="n">0</b><small>/ ${items.length} ${T.doneWord}</small></p></div>
     <a class="am-next" href="#" data-am="next"><small>次はこれ</small><span class="am-s" data-am="ns"></span><b data-am="nn"></b><i aria-hidden="true">→</i></a>
     <button type="button" class="am-omk" data-am="omk"><span class="am-omk-r" aria-hidden="true"><i></i><i></i><i></i></span><span><small>迷ったら</small><b>おまかせ</b></span></button></div>
-    <div class="am-chips" role="group" aria-label="${T.unit}のなかま">${CATS.map(([k, t], i) => `<button type="button" data-c="${k}" aria-pressed="${i === 0}">${t}<small>${cnt(k)}</small></button>`).join('')}</div>`;
+    <div class="am-chips" role="group" aria-label="${T.unit}のなかま">${CATS.map(([k, t], i) => `<button type="button" data-c="${k}" aria-pressed="${i === 0}">${t}<small>${cnt(k)}</small></button>`).join('')}</div>
+    <div class="am-tchips" role="group" aria-label="かかる時間"><span class="am-tlabel" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>時間</span>${[['all', 'どれでも'], ['q', '3 分まで'], ['m', '4〜5 分'], ['l', 'じっくり 6 分〜']].map(([k, t], i) => `<button type="button" data-tm="${k}" aria-pressed="${i === 0}">${t}<small data-tmn="${k}"></small></button>`).join('')}</div>`;
   board.before(head);
   const H = k => head.querySelector(`[data-am="${k}"]`);
   function refresh() {
@@ -91,14 +92,27 @@
     s.onload = () => { delete b.dataset.busy; if (window.AZAKEI_OMAKASE) window.AZAKEI_OMAKASE(b); };
     document.body.appendChild(s);
   });
-  head.addEventListener('click', e => {
-    const c = e.target.closest('[data-c]'); if (!c) return;
-    head.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', b === c));
+  /* なかま（data-c）と、かかる時間（data-tm）の 2 つで絞りこむ。時間は、きっぷの「約 ○ 分」「○ 秒」から読む */
+  let curCat = 'all', curTm = 'all';
+  const tmOf = li => { const t = (li.querySelector('.am-time') || {}).textContent || ''; const n = parseFloat((t.match(/[\d.]+/) || [])[0]); if (!n) return ''; if (/秒/.test(t)) return 'q'; return n <= 3 ? 'q' : n <= 5 ? 'm' : 'l'; };
+  const inTm = (li, k) => k === 'all' || tmOf(li) === k;
+  const tmCount = () => head.querySelectorAll('[data-tmn]').forEach(s => { const k = s.dataset.tmn; s.textContent = items.filter(li => inCat(li, curCat) && inTm(li, k)).length; });
+  const apply = () => {
+    let n = 0;
     items.forEach((li, i) => {
-      const on = inCat(li, c.dataset.c);
+      const on = inCat(li, curCat) && inTm(li, curTm);
       li.hidden = !on;
-      if (on && !reduce) { li.classList.remove('is-in'); void li.offsetWidth; li.style.setProperty('--d', (i % 8) * 35 + 'ms'); li.classList.add('is-in'); }
+      if (on) { n++; if (!reduce) { li.classList.remove('is-in'); void li.offsetWidth; li.style.setProperty('--d', (i % 8) * 35 + 'ms'); li.classList.add('is-in'); } }
     });
+    tmCount();
+    let em = board.parentElement.querySelector('.am-empty');
+    if (!n) { if (!em) { em = document.createElement('p'); em.className = 'am-empty'; board.after(em); } em.textContent = `この組み合わせの${T.unit}は、まだありません。時間かなかまを変えてみてね。`; } else if (em) em.remove();
+  };
+  head.addEventListener('click', e => {
+    const c = e.target.closest('[data-c]'), t = e.target.closest('[data-tm]'); if (!c && !t) return;
+    if (c) { curCat = c.dataset.c; head.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', b === c)); }
+    if (t) { curTm = t.dataset.tm; head.querySelectorAll('[data-tm]').forEach(b => b.setAttribute('aria-pressed', b === t)); }
+    apply();
   });
 
   /* ================================================================
@@ -148,6 +162,7 @@
     esg: ['約 3 分', '1 人', 'やさしい', 'ESG 投資・分散投資・会社のリスク'],
     match: ['約 4 分', '1 人', 'ふつう', 'マッチング・受け入れ保留方式・値段のない市場'],
     tohyo: ['約 3 分', '1 人', 'やさしい', '多数決・決選投票・点数で決める・社会的選択'],
+    enyasu: ['約 3 分', '1 人', 'やさしい', '円安と円高・輸出と輸入・為替の影響'],
     zeidan: ['約 6 分', '1 人', 'ふつう', '累進課税・昇給と手取りの計算'],
     kawa: ['約 5 分', '1 人', 'ふつう', '外部不経済・環境税'],
     koen: ['約 5 分', '1 人〜', 'ふつう', '公共財・ただ乗り'],
@@ -196,6 +211,7 @@
     esg: 'もうけの大きい会社に全部？ 5 年のできごとで確かめよう',
     match: '早い者勝ちだと、だれが納得できない？',
     tohyo: '同じ 9 人の気持ちで、3 つの決め方。勝つ案はぜんぶちがう？',
+    enyasu: '円安で得をするのは、だれ？ シーソーで分けよう',
     zeidan: 'この昇給、手取りはいくら増える？ ひっかけに注意',
     kawa: '工場と漁師さん、両方が笑える環境税は？',
     koen: 'みんなで公園。お金を出す？ 出さない？',
@@ -287,6 +303,7 @@
     history.pushState(null, '', location.pathname + location.search); list();
   });
   addEventListener('popstate', () => { if (!location.hash) list(); });
+  tmCount();
   route('load');
   document.documentElement.classList.remove('asb-pre-play');
 })();

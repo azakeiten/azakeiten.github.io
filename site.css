@@ -9505,3 +9505,12 @@ html.asb-pre body.asb-play > section.asb-keep, html.asb-pre-play body > section.
 .clog-arc-m small { font-size: 11px; }
 .clog-arc b { font-size: 15px; } .clog-arc small { font-size: 12px; color: var(--color-muted); } .clog-arc em { font-style: normal; font-size: 11.5px; font-weight: 800; color: #b08a4a; }
 @media (max-width: 720px) { .clog-arc { grid-template-columns: 1fr; } }
+
+/* あそび場・経済ラボ：かかる時間で絞りこむ（asobimap.js） */
+.am-tchips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.am-tlabel { display: inline-flex; align-items: center; gap: 4px; margin-right: 2px; font-size: 12px; font-weight: 800; color: var(--color-muted); }
+.am-tlabel svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.am-tchips button { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border: 1px dashed var(--color-border); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.am-tchips button small { font-size: 11px; opacity: .7; }
+.am-tchips button[aria-pressed="true"] { border-style: solid; border-color: #b08a4a; background: #b08a4a; color: #fff; }
+.am-empty { margin: 16px 0; padding: 16px; border-radius: 14px; border: 1px dashed var(--color-border); text-align: center; color: var(--color-muted); }

@@ -1,0 +1,53 @@
+/* あそび場「円安で、うれしい？こまる？」（enyasu.js が読みこむ） */
+.ey { --ey-ink: #1f2530; --ey-up: #2f7a52; --ey-dn: #c2412e; overflow: clip; padding: clamp(16px, 3vw, 28px); border-radius: 28px; color: var(--ey-ink); background: radial-gradient(90% 70% at 100% 0, #e4eefa, transparent 60%), linear-gradient(165deg, #f4f2ec, #e5e3db); box-shadow: inset 0 0 0 1px rgba(31, 37, 48, .14), 0 24px 46px -30px rgba(10, 30, 60, .5); }
+.ey button { font: inherit; cursor: pointer; color: inherit; touch-action: manipulation; }
+.ey-intro { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(16px, 3vw, 32px); align-items: center; }
+.ey-rate { display: grid; justify-items: center; gap: 2px; padding: 12px 16px; border-radius: 16px; background: #fff; box-shadow: 0 8px 18px -12px rgba(0, 0, 0, .4); }
+.ey-rate p { margin: 0; display: flex; align-items: baseline; gap: 8px; font-size: 12px; font-weight: 800; color: #5d5f68; }
+.ey-rate b { font-family: 'Shippori Mincho', serif; font-size: 26px; color: var(--ey-dn); } .ey-rate b.is-old { color: #8a8f99; font-size: 20px; text-decoration: line-through; }
+.ey-rate i { font-style: normal; font-weight: 800; color: var(--ey-dn); animation: ey-drop 1.6s ease-in-out infinite; } @keyframes ey-drop { 50% { transform: translateY(4px); } }
+.ey-rate small { padding: 2px 10px; border-radius: 999px; background: var(--ey-dn); color: #fff; font-weight: 800; font-size: 11px; }
+.ey-kicker { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .14em; color: #2f6fa0; }
+.ey-h { margin: 2px 0 8px; font-family: 'Shippori Mincho', serif; font-size: clamp(26px, 4vw, 36px); font-weight: 800; letter-spacing: .04em; }
+.ey-p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.85; max-width: 46em; } .ey-p b { color: #2f6fa0; }
+.ey-best { margin: 0 0 12px; font-size: 13px; } .ey-best b { font-size: 18px; color: #2f6fa0; }
+.ey-go { display: inline-flex; padding: 12px 24px; border: 0; border-radius: 14px; background: var(--ey-ink); color: #fff !important; font-weight: 800; font-size: 15px; box-shadow: 0 5px 0 #000; transition: transform .15s, box-shadow .15s; }
+.ey-go:active { transform: translateY(4px); box-shadow: 0 1px 0 #000; }
+.ey-play { display: flex; flex-direction: column; gap: 12px; } .ey-next[hidden] { display: none; } .ey-next { align-self: center; }
+.ey-top { display: flex; font-weight: 800; font-size: 13px; } .ey-top span:first-child { font-family: 'Shippori Mincho', serif; font-size: 18px; } .ey-sc { margin-left: auto; } .ey-sc b { font-family: 'Shippori Mincho', serif; font-size: 20px; }
+.ey-card { display: flex; align-items: center; gap: 14px; min-height: 80px; padding: 14px 18px; border-radius: 6px; background: #fffdf8; box-shadow: 0 1px 0 #ddd5c4, 0 14px 22px -14px rgba(0, 0, 0, .45); }
+.ey-card.is-in { animation: ey-in .4s cubic-bezier(.2, .9, .3, 1.2); } @keyframes ey-in { from { opacity: 0; transform: translateY(-12px) rotate(-2deg); } }
+.ey-seal { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--ey-ink); color: #fff; font-family: 'Shippori Mincho', serif; font-size: 22px; font-weight: 800; }
+.ey-card b { font-family: 'Shippori Mincho', serif; font-size: clamp(17px, 2.4vw, 21px); line-height: 1.5; }
+.ey-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ey-btns button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px; border: 0; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 2px var(--c), 0 4px 0 var(--c); transition: transform .12s, background .2s; }
+.ey-btns .is-up { --c: var(--ey-up); } .ey-btns .is-dn { --c: var(--ey-dn); } .ey-btns b { font-size: 18px; color: var(--c); } .ey-btns small { font-size: 12px; color: #5d5f68; }
+.ey-btns button:hover:not(:disabled) { transform: translateY(-2px); } .ey-btns button:disabled { cursor: default; opacity: .45; }
+.ey-btns button.is-ok { opacity: 1; background: color-mix(in srgb, var(--c) 14%, #fff); } .ey-btns button.is-ng { opacity: 1; animation: ey-sh .35s; } @keyframes ey-sh { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.ey-fb { min-height: 2.6em; margin: 0; font-size: 13.5px; line-height: 1.75; } .ey-fb b { display: block; font-size: 15px; } .ey-fb.is-ok b { color: var(--ey-up); } .ey-fb.is-ng b { color: var(--ey-dn); }
+/* シーソー */
+.ey-saw { position: relative; height: 150px; padding-top: 10px; }
+.ey-beam { position: absolute; left: 6%; right: 6%; bottom: 46px; display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 6px solid var(--ey-ink); border-radius: 3px; transform: rotate(var(--tilt, 0deg)); transform-origin: 50% 100%; transition: transform .6s cubic-bezier(.3, 1.4, .5, 1); }
+.ey-pan { display: flex; flex-direction: column-reverse; align-items: center; width: 42%; } .ey-pan p { margin: 4px 0 0; font-size: 12px; font-weight: 800; color: var(--c); }
+.ey-pan.is-up { --c: var(--ey-up); } .ey-pan.is-dn { --c: var(--ey-dn); }
+.ey-pan > div { display: flex; flex-wrap: wrap-reverse; justify-content: center; gap: 3px; min-height: 30px; }
+.ey-pan em { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; background: var(--c); color: #fff; font-style: normal; font-family: 'Shippori Mincho', serif; font-size: 13px; font-weight: 800; animation: ey-land .45s cubic-bezier(.3, 1.5, .5, 1); }
+.ey-pan em.is-miss { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #f1b43a; }
+@keyframes ey-land { from { transform: translateY(-40px); opacity: 0; } }
+.ey-pivot { position: absolute; left: 50%; bottom: 0; width: 0; height: 0; margin-left: -24px; border: 24px solid transparent; border-bottom: 46px solid var(--ey-ink); border-top: 0; }
+/* 結果 */
+.ey-end { text-align: center; animation: ey-in .45s; }
+.ey-eseal { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #2f6fa0; color: #fff; font-family: 'Shippori Mincho', serif; font-size: 30px; font-weight: 800; box-shadow: 0 0 0 6px rgba(47, 111, 160, .16); }
+.ey-big { margin: 8px 0 0; font-size: 20px; font-weight: 700; } .ey-big b { font-family: 'Shippori Mincho', serif; font-size: 56px; color: #2f6fa0; }
+.ey-title { margin: 0 0 14px; font-size: 19px; font-weight: 800; } .ey-title em { margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: #2f6fa0; color: #fff; font-style: normal; font-size: 12px; } .ey-title small { margin-left: 8px; font-size: 12px; color: #5d5f68; }
+.ey-l { margin: 8px 0 6px; font-size: 12px; font-weight: 800; color: var(--ey-dn); }
+.ey-miss { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; } .ey-miss li { padding: 6px 12px; border-radius: 8px; background: #fff; font-size: 13px; } .ey-miss b { margin-right: 6px; } .ey-miss span { margin-left: 6px; font-weight: 800; color: #2f6fa0; }
+.ey-perfect { font-weight: 700; color: var(--ey-up); }
+.ey-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; text-align: left; }
+.ey-two div { padding: 10px 12px; border-radius: 12px; background: #fff; box-shadow: inset 0 4px 0 var(--c); } .ey-two .is-up { --c: var(--ey-up); } .ey-two .is-dn { --c: var(--ey-dn); } .ey-two p { margin: 0 0 4px; font-weight: 800; color: var(--c); } .ey-two small { font-size: 12px; line-height: 1.65; color: #4d5058; }
+.ey-sum { margin-bottom: 14px; padding: 12px 14px; border-radius: 14px; background: #fff; text-align: left; font-size: 13.5px; line-height: 1.85; } .ey-sum p { margin: 0; } .ey-sum b { display: block; font-size: 15px; } .ey-sum a { color: #2f6fa0; font-weight: 700; }
+.ey-end .lt { text-align: left; }
+@media (max-width: 640px) { .ey-intro { grid-template-columns: 1fr; } .ey-rate { margin: 0 auto; } .ey-two { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .ey *, .ey *::before, .ey *::after { animation: none !important; transition: none !important; } }
+/* シーソーは、カードと答えのボタンのあいだに（答えるたびに見える） */
+.ey-play > .ey-top { order: 0; } .ey-play > .ey-card { order: 1; } .ey-play > .ey-saw { order: 2; height: 120px; } .ey-play > .ey-btns { order: 3; } .ey-play > .ey-fb { order: 4; } .ey-play > .ey-next { order: 5; }
