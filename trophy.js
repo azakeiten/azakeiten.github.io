@@ -8,7 +8,7 @@
 (function () {
   const box = document.querySelector('[data-trophy]');
   if (!box) return;
-  if (!document.querySelector('link[href^="trophy.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'trophy.css?v=20261206d'; document.head.appendChild(l); }
+  if (!document.querySelector('link[href^="trophy.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'trophy.css?v=20261206e'; document.head.appendChild(l); }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* [棚, id, 一字, 名前, 記録のキー, 単位, 配列の長さで数える] */
   const T = [
@@ -126,7 +126,7 @@
   const all = T.map(t => [t, state(t)]);
   const gold = all.filter(x => x[1][0] === 'gold').length, any = all.filter(x => x[1][0]).length;
   const R = 34, C = 2 * Math.PI * R;
-  const TITLE = [[56, '全制覇の殿堂入り'], [40, 'トロフィーコレクター'], [24, '棚が光ってきた'], [10, 'コレクションのはじまり'], [1, 'はじめの 1 つ'], [0, '棚はまだ空っぽ']];
+  const TITLE = [[all.length, '全制覇の殿堂入り'], [40, 'トロフィーコレクター'], [24, '棚が光ってきた'], [10, 'コレクションのはじまり'], [1, 'はじめの 1 つ'], [0, '棚はまだ空っぽ']];
   const title = TITLE.find(x => gold >= x[0])[1];
   const nextT = all.find(x => !x[1][0]) || all.find(x => x[1][0] === 'silver');
   box.innerHTML = `<div class="tr-head">

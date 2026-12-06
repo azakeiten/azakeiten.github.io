@@ -41,7 +41,7 @@
 
   box.innerHTML = `
     <div class="dq-head">
-      <p class="dq-kicker">This Week's Question · ${md(monday)}〜${md(sunday)}</p>
+      <p class="dq-kicker">今週の 1 問<small>${md(monday)}〜${md(sunday)}</small></p>
       <span class="dq-level dq-${q.lv}">${LV[q.lv]}</span>
     </div>
     <h2 class="dq-q">${q.q}</h2>
@@ -60,7 +60,16 @@
       <p class="dq-verdict ${ok ? 'ok' : 'ng'}">${ok ? '正解！' : '残念……'}${ok && streak > 1 ? `<small>${streak} 週連続正解中</small>` : ''}</p>
       <p class="dq-note">${q.note}</p>
       ${(() => { const g = window.AZAKEI_GL_FOR ? AZAKEI_GL_FOR(q) : []; return g.length ? `<p class="gl-chips"><span>関連する言葉</span>${g.map(([, id, label]) => `<a href="glossary.html#${id}">${label}</a>`).join("")}</p>` : ""; })()}
-      <p class="dq-next">来週の月曜に、また新しい問題が出ます。<a href="quiz.html">待ちきれない人は、億万長者クイズで →</a></p>`;
+      <p class="dq-next">来週の月曜に、また新しい問題が出ます。<a href="quiz.html">待ちきれない人は、億万長者クイズで →</a></p>
+      <p class="dq-share-row"><button type="button" class="dq-share" data-ok="${ok ? 1 : 0}">友だちにも出してみる</button></p>`;
+    // 結果を共有（スマホは共有メニュー、パソコンは文をコピー）。答えは書かない
+    const sb = result.querySelector('.dq-share');
+    sb.addEventListener('click', () => {
+      const text = `${ok ? '麻経の「今週の 1 問」に正解しました。' : '麻経の「今週の 1 問」、むずかしかった……。'}あなたはわかる？`, url = 'https://azakeiten.github.io/#weekly';
+      const done = m => { sb.textContent = m; setTimeout(() => { sb.textContent = '友だちにも出してみる'; }, 2000); };
+      if (navigator.share) navigator.share({ title: '麻経 今週の 1 問', text, url }).catch(() => {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(`${text} ${url}`).then(() => done('文をコピーしました'), () => {});
+    });
     if (fresh && ok && !matchMedia('(prefers-reduced-motion: reduce)').matches) box.classList.add('is-correct');
   }
 
@@ -80,6 +89,8 @@
   async function stats(myAnswer) {
     const cfg = window.AZAKEI && window.AZAKEI.firebase;
     if (!cfg) return;
+    // 手元の試作（localhost など）では、本番の集計に入れない・読みにも行かない
+    if (location.hostname !== 'azakeiten.github.io') return;
     const line = document.createElement('p');
     line.className = 'dq-rate';
     result.appendChild(line);
