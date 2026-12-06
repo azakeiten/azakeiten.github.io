@@ -9,7 +9,7 @@ window.AZAKEI = {
 
   /* ---- トップ「新しく、遊べるもの」（新しい順。date はその遊びを公開した日） ---- */
   newPlay: [
-    { date: '2026-12-06', seal: '浜', tone: 'green', href: 'sim.html#hama', eyebrow: '経済ラボ', title: '浜辺のアイス屋さん、どこに出す？', text: 'ライバルがとなりに来たら、どこへ逃げる？ お店を動かして、場所えらびの不思議をたしかめよう。' },
+    { date: '2026-12-06', seal: '浜', tone: 'green', href: 'sim.html#hama', eyebrow: '経済ラボ', title: '海の家、どこに建てる？', text: 'ライバルがとなりに来たら、どこへ逃げる？ お店を動かして、場所えらびの不思議をたしかめよう。' },
     { date: '2026-12-06', seal: '得', tone: 'green', href: 'quiz.html#otoku', eyebrow: 'あそび場', title: 'どっちがおトク？', text: '「20% 引き」と「20% ポイント還元」は同じ？ 8 つの売り方をくらべて、本当に安いほうを見ぬこう。' },
     { date: '2026-12-03', seal: '安', tone: 'shu', href: 'quiz.html#enyasu', eyebrow: 'あそび場', title: '円安で、うれしい？こまる？', text: '1 ドルが 100 円から 150 円に。得をするのはだれ？ 10 の人や会社をシーソーに分けよう。' },
     { date: '2026-12-02', seal: '票', tone: 'green', href: 'quiz.html#tohyo', eyebrow: 'あそび場', title: '多数決で、決めていい？', text: '同じ 9 人の気持ちで、3 つの決め方。勝つ案はぜんぶちがう？ 多数決・決選投票・点数で確かめよう。' },

@@ -45,6 +45,7 @@
       { ico: 'M4 7h16M4 12h16M4 17h16M8 5v4M15 10v4M11 15v4', href: 'rosen.html',      ja: '経済の路線図', en: 'Map', desc: '体験を 5 つの路線の駅に。ためした駅には「済」。', img: 'photos/board-special.jpg', badge: 'NEW' },
       { ico: 'M5 11h14v9H5zM9 15l2 2 4-4M8 11V6h8v5', href: 'vote.html',       ja: '文化祭投票',        en: 'Vote',     desc: '次はどんな展示が見たい？ あなたの 1 票を参考に。',   img: 'photos/hallway-game.jpg', badge: '受付中' },
       { ico: 'M3 12l4-4 3 2 4-3 7 6M7 13l3 3 2-1 2 2 3-3', href: 'sponsor.html',    ja: '協賛のご案内',      en: 'Partner',  desc: '企業・団体の皆さまへ。募集項目と流れ。',       img: 'photos/star-bills.jpg' },
+      { ico: 'M4 5h13v14H4zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 12h7M7 15h4', href: 'press.html', ja: '取材・報道のみなさまへ', en: 'Press', desc: '紹介文・数字・写真とロゴ・取材の窓口を 1 ページに。', img: 'photos/board-millionaire.jpg' },
       { ico: 'M4 6h16v12H4zM4 7l8 6 8-6', href: 'contact.html',    ja: 'お問い合わせ',      en: 'Contact',  desc: 'フォーム、または Instagram の DM から。',      img: 'photos/star-door.jpg' }
     ]}
   ];
@@ -72,7 +73,7 @@
     { ja: '文化祭', en: 'Festival', lead: '体験型展示「麻布経済展」と、その日程。', pages: ['festival.html', 'events.html', 'vote.html'] },
     { ja: 'コンテスト', en: 'Contests', href: 'contests.html' },
     { ja: '体験する', en: 'Play', lead: '登録なし・スマホで、すぐに遊べます。', pages: ['quiz.html', 'sim.html', 'rosen.html', 'diagnosis.html'] },
-    { ja: '協賛・取材', en: 'Partners', href: 'sponsor.html' }
+    { ja: '協賛・取材', en: 'Partners', lead: '企業・団体のみなさま、取材・報道のみなさまへ。', pages: ['sponsor.html', 'press.html', 'contact.html'] }
   ];
   const navLinks = MENU.map((m, i) => {
     if (!m.pages) return `<li><a href="${m.href}" class="nav-top${m.href === here ? ' active' : ''}"${m.href === here ? ' aria-current="page"' : ''}>${m.ja}</a></li>`;
@@ -181,7 +182,7 @@
   const FOOT_GROUPS = [
     { en: 'Explore', ja: '知る', links: [['about.html', '麻経とは'], ['report.html', '2026 年の活動報告'], ['azakei.html', 'AZAKEI として'], ['contests.html', '各種コンテスト'], ['festival.html', '文化祭'], ['activities.html', '活動風景・日常'], ['events.html', '日程・イベント']] },
     { en: 'Play', ja: '遊ぶ・学ぶ', links: [['quiz.html', '経済のあそび場'], ['diagnosis.html', 'エコノミスト診断'], ['sim.html', '経済ラボ'], ['rosen.html', '経済の路線図'], ['glossary.html', '経済用語ミニ辞典'], ['vote.html', '文化祭投票']] },
-    { en: 'Connect', ja: 'つながる', links: [['contact.html', 'お問い合わせ'], ['sponsor.html', '協賛のご案内'], ...sns.map(s => [s.url, s.name, s.handle])] }
+    { en: 'Connect', ja: 'つながる', links: [['contact.html', 'お問い合わせ'], ['sponsor.html', '協賛のご案内'], ['press.html', '取材・報道のみなさまへ'], ...sns.map(s => [s.url, s.name, s.handle])] }
   ];
   footer.innerHTML = `
     <a class="footer-ticker" href="contact.html" aria-label="お問い合わせへ">
@@ -229,6 +230,7 @@
     ['festival.html#story', '3 日間の物語', '文化祭', '来場者 2364 人数'],
     ['festival.html#exhibition', '展示の仕組み', '文化祭', 'チップ 倍率 賭ける'],
     ['report.html', '2026 年の活動報告', '活動報告', '年報 実績 来場者 数字 1 年 まとめ 報告'],
+    ['press.html', '取材・報道のみなさまへ（プレスルーム）', '取材', 'プレス 報道 取材 メディア 記者 紹介文 ロゴ 写真 素材 ファクトシート 団体概要 表記'],
     ['dayori.html', '麻経だより（月刊）', '麻経だより', '新聞 だより 月刊 お知らせ 掲示 印刷 今月 更新'],
     ['about.html#faq', 'よくある質問（FAQ）', '麻経とは', 'faq 質問 入部 部員'],
     ['about.html#profile', '団体概要', '麻経とは', '設立 学校 連絡先'],
@@ -273,7 +275,7 @@
     ['sim.html#kuji', 'くじ引きの期待値', '経済ラボ', '期待値 確率 くじ 宝くじ 大数の法則'],
     ['sim.html#kabu', '株式会社をつくろう', '経済ラボ', '株式会社 株 株主 配当 出資 過半数 多数決'],
     ['sim.html#ginko', '銀行のふしぎ（信用創造）', '経済ラボ', '銀行 信用創造 預金 貸し出し 準備率 ローン'],
-    ['sim.html#hama', '浜辺のアイス屋さん、どこに出す？（お店の場所えらび）', '経済ラボ', '立地 場所 ホテリング 出店 競争 ゲーム理論 アイス 浜辺 集まる'],
+    ['sim.html#hama', '海の家、どこに建てる？（お店の場所えらび）', '経済ラボ', '立地 場所 ホテリング 出店 競争 ゲーム理論 海の家 かき氷 浜辺 集まる'],
     ['sim.html#suido', '人がへる町の水道代（人口減少とインフラ）', '経済ラボ', '人口減少 水道 インフラ 過疎 少子高齢化 固定費 コンパクトシティ 地方'],
     ['sim.html#jutai', '朝の道路、どうすいてもらう？（混雑料金）', '経済ラボ', '渋滞 混雑料金 道路 車 電車 通勤 外部性 交通'],
     ['sim.html#denki', '町の電気をどうつくる？（電源の組み合わせ）', '経済ラボ', '電気 発電 太陽光 風力 火力 蓄電池 再生可能エネルギー 停電 エネルギー CO2'],

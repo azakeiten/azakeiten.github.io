@@ -1,5 +1,5 @@
 /* ================================================================
-   hama.js — 経済ラボ：浜辺のアイス屋さん、どこに出す？（お店の場所えらび・ホテリングの法則・近づいてから読みこむ・数字はたとえ）
+   hama.js — 経済ラボ：海の家、どこに建てる？（お店の場所えらび・ホテリングの法則・近づいてから読みこむ・数字はたとえ）
    ・100 m の浜辺に、5 m おきに 21 人。みんな、近いほうのお店で 1 個ずつ買う（同じ近さなら半分ずつ）
    ・ミッション 1：ライバルは 25 m。いちばん多くのお客さんをとる場所（26〜30 m で 15 人）
    ・ミッション 2：ライバルも動く。どこへ動かれても半分より少なくならない場所（50 m だけ）
@@ -31,8 +31,8 @@
     const b = getB();
     box.innerHTML = `<div class="hm-intro">
       <div class="hm-mini" aria-hidden="true"><span class="hm-sun"></span><span class="hm-wave"></span><i class="is-a"></i><i class="is-b"></i></div>
-      <div><p class="hm-kicker">お店の場所えらび</p><h3 class="hm-h">浜辺のアイス屋さん、どこに出す？</h3>
-      <p class="hm-p">100 m の浜辺に、21 人が 5 m おきに寝ころんでいます。アイス屋さんは 2 軒。みんな、<b>近いほうのお店</b>まで歩いて 1 個ずつ買います。値段も味も同じなら、お店の場所だけが勝負。あなたなら、どこに出す？（数字はたとえ）</p>
+      <div><p class="hm-kicker">お店の場所えらび</p><h3 class="hm-h">海の家、どこに建てる？</h3>
+      <p class="hm-p">100 m の浜辺に、21 人が 5 m おきに寝ころんでいます。海の家は 2 軒。みんな、<b>近いほうの海の家</b>まで歩いて、かき氷を 1 杯ずつ買います。値段も味も同じなら、場所だけが勝負。あなたなら、どこに建てる？（数字はたとえ）</p>
       <p class="hm-best">${b ? `ミッション <b>${b}</b> / 4 クリア` : 'はじめての実験'}</p>
       <button type="button" class="hm-go" data-a="start">浜辺へ行く</button></div></div>`;
   };
@@ -109,7 +109,7 @@
     box.querySelector('[data-a="turn"]').hidden = true;
     const nx = box.querySelector('[data-a="next"]'); nx.hidden = false; nx.textContent = st.m + 1 < MS.length ? '次のミッション' : '結果を見る';
   };
-  const TITLE = [[4, '浜辺の出店プランナー', '極'], [3, '場所えらびの名人', '良'], [2, 'アイス屋さんの店長', '中'], [0, 'これから覚えよう', '初']];
+  const TITLE = [[4, '浜辺の出店プランナー', '極'], [3, '場所えらびの名人', '良'], [2, '海の家の店長', '中'], [0, 'これから覚えよう', '初']];
   const finish = () => {
     const s = st; st = null;
     const prev = getB(), best = s.ok > prev;
