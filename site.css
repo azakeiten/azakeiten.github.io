@@ -9781,3 +9781,21 @@ html[data-motion="lite"] .hero-bg { animation: none; }
 }
 .pk-more { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; }
 @media (max-width: 860px) { .sx-steps { gap: 20vh; padding: 6vh 0 10vh; } }
+/* 2 回目以降：最初の画面をクイズから */
+.hc-skip { display: none; }
+.dq-switch { margin: 2px 0 0; }
+.dq-switch button { padding: 0; border: 0; background: none; color: var(--color-accent-deep); font: inherit; font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.daily-q[data-mode="day"] .dq-kicker { color: #b5432f; }
+html[data-ret] .hc-card { animation-delay: .1s; }
+@media (max-width: 999px) {
+  html[data-ret] .hero-content.has-card { display: flex; flex-direction: column; }
+  html[data-ret] .hero-content.has-card > .hc-card { order: -1; margin: 0 0 22px; }
+  html[data-ret] .hero-content.has-card .hero-sub, html[data-ret] .hero-content.has-card .hero-vote { display: none; }
+  html[data-ret] .hc-skip { display: block; justify-self: center; text-align: center; padding: 4px 0 0; font-size: 13px; color: var(--color-muted); text-decoration: underline; text-underline-offset: 4px; }
+}
+@media (max-width: 999px) {
+  html[data-ret] .hc-skip.is-done { justify-self: stretch; padding: 10px 0; border-radius: 999px; background: var(--color-text); color: var(--color-bg); font-weight: 700; text-decoration: none; }
+}
+.dq-settle { display: grid; gap: 6px; margin: 0; font-size: 12px; color: var(--color-muted); }
+.dq-settle i { display: block; height: 3px; border-radius: 3px; background: var(--color-accent-deep); transform-origin: left; animation: dq-settle 8s linear forwards; }
+@keyframes dq-settle { from { transform: scaleX(1); } to { transform: scaleX(0); } }
