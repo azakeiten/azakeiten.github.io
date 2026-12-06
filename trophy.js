@@ -8,7 +8,7 @@
 (function () {
   const box = document.querySelector('[data-trophy]');
   if (!box) return;
-  if (!document.querySelector('link[href^="trophy.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'trophy.css?v=20261206a'; document.head.appendChild(l); }
+  if (!document.querySelector('link[href^="trophy.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'trophy.css?v=20261206b'; document.head.appendChild(l); }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* [棚, id, 一字, 名前, 記録のキー, 単位, 配列の長さで数える] */
   const T = [
@@ -53,6 +53,7 @@
     ['play','match','組','部活のわりふり、どう決める？','azakei_match','/ 3',0],
     ['play','tohyo','票','多数決で、決めていい？','azakei_tohyo','/ 3',0],
     ['play','enyasu','安','円安で、うれしい？こまる？','azakei_enyasu','/ 10',0],
+    ['play','otoku','得','どっちがおトク？','azakei_otoku','/ 8',0],
     ['play','zeidan','段','税の階段','azakei_zeidan_best','点',0],
     ['play','kawa','川','川上の工場','azakei_kawa','',0],
     ['play','koen','園','みんなの公園','azakei_koen','',0],

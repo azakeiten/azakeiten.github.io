@@ -1,0 +1,48 @@
+/* あそび場「どっちがおトク？」（otoku.js が読みこむ） */
+.ot { --ot-ink: #23222a; --ot-a: #c2412e; --ot-b: #2f6fa0; overflow: clip; padding: clamp(16px, 3vw, 28px); border-radius: 28px; color: var(--ot-ink); background: repeating-linear-gradient(-45deg, rgba(194, 65, 46, .035) 0 14px, transparent 14px 28px), linear-gradient(165deg, #fbf4e8, #ece4d4); box-shadow: inset 0 0 0 1px rgba(35, 34, 42, .14), 0 24px 46px -30px rgba(50, 25, 10, .5); }
+.ot button { font: inherit; cursor: pointer; color: inherit; touch-action: manipulation; }
+.ot-intro { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(16px, 3vw, 32px); align-items: center; }
+.ot-tags { display: flex; align-items: center; gap: 8px; }
+.ot-tags span { display: grid; place-items: center; width: 70px; height: 84px; padding-top: 10px; border-radius: 8px; color: #fff; font-family: 'Shippori Mincho', serif; font-size: 22px; font-weight: 800; line-height: 1; clip-path: polygon(50% 0, 100% 14%, 100% 100%, 0 100%, 0 14%); animation: ot-swing 3s ease-in-out infinite; transform-origin: 50% 0; }
+.ot-tags small { font-size: 12px; } .ot-tags .is-a { background: var(--ot-a); } .ot-tags .is-b { background: var(--ot-b); animation-delay: -1.5s; }
+@keyframes ot-swing { 50% { transform: rotate(6deg); } } .ot-tags em { font-style: normal; font-weight: 800; }
+.ot-kicker { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--ot-a); }
+.ot-h { margin: 2px 0 8px; font-family: 'Shippori Mincho', serif; font-size: clamp(26px, 4vw, 36px); font-weight: 800; letter-spacing: .04em; }
+.ot-p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.85; max-width: 46em; }
+.ot-best { margin: 0 0 12px; font-size: 13px; } .ot-best b { font-size: 18px; color: var(--ot-a); }
+.ot-go { display: inline-flex; padding: 12px 24px; border: 0; border-radius: 14px; background: var(--ot-ink); color: #fff !important; font-weight: 800; font-size: 15px; box-shadow: 0 5px 0 #000; transition: transform .15s, box-shadow .15s; }
+.ot-go:active { transform: translateY(4px); box-shadow: 0 1px 0 #000; } .ot-go[hidden] { display: none; }
+.ot-play { display: flex; flex-direction: column; gap: 12px; animation: ot-in .35s; } @keyframes ot-in { from { opacity: 0; transform: translateY(8px); } }
+.ot-play > .ot-go, .ot-play > .ot-same { align-self: center; }
+.ot-top { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 13px; } .ot-top > span:first-child { font-family: 'Shippori Mincho', serif; font-size: 18px; }
+.ot-dots { display: flex; gap: 4px; } .ot-dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(35, 34, 42, .15); } .ot-dots i.is-done { background: var(--ot-ink); } .ot-dots i.is-now { box-shadow: 0 0 0 2px var(--ot-a); background: #fff; }
+.ot-sc { margin-left: auto; } .ot-sc b { font-family: 'Shippori Mincho', serif; font-size: 20px; }
+.ot-item { margin: 0; text-align: center; font-family: 'Shippori Mincho', serif; font-size: clamp(18px, 2.6vw, 22px); font-weight: 800; }
+.ot-vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: stretch; }
+.ot-mid { align-self: center; font-weight: 800; color: #8a8f99; }
+.ot-card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 120px; padding: 22px 12px 14px; border: 0; border-radius: 10px; background: #fffdf8; box-shadow: inset 0 6px 0 var(--c), 0 10px 18px -12px rgba(0, 0, 0, .45); transition: transform .15s; }
+.ot-card.is-a { --c: var(--ot-a); } .ot-card.is-b { --c: var(--ot-b); }
+.ot-card:hover:not(:disabled) { transform: translateY(-3px) rotate(-1deg); }
+.ot-l { position: absolute; left: 10px; top: 12px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--c); color: #fff; font-weight: 800; font-size: 13px; }
+.ot-card b { font-family: 'Shippori Mincho', serif; font-size: clamp(17px, 2.4vw, 22px); line-height: 1.4; color: var(--c); text-align: center; }
+.ot-card:disabled, .ot-same:disabled { cursor: default; } .ot-card.is-ok { box-shadow: inset 0 6px 0 var(--c), 0 0 0 3px #2f7a52; animation: ot-pop .5s; } .ot-card.is-ng { opacity: .6; animation: ot-sh .35s; }
+@keyframes ot-pop { 40% { transform: scale(1.04); } } @keyframes ot-sh { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.ot-same { padding: 9px 22px; border: 0; border-radius: 999px; background: #fff; font-weight: 800; box-shadow: inset 0 0 0 2px var(--ot-ink); }
+.ot-same.is-ok { background: #e6f2ea; box-shadow: inset 0 0 0 3px #2f7a52; } .ot-same.is-ng { opacity: .6; }
+.ot-bars { display: grid; gap: 6px; padding: 12px 14px; border-radius: 14px; background: #fff; } .ot-bars[hidden] { display: none; }
+.ot-bar { display: grid; grid-template-columns: 1.6em minmax(0, 1fr) auto; align-items: center; gap: 8px; font-weight: 800; }
+.ot-bar span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: #fff; font-size: 12px; } .ot-bar.is-a span, .ot-bar.is-a i { background: var(--ot-a); } .ot-bar.is-b span, .ot-bar.is-b i { background: var(--ot-b); }
+.ot-bar i { display: block; height: 16px; width: var(--w); border-radius: 8px; opacity: .55; animation: ot-grow .7s cubic-bezier(.3, 1.2, .5, 1); transform-origin: left; } .ot-bar.is-low i { opacity: 1; }
+@keyframes ot-grow { from { transform: scaleX(0); } }
+.ot-bar b { font-family: 'Shippori Mincho', serif; font-size: 17px; white-space: nowrap; } .ot-bar.is-low b::after { content: '　安い'; font-family: var(--font-body, sans-serif); font-size: 11px; color: #2f7a52; }
+.ot-fb { min-height: 1.4em; margin: 0; font-size: 13.5px; line-height: 1.8; } .ot-fb b { display: block; font-size: 15px; } .ot-fb.is-ok b { color: #2f7a52; } .ot-fb.is-ng b { color: var(--ot-a); }
+.ot-end { text-align: center; animation: ot-in .45s; }
+.ot-eseal { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--ot-a); color: #fff; font-family: 'Shippori Mincho', serif; font-size: 30px; font-weight: 800; box-shadow: 0 0 0 6px rgba(194, 65, 46, .16); }
+.ot-big { margin: 8px 0 0; font-size: 20px; font-weight: 700; } .ot-big b { font-family: 'Shippori Mincho', serif; font-size: 56px; color: var(--ot-a); }
+.ot-title { margin: 0 0 14px; font-size: 19px; font-weight: 800; } .ot-title em { margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: var(--ot-a); color: #fff; font-style: normal; font-size: 12px; } .ot-title small { margin-left: 8px; font-size: 12px; color: #5d5f68; }
+.ot-tips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; text-align: left; }
+.ot-tips div { padding: 10px 12px; border-radius: 12px; background: #fff; box-shadow: inset 0 4px 0 var(--ot-a); } .ot-tips p { margin: 0 0 4px; font-weight: 800; } .ot-tips small { font-size: 12px; line-height: 1.65; color: #4d5058; }
+.ot-sum { margin-bottom: 14px; padding: 12px 14px; border-radius: 14px; background: #fff; text-align: left; font-size: 13.5px; line-height: 1.85; } .ot-sum p { margin: 0; } .ot-sum b { display: block; font-size: 15px; } .ot-sum a { color: var(--ot-a); font-weight: 700; }
+.ot-end .lt { text-align: left; }
+@media (max-width: 600px) { .ot-intro { grid-template-columns: 1fr; } .ot-tags { justify-content: center; } .ot-vs { grid-template-columns: 1fr; } .ot-mid { justify-self: center; } .ot-tips { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .ot *, .ot *::before, .ot *::after { animation: none !important; transition: none !important; } }
