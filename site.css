@@ -9872,3 +9872,33 @@ html.fk-lock, html.fk-lock body { overflow: hidden; }
 .fk-acts button { padding: 12px 22px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .35); background: transparent; color: #fff; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; }
 .fk-acts .fk-share { background: #e3c68e; border-color: #e3c68e; color: #1d1a14; }
 @media (prefers-reduced-motion: reduce) { .fk-slide, .fk-slide > *, .fk-dots i, .fk-badges li, .fk-seal.is-title { animation: none !important; } }
+/* 活動報告：表紙と、数字の 3 つのまとまり */
+.rp-cover { padding: clamp(28px, 5vw, 60px) 0 clamp(10px, 2vw, 20px); }
+.rpc { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: end; padding: clamp(26px, 4vw, 48px); border-radius: 28px; overflow: hidden; color: #fbf6ea; background: radial-gradient(110% 120% at 100% 0%, #6b2a1e 0%, transparent 55%), radial-gradient(80% 100% at 0% 100%, #1f3a2b 0%, transparent 60%), #15120d; box-shadow: 0 34px 70px -40px rgba(0, 0, 0, .7); }
+.rpc::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255, 255, 255, .025) 0 2px, transparent 2px 16px); pointer-events: none; }
+.rpc-k { margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: .16em; color: #e3c68e; }
+.rpc-year { margin: 4px 0 10px; font-family: 'Shippori Mincho', serif; font-weight: 800; font-size: clamp(84px, 15vw, 172px); line-height: .9; background: linear-gradient(180deg, #f7e6bd, #b8873e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.rpc-text { margin: 0; font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: clamp(16px, 1.8vw, 20px); line-height: 1.95; }
+.rpc-asof { margin: 16px 0 0; font-size: 12px; color: rgba(251, 246, 234, .6); }
+.rpc-kpi { position: relative; z-index: 1; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.rpc-kpi li { display: grid; gap: 2px; padding: 14px 18px; border-radius: 16px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .08); }
+.rpc-kpi b { display: flex; align-items: baseline; gap: 6px; font-family: 'Shippori Mincho', serif; font-weight: 800; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.1; color: #fff; }
+.rpc-kpi b small { font-size: 13px; font-weight: 700; color: #e3c68e; }
+.rpc-kpi li > span { font-size: 12.5px; color: rgba(251, 246, 234, .72); }
+@media (max-width: 760px) { .rpc { grid-template-columns: 1fr; } }
+.rp-group + .rp-group { margin-top: clamp(30px, 4vw, 48px); }
+.rp-gh { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0 0 6px; font-family: 'Shippori Mincho', serif; font-weight: 800; font-size: clamp(18px, 2vw, 22px); }
+.rp-gh span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: #b5432f; color: #fff; font-size: 16px; transform: rotate(-4deg); }
+.rp-gh small { font-family: 'Noto Sans JP', sans-serif; font-size: 12.5px; font-weight: 400; color: var(--color-muted); }
+.rp-group.visible .rp-days span { transform: scaleY(1); }
+.rp-upd span.is-top { background: #2f6b4a; }
+.rp-days em small { display: block; font-size: 10px; }
+.rp-chipbar { display: grid; gap: 6px; margin-top: 12px; }
+.rp-chipbar span { position: relative; display: block; width: var(--w); min-width: 10px; height: 14px; border-radius: 7px; background: color-mix(in srgb, #b08a4a 40%, transparent); transform-origin: left; transform: scaleX(0); transition: transform 1.2s var(--ease-out, ease) .3s; }
+.rp-chipbar span.is-top { background: repeating-linear-gradient(90deg, #b5432f 0 10px, #d06a4f 10px 12px); }
+.rp-group.visible .rp-chipbar span { transform: scaleX(1); }
+.rp-chipbar em { position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap; font-style: normal; font-size: 11.5px; color: var(--color-muted); }
+.rp-chipbar span.is-top em { left: auto; right: 8px; color: #fff; font-weight: 700; }
+@media print { .rpc { color: #000; background: none; box-shadow: none; border: 1px solid #999; } .rpc::after { display: none; } .rpc-year { color: #b5432f; -webkit-text-fill-color: #b5432f; background: none; } .rpc-k, .rpc-asof, .rpc-kpi li > span, .rpc-kpi b small { color: #444; } .rpc-kpi b { color: #000; } .rpc-kpi li { background: none; border-color: #ccc; } .rp-chipbar span, .rp-days span { transform: none !important; } }
+@media (prefers-reduced-motion: reduce) { .rp-chipbar span { transform: none; transition: none; } }
+.rp-figs.is-two { grid-template-columns: repeat(2, 1fr); }
