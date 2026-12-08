@@ -445,3 +445,61 @@ html .dk.is-chara .dk-s:not(.is-cover) .dk-t { font-size: clamp(26px, 4vw, 52px)
 .dk-ch-vsel option { color: #2a2015; background: #fff; }
 .dk-ch-st { margin-left: 4px; padding: 3px 10px; border-radius: 999px; border: 1px solid #b5432f; background: #fff1dc; color: #b5432f; font: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
 .dk-ch-st[hidden] { display: none; }
+
+/* v9 スマホ：横向きでも、片手の縦向きでも（.is-ph は短い辺 520px 以下。--z は deck.js が、入りきらないときだけちぢめる） */
+.dk-more { display: none; }
+.dk.is-ph .dk-in > * { zoom: var(--z, 1); }
+.dk.is-ph .dk-in { padding: calc(64px + env(safe-area-inset-top)) max(20px, calc(env(safe-area-inset-right) + 12px)) calc(88px + env(safe-area-inset-bottom)) max(20px, calc(env(safe-area-inset-left) + 12px)); }
+.dk.is-ph .dk-ctl { gap: 8px; padding: 18px max(12px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); background: linear-gradient(rgba(15, 13, 11, 0), rgba(15, 13, 11, .88) 45%); }
+.dk.is-ph .dk-ctl > :where(:not(.dk-prev, .dk-play, .dk-next, .dk-count, .dk-more, .dk-x)) { display: none; }
+.dk.is-ph .dk-ctl button { height: 48px; min-width: 48px; padding: 0 14px; font-size: 14px; }
+.dk.is-ph .dk-ctl .dk-prev, .dk.is-ph .dk-ctl .dk-next { width: 58px; font-size: 19px; }
+.dk.is-ph .dk-ctl .dk-next { background: rgba(243, 227, 189, .16); border-color: rgba(243, 227, 189, .5); }
+.dk.is-ph .dk-count { display: inline; flex: 1 1 0; min-width: 0; margin: 0; text-align: center; font-size: 13px; white-space: nowrap; }
+.dk.is-ph .dk-ctl .dk-more { display: inline-block; }
+.dk.is-ph .dk-ctl .dk-x { margin-left: 0; }
+/* その他：下から出るパネル（2 列のボタン） */
+.dk.is-ph.is-more .dk-ctl { flex-wrap: wrap; z-index: 6; padding-top: 16px; border-radius: 20px 20px 0 0; background: rgba(24, 20, 16, .97); box-shadow: 0 -12px 40px rgba(0, 0, 0, .5); }
+.dk.is-ph.is-more .dk-ctl > :is(.dk-gbtn, .dk-nbtn, .dk-abtn, .dk-rbtn, .dk-cbtn, .dk-obtn) { display: block; order: -1; flex: 1 1 calc(50% - 8px); height: 50px; border-radius: 12px; text-align: left; padding: 0 16px; }
+.dk.is-ph.is-more.is-narr .dk-ctl > :is(.dk-vsel, .dk-bbtn) { display: block; order: -1; flex: 1 1 calc(50% - 8px); max-width: none; height: 50px; border-radius: 12px; }
+.dk.is-ph.is-more .dk-ctl [aria-pressed="true"] { background: #b5432f; border-color: #b5432f; }
+.dk.is-ph .dk-jimaku { bottom: calc(80px + env(safe-area-inset-bottom)); }
+/* 一覧：スマホでは 2 列で、上から下へ */
+.dk.is-ph .dk-grid { padding: calc(56px + env(safe-area-inset-top)) 14px calc(86px + env(safe-area-inset-bottom)); }
+/* 横向き：上の帯をうすく、段の印はかくす。図のあるスライドは左に文、右に図 */
+.dk.is-land .dk-bar { top: 10px; }
+.dk.is-land .dk-track { display: none; }
+.dk.is-land .dk-in { padding-top: calc(30px + env(safe-area-inset-top)); padding-bottom: calc(74px + env(safe-area-inset-bottom)); width: 100%; max-width: none; }
+.dk.is-land .dk-ctl { padding-top: 12px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+.dk.is-land .dk-ctl button { height: 44px; }
+.dk.is-land .dk-count { flex: 0 1 auto; margin-right: auto; padding-left: 6px; text-align: left; }
+.dk.is-land .is-flow .dk-in, .dk.is-land .is-bill .dk-in { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); grid-template-areas: "k fig" "t fig" "s fig"; column-gap: 28px; }
+.dk.is-land .is-cycle .dk-in { grid-template-columns: minmax(0, 1fr) minmax(0, .6fr); grid-template-areas: 'k ring' 't ring' 's ring'; column-gap: 28px; }
+.dk.is-land .dk-flow, .dk.is-land .dk-bill { width: 100%; margin: 0; }
+.dk.is-land .dk-ring { width: 100%; margin: 0; }
+
+
+.dk.is-land .dk-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dk.is-land.is-chara .dk-s { bottom: 150px; }
+.dk.is-ph .dk-s { padding: 0; }
+.dk.is-land .dk-f-leg { display: none; }
+.dk.is-land .dk-flow svg, .dk.is-land .dk-bill svg { max-height: calc(100dvh - 150px); width: 100%; }
+.dk.is-land .dk-ring svg { max-height: calc(100dvh - 130px); }
+.dk.is-land .is-purpose .dk-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; align-content: center; }
+.dk.is-land .is-purpose .dk-in > :not(.dk-3) { grid-column: 1; }
+.dk.is-land .is-purpose .dk-3 { grid-column: 2; grid-row: 1 / span 3; align-self: center; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0; }
+.dk.is-land .is-purpose .dk-3 li { grid-template-columns: 44px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 12px; padding: 10px 14px; }
+.dk.is-land .is-purpose .dk-3 li + li::before { display: none; }
+.dk.is-land .is-purpose .dk-3 span { grid-row: 1 / 3; width: 44px; height: 44px; margin: 0; font-size: 22px; }
+.dk.is-land .dk-in:has(> .dk-bars) { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 32px; align-content: end; }
+.dk.is-land .dk-in:has(> .dk-bars) > :not(.dk-bars) { grid-column: 1; }
+.dk.is-land .dk-in:has(> .dk-bars) > .dk-bars { grid-column: 2; grid-row: 1 / span 4; align-self: end; max-width: none; height: min(190px, calc(100dvh - 150px)); margin: 0; }
+.dk.is-land .dk-num b { font-size: clamp(64px, 19vh, 120px); }
+.dk.is-land .is-sum .dk-sum li { padding: 8px 12px; }
+.dk.is-ph.is-more .dk-ctl .dk-cbtn::after { content: '（お札マン）'; font-size: 12px; font-weight: 700; opacity: .85; }
+.dk.is-ph.is-more .dk-ctl .dk-obtn::after { content: 'の案内から'; }
+.dk.is-ph:not(.is-more) .dk-ctl > :is(.dk-vsel, .dk-bbtn) { display: none; }
+.dk.is-ph.is-spot .dk-chara { transform: translateY(-12vh); }
+.dk.is-ph.is-narr .dk-in { padding-bottom: calc(176px + env(safe-area-inset-bottom)); }
+.dk.is-land.is-narr .dk-in { padding-bottom: calc(132px + env(safe-area-inset-bottom)); }
+.dk.is-land .dk-jimaku { bottom: calc(64px + env(safe-area-inset-bottom)); }
