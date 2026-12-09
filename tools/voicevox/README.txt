@@ -1,6 +1,7 @@
 声のつくり方（AivisSpeech ／ 前は VOICEVOX）
 
 このサイトの声は、無料の音声合成ソフト AivisSpeech（https://aivis-project.com/）で前もってつくった mp3 です（2026.11.25 から）。
+2026.12.08 に、もっと人っぽく聞こえるよう全部つくりなおした。抑揚・間の設定は run-aivis.sh の N_P（ナレーション・案内）と M_P（お札マン）にある。
   お札マン ……………… AivisSpeech: らせつん（喜び）        AivisHub・こずかた学園プロジェクト・ACML 1.0
   ナレーション・案内 … AivisSpeech: みちのくあいり（標準）  AivisHub・こずかた学園プロジェクト・声：上戸恵里・ACML 1.0
 クレジットは policy.html の「voice-credit」に書いてあります。声を変えたら、そこも直すこと。
@@ -28,7 +29,7 @@ AivisSpeech の用意（このパソコンでは済み）
   3. vv-plan.json から「名前<TAB>読み」の vv.tsv をつくり、run-aivis.sh で wav をつくる（すでにある wav は飛ばす）
        sh tools/voicevox/run-aivis.sh 作業
      案内のことばを変えたら、ann.tsv も作業フォルダに入れる。開演のカウントダウンは joinwav.pl で cd3・cd2・cd1・cd0 を 0.9 秒あけてつなぐ
-  4. tomp3.ps1 -InDir wav のフォルダ -OutDir voice/vv で mp3 に（Windows の mp3 エンコーダーを使う。64kbps・モノラル。同じ名前の mp3 があると飛ばすので、作りなおすときは先に消す）
+  4. tomp3.ps1 -InDir wav のフォルダ -OutDir voice/vv で mp3 に（Windows の mp3 エンコーダーを使う。-Kbps 96 -Hz 44100 で 96kbps・44.1kHz・モノラル（2026.12.08 から。前は 64kbps・24kHz）。同じ名前の mp3 があると飛ばすので、作りなおすときは先に消す）
   5. voice/vv/list.json を、ある mp3 の名前で作りなおす。voice.js の VVV（と、案内を変えたら VER）を 1 つ上げる
 変えた文の古い mp3 は、使われなくなるだけ（消してもよい）。
 

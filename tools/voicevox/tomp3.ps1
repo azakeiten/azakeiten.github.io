@@ -1,4 +1,4 @@
-param([string]$InDir, [string]$OutDir, [int]$Kbps = 64)
+param([string]$InDir, [string]$OutDir, [int]$Kbps = 64, [int]$Hz = 24000)
 # WAV を mp3 に（Windows に入っている Media Foundation の mp3 エンコーダーを、WinRT の MediaTranscoder で使う）
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Runtime.WindowsRuntime
@@ -13,7 +13,7 @@ function AwaitP($op, [Type]$p) { $task = $asTaskAct.MakeGenericMethod($p).Invoke
 $prof = [Windows.Media.MediaProperties.MediaEncodingProfile]::CreateMp3([Windows.Media.MediaProperties.AudioEncodingQuality]::Low)
 $prof.Audio.Bitrate = [uint32]($Kbps * 1000)
 $prof.Audio.ChannelCount = 1
-$prof.Audio.SampleRate = 24000
+$prof.Audio.SampleRate = [uint32]$Hz
 $tc = New-Object Windows.Media.Transcoding.MediaTranscoder
 $outFolder = Await ([Windows.Storage.StorageFolder]::GetFolderFromPathAsync($OutDir)) ([Windows.Storage.StorageFolder])
 $n = 0
