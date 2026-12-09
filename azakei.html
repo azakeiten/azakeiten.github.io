@@ -26,7 +26,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="p-azakei.min.css?v=20261210a" />
+  <link rel="stylesheet" href="p-azakei.min.css?v=20261210b" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S1YQ2P951D"></script>
   <script>
@@ -322,27 +322,63 @@
     </div>
   </section>
 
-  <section class="about tight" id="join">
+  <!-- 仲間募集（新しく入る人へ。join.css・下の小さなスクリプトが役割えらびを動かす） -->
+  <link rel="stylesheet" href="join.css?v=20261210b" media="print" onload="this.media='all'" />
+  <section class="jn" id="join" aria-labelledby="jn-h" data-toc="仲間になろう">
     <div class="container">
-      <div class="join reveal">
-        <div class="join-emblem" data-emblem aria-hidden="true"></div>
-        <div>
-          <p class="section-label"><span class="sl-seal" aria-hidden="true">加</span></p>
-          <h2><span class="keep-phrase">経済に</span><span class="keep-phrase">詳しくなくても、</span><br><em>大歓迎。</em></h2>
-          <p>AZAKEI は、麻布中学校・高等学校の生徒が集まる同好会です。「ちょっと気になる」くらいの気持ちで大丈夫。まずは気軽に声をかけてください。</p>
-          <div class="cta-actions" style="justify-content:flex-start;">
-            <a href="https://www.instagram.com/azakei_vlog/" target="_blank" rel="noopener" class="btn-primary">Instagram で話を聞く</a>
-            <a href="activities.html" class="btn-ghost">ふだんの様子を見る <svg width="18" height="14"><path d="M1 7h16M11 1l6 6-6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
-          </div>
-        </div>
-        <ul class="join-list">
-          <li>文化祭の展示づくり、コンテスト、SNS。関わり方は自分で選べます。</li>
-          <li>知識より「面白そう」が大事。わからないことは、みんなで調べます。</li>
-          <li>見学はいつでも OK。活動はほぼ毎日（参加は自由）。質問は Instagram の DM でお気軽にどうぞ。</li>
+      <div class="reveal">
+        <p class="jn-k"><span aria-hidden="true">加</span>仲間になろう</p>
+        <h2 class="jn-h" id="jn-h"><span class="keep-phrase">仕組みをつくる側へ、</span><span class="keep-phrase"><em>ようこそ。</em></span></h2>
+        <p class="jn-lead">麻経は、<b>新しい仕組みを、自分たちでつくる同好会</b>です。その仕組みを「経済」という見方から考えるので、名前は麻布経済同好会。経済に詳しくなくても大丈夫。「もっとこうしたら面白いのに」と考えるのが好きなら、もう向いています。</p>
+      </div>
+
+      <div class="jn-sec reveal">
+        <h3 class="jn-sh">入ったら、できること<small>4 つの役割</small></h3>
+        <ul class="jn-roles">
+          <li class="jn-role" data-role="0"><span class="jn-seal" aria-hidden="true">考</span><h4>考える</h4><p>ゲームのルールや、展示の流れを考える。どうすれば人が楽しく動くかを設計する役割。</p><a href="festival.html#exhibition">たとえば：クイズの倍率とカードゲーム</a></li>
+          <li class="jn-role" data-role="1"><span class="jn-seal" aria-hidden="true">創</span><h4>つくる</h4><p>看板、飾りつけ、カードや券。考えた仕組みを、手を動かして形にする役割。</p><a href="festival.html#deco">たとえば：入口の「入門」と「修了」</a></li>
+          <li class="jn-role" data-role="2"><span class="jn-seal" aria-hidden="true">伝</span><h4>伝える</h4><p>デザイン、写真、動画、SNS。麻経の面白さを、まだ知らない人に届ける役割。</p><a href="https://www.instagram.com/azakei_vlog/" target="_blank" rel="noopener">たとえば：Instagram の @azakei_vlog</a></li>
+          <li class="jn-role" data-role="3"><span class="jn-seal" aria-hidden="true">動</span><h4>動かす</h4><p>文化祭の当日に、来た人を案内して、会場を回す。仕組みを本番で動かす役割。</p><a href="festival.html#story">たとえば：3 日間で 2,364 人の来場</a></li>
         </ul>
+        <div class="jn-quiz" data-jn-quiz hidden>
+          <p class="jn-qh">どれが合いそう？ 2 つの質問で見てみる<small>あくまで目安です</small></p>
+          <div class="jn-qs">
+            <div class="jn-q"><p>何かを始めるとき、まずは…</p><div class="jn-opt" data-q="0"><button type="button" data-v="0" aria-pressed="false">計画を考える</button><button type="button" data-v="1" aria-pressed="false">手を動かす</button></div></div>
+            <div class="jn-q"><p>どちらが楽しい？</p><div class="jn-opt" data-q="1"><button type="button" data-v="0" aria-pressed="false">じっくり取り組む</button><button type="button" data-v="1" aria-pressed="false">人とかかわる</button></div></div>
+          </div>
+          <p class="jn-ans" data-jn-ans aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="jn-sec reveal">
+        <h3 class="jn-sh">入るまでの 3 歩</h3>
+        <ol class="jn-steps">
+          <li><b>声をかける</b><p>Instagram の DM でも、部員に直接でも。「ちょっと気になる」くらいの気持ちで大丈夫です。</p></li>
+          <li><b>見学する</b><p>見学はいつでも OK。ふだんの様子を見てから決められます。</p></li>
+          <li><b>1 つ選ぶ</b><p>4 つの役割から、「やってみたい」を 1 つ。関わり方は自分で選べます。</p></li>
+        </ol>
+      </div>
+
+      <div class="jn-sec reveal">
+        <h3 class="jn-sh">よくある質問</h3>
+        <div class="jn-faq">
+          <details><summary>経済の知識がなくても、大丈夫？</summary><p>大丈夫です。知識より「面白そう」が大事。わからないことは、みんなで調べます。</p></details>
+          <details><summary>中学生でも入れる？</summary><p>入れます。中学生も高校生も、いっしょに活動しています。</p></details>
+          <details><summary>毎日行かないといけない？</summary><p>活動はほぼ毎日ありますが、参加は自由です。</p></details>
+          <details><summary>何から始めればいい？</summary><p>まずは見学か、Instagram の DM で声をかけてください。上の 4 つの役割から、やってみたいことが 1 つあれば十分です。</p></details>
+        </div>
+      </div>
+
+      <div class="jn-cta reveal">
+        <p>ルールを守る側から、ルールをつくる側へ。<small>質問だけでも大歓迎です。</small></p>
+        <div class="jn-btns">
+          <a href="https://www.instagram.com/azakei_vlog/" target="_blank" rel="noopener" class="jn-btn">Instagram で話を聞く</a>
+          <a href="activities.html" class="jn-btn is-ghost">ふだんの様子を見る</a>
+        </div>
       </div>
     </div>
   </section>
+  <script>/* 仲間募集：2 つの質問で、合いそうな役割を光らせる */(function(){var q=document.querySelector('[data-jn-quiz]');if(!q)return;q.hidden=false;var a=[null,null],R=[[0,'考える','ルールや流れを考えるのが、得意そう。'],[1,'つくる','考えたものを、形にするのが得意そう。'],[3,'動かす','人を案内して、本番を回すのが得意そう。'],[2,'伝える','面白さを、人に届けるのが得意そう。']],roles=document.querySelectorAll('.jn-role'),ans=q.querySelector('[data-jn-ans]');q.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;var g=b.parentNode,k=+g.dataset.q;a[k]=+b.dataset.v;[].forEach.call(g.children,function(x){x.setAttribute('aria-pressed',x===b)});if(a[0]===null||a[1]===null){ans.textContent='もう 1 つも選んでください。';return;}var r=R[a[0]+a[1]*2];[].forEach.call(roles,function(x){x.classList.toggle('is-pick',+x.dataset.role===r[0])});ans.innerHTML='あなたに合いそうなのは <b>「'+r[1]+'」</b>。'+r[2]+'もちろん、ほかの役割もできます。';});})();</script>
 
   <!-- SNS -->
   <section class="services tight" id="sns">
@@ -409,18 +445,18 @@
 
   <footer id="site-footer"></footer>
 
-  <script src="curtain.js?v=20261210a"></script>
-  <script src="content.js?v=20261210a"></script>
-  <script src="layout.js?v=20261210a"></script>
-  <script src="brand.js?v=20261210a"></script>
-  <script src="live.js?v=20261210a"></script>
-  <script src="render.js?v=20261210a"></script>
-  <script src="nav.js?v=20261210a"></script>
-  <script src="reveal.js?v=20261210a"></script>
-  <script src="osatsu.js?v=20261210a"></script>
-  <script src="kisekae.js?v=20261210a"></script>
-  <script src="pagetoc.js?v=20261210a"></script>
-  <script src="site.js?v=20261210a"></script>
-  <script src="sty.js?v=20261210a"></script>
+  <script src="curtain.js?v=20261210b"></script>
+  <script src="content.js?v=20261210b"></script>
+  <script src="layout.js?v=20261210b"></script>
+  <script src="brand.js?v=20261210b"></script>
+  <script src="live.js?v=20261210b"></script>
+  <script src="render.js?v=20261210b"></script>
+  <script src="nav.js?v=20261210b"></script>
+  <script src="reveal.js?v=20261210b"></script>
+  <script src="osatsu.js?v=20261210b"></script>
+  <script src="kisekae.js?v=20261210b"></script>
+  <script src="pagetoc.js?v=20261210b"></script>
+  <script src="site.js?v=20261210b"></script>
+  <script src="sty.js?v=20261210b"></script>
 </body>
 </html>

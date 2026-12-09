@@ -1,0 +1,68 @@
+/* 「AZAKEI として」の仲間募集（azakei.html#join・join.js が役割えらびを動かす） */
+.jn { position: relative; padding: clamp(64px, 9vw, 120px) 0; overflow: clip; color: #f6efe0; background: radial-gradient(80% 60% at 100% 0%, rgba(181, 50, 42, .3) 0%, transparent 60%), radial-gradient(60% 50% at 0% 100%, rgba(201, 164, 92, .16) 0%, transparent 60%), #17110d; }
+.jn::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .03) 0 1px, transparent 1px 60px), repeating-linear-gradient(0deg, rgba(255, 255, 255, .03) 0 1px, transparent 1px 60px); mask-image: radial-gradient(70% 70% at 50% 40%, #000 30%, transparent 85%); pointer-events: none; }
+.jn .container { position: relative; }
+.jn a { color: inherit; }
+.jn-k { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: .14em; color: #e3c68e; }
+.jn-k span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: #b5322a; color: #fff; font-family: 'Shippori Mincho', serif; font-size: 18px; letter-spacing: 0; }
+.jn-h { margin: 0 0 18px; font-family: 'Shippori Mincho', serif; font-weight: 800; font-size: clamp(30px, 5.4vw, 60px); line-height: 1.25; color: #fff; }
+.jn-h em { font-style: normal; color: #e6c77f; }
+.jn-lead { max-width: 46em; margin: 0; font-size: clamp(15px, 1.7vw, 17px); line-height: 2; color: rgba(246, 239, 224, .85); }
+.jn-lead b { color: #fff; }
+.jn-sec { margin-top: clamp(48px, 7vw, 84px); }
+.jn-sh { display: flex; align-items: baseline; gap: 14px; margin: 0 0 20px; font-family: 'Shippori Mincho', serif; font-weight: 800; font-size: clamp(20px, 2.6vw, 28px); color: #fff; }
+.jn-sh small { font-family: 'DM Sans', sans-serif; font-size: 13px; letter-spacing: .1em; color: #e3c68e; }
+/* 4 つの役割 */
+.jn-roles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.jn-role { position: relative; display: grid; align-content: start; gap: 10px; padding: 22px 20px 20px; border-radius: 22px; background: rgba(255, 255, 255, .045); box-shadow: 0 0 0 1px rgba(227, 198, 142, .18) inset; transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s, background .35s; }
+.jn-role.is-pick { transform: translateY(-6px); background: rgba(227, 198, 142, .12); box-shadow: 0 0 0 2px #e3c68e inset, 0 24px 40px -24px rgba(0, 0, 0, .9); }
+.jn-role.is-pick::after { content: "あなたに合いそう"; position: absolute; top: -12px; right: 16px; padding: 4px 12px; border-radius: 99px; background: #b5322a; color: #fff; font-size: 11.5px; font-weight: 800; }
+.jn-seal { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px; background: #241a14; box-shadow: 0 0 0 1.5px rgba(227, 198, 142, .5) inset; font-family: 'Shippori Mincho', serif; font-weight: 800; font-size: 26px; color: #e6c77f; }
+.jn-role h4 { margin: 4px 0 0; font-family: 'Shippori Mincho', serif; font-weight: 800; font-size: 22px; color: #fff; }
+.jn-role p { margin: 0; font-size: 13.5px; line-height: 1.85; color: rgba(246, 239, 224, .78); }
+.jn-role a { display: inline-flex; gap: 6px; margin-top: 2px; font-size: 12.5px; font-weight: 700; color: #e3c68e; text-decoration: none; border-bottom: 1px solid rgba(227, 198, 142, .4); justify-self: start; }
+.jn-role a:hover { border-color: #e3c68e; }
+/* 役割えらび */
+.jn-quiz { margin-top: 18px; padding: 20px 22px; border-radius: 22px; background: rgba(0, 0, 0, .3); }
+.jn-quiz[hidden] { display: none; }
+.jn-qh { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; margin: 0 0 14px; font-size: 14px; font-weight: 800; color: #fff; }
+.jn-qh small { font-weight: 600; color: rgba(246, 239, 224, .6); }
+.jn-qs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.jn-q p { margin: 0 0 8px; font-size: 13.5px; color: rgba(246, 239, 224, .85); }
+.jn-opt { display: flex; gap: 6px; padding: 4px; border-radius: 14px; background: rgba(255, 255, 255, .06); }
+.jn-opt button { flex: 1; min-height: 46px; padding: 8px 10px; border: 0; border-radius: 10px; background: transparent; font: inherit; font-size: 13.5px; font-weight: 800; color: rgba(246, 239, 224, .78); cursor: pointer; touch-action: manipulation; transition: background .2s, color .2s; }
+.jn-opt button[aria-pressed="true"] { background: #e3c68e; color: #1d1a14; box-shadow: 0 3px 0 #8a6a2a; }
+.jn-ans { margin: 14px 0 0; min-height: 1.8em; font-size: 14px; line-height: 1.8; color: #fff; }
+.jn-ans b { color: #e6c77f; }
+/* 入るまでの 3 歩 */
+.jn-steps { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: jn; }
+.jn-steps li { position: relative; padding: 22px 22px 20px; border-radius: 22px; border: 1px solid rgba(227, 198, 142, .22); counter-increment: jn; }
+.jn-steps li::before { content: counter(jn); display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 12px; border-radius: 50%; background: #e3c68e; color: #1d1a14; font-family: 'DM Sans', sans-serif; font-weight: 700; }
+.jn-steps li:not(:last-child)::after { content: ""; position: absolute; top: 38px; right: -14px; width: 14px; height: 2px; background: rgba(227, 198, 142, .5); }
+.jn-steps b { display: block; margin-bottom: 6px; font-family: 'Shippori Mincho', serif; font-size: 18px; color: #fff; }
+.jn-steps p { margin: 0; font-size: 13.5px; line-height: 1.85; color: rgba(246, 239, 224, .78); }
+/* よくある質問 */
+.jn-faq { display: grid; gap: 10px; }
+.jn-faq details { border-radius: 16px; background: rgba(255, 255, 255, .045); box-shadow: 0 0 0 1px rgba(227, 198, 142, .14) inset; }
+.jn-faq summary { position: relative; display: flex; gap: 12px; padding: 16px 48px 16px 18px; font-size: 15px; font-weight: 800; color: #fff; cursor: pointer; list-style: none; }
+.jn-faq summary::-webkit-details-marker { display: none; }
+.jn-faq summary::before { content: "問"; flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: #b5322a; font-family: 'Shippori Mincho', serif; font-size: 14px; }
+.jn-faq summary::after { content: ""; position: absolute; right: 20px; top: 50%; width: 10px; height: 10px; margin-top: -7px; border-right: 2px solid #e3c68e; border-bottom: 2px solid #e3c68e; transform: rotate(45deg); transition: transform .25s; }
+.jn-faq details[open] summary::after { transform: rotate(225deg); margin-top: -2px; }
+.jn-faq details p { margin: 0; padding: 0 20px 18px 56px; font-size: 14px; line-height: 1.9; color: rgba(246, 239, 224, .82); }
+/* 呼びかけ */
+.jn-cta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 32px; align-items: center; margin-top: clamp(48px, 7vw, 84px); padding: clamp(22px, 4vw, 40px); border-radius: 28px; background: linear-gradient(120deg, #b5322a, #7a1f18); box-shadow: 0 30px 60px -36px rgba(0, 0, 0, .9); }
+.jn-cta p { margin: 0; font-family: 'Shippori Mincho', serif; font-weight: 800; font-size: clamp(20px, 3vw, 30px); line-height: 1.45; color: #fff; }
+.jn-cta p small { display: block; margin-top: 6px; font-family: 'Noto Sans JP', sans-serif; font-weight: 500; font-size: 14px; color: rgba(255, 255, 255, .85); }
+.jn-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.jn-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 12px 22px; border-radius: 999px; background: #fff; color: #7a1f18 !important; font-weight: 800; font-size: 15px; text-decoration: none; transition: transform .2s; }
+.jn-btn.is-ghost { background: transparent; color: #fff !important; box-shadow: 0 0 0 2px rgba(255, 255, 255, .7) inset; }
+.jn-btn:hover { transform: translateY(-2px); }
+@media (max-width: 900px) { .jn-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .jn-roles, .jn-steps, .jn-qs { grid-template-columns: minmax(0, 1fr); }
+  .jn-steps li:not(:last-child)::after { display: none; }
+  .jn-cta { grid-template-columns: minmax(0, 1fr); } .jn-btn { flex: 1 1 auto; }
+  .jn-faq details p { padding-left: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .jn-role, .jn-faq summary::after { transition: none; } }
