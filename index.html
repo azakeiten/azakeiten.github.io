@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AZAKEI | 麻経 — Azabu Economics</title>
-  <meta name="description" content="AZAKEI（麻経）は、麻布中学校・高等学校の経済系同好会。ビジネスコンテストや日経ストックリーグへの挑戦、文化祭の体験型展示「麻布経済展」を行っています。" />
+  <meta name="description" content="AZAKEI（麻経）は、新しい仕組みを自分たちでつくる、麻布中学校・高等学校の経済系同好会。ビジネスコンテストや日経ストックリーグへの挑戦、文化祭の体験型展示「麻布経済展」を行っています。" />
   <meta name="theme-color" content="#f8f9fa" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0f0e0c" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="icon-32.png" type="image/png" sizes="32x32" />
@@ -16,7 +16,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AZAKEI" />
   <meta property="og:title" content="AZAKEI | 麻経 — Azabu Economics" />
-  <meta property="og:description" content="AZAKEI（麻経）は、麻布中学校・高等学校の経済系同好会。ビジネスコンテストや日経ストックリーグへの挑戦、文化祭の体験型展示「麻布経済展」を行っています。" />
+  <meta property="og:description" content="AZAKEI（麻経）は、新しい仕組みを自分たちでつくる、麻布中学校・高等学校の経済系同好会。ビジネスコンテストや日経ストックリーグへの挑戦、文化祭の体験型展示「麻布経済展」を行っています。" />
   <meta property="og:url" content="https://azakeiten.github.io/" />
   <link rel="canonical" href="https://azakeiten.github.io/" />
   <link rel="alternate" hreflang="ja" href="https://azakeiten.github.io/" />
@@ -30,8 +30,8 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="p-index.min.css?v=20261209a" />
-  <link rel="stylesheet" href="p-index-late.min.css?v=20261209a" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="p-index.min.css?v=20261210a" />
+  <link rel="stylesheet" href="p-index-late.min.css?v=20261210a" media="print" onload="this.media='all'" />
   <style>.keep-phrase { display: inline-block; white-space: nowrap; }</style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S1YQ2P951D"></script>
@@ -90,7 +90,7 @@
             <span class="hero-wordmark">AZA<span>KEI</span></span><span class="hero-seal" lang="ja">麻経</span>
           </span></span>
           <span class="line-wrap"><span class="line-inner hero-tagline" id="heroLine1">
-            <span class="keep-phrase">経済を、</span><span class="keep-phrase"><em>自分たちの手に。</em></span>
+            <span class="keep-phrase">新しい仕組みを、</span><span class="keep-phrase"><em>自分たちの手で。</em></span>
           </span></span>
         </h1>
         <p class="hero-sub" id="heroSub">世の中の仕組みを理解し、<br>自らで仕組みを創り出す。</p>
@@ -210,6 +210,24 @@
       <p class="ap-center reveal"><a href="festival.html#exhibition" class="ap-link">くわしいルールを見る</a></p>
     </div>
   </section>
+
+  <!-- ルールを 1 つ変えると、町が変わる。（つくる側の体験・rulemaker.js・rulemaker.css・近づいてから読みこむ） -->
+  <link rel="stylesheet" href="rulemaker.css?v=20261210a" media="print" onload="this.media='all'" />
+  <section class="rm-wrap" id="rule" aria-labelledby="rm-h">
+    <div class="container">
+      <div class="rm-head reveal">
+        <p class="rm-k"><span aria-hidden="true">創</span>こんどは、つくる側へ</p>
+        <h2 class="rm-h" id="rm-h"><span class="keep-phrase">ルールを 1 つ変えると、</span><span class="keep-phrase"><em>町が変わる。</em></span></h2>
+        <p class="rm-lead">麻経がいちばん大事にしているのは、遊ぶ側ではなく、仕組みをつくる側に立つこと。文化祭のチップの町で、ルールを変えてみてください。200 人の来場者の 1 つぶ 1 つぶが、結果の場所へ動きます。</p>
+      </div>
+      <div class="rm" data-rulemaker></div>
+      <div class="rm-foot reveal">
+        <p>ちょうどいいルールは、<em>1 つではない。</em></p>
+        <a class="rm-go" href="sim.html#koubou">仕組みをつくる工房へ<span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+  <script>/* ルールの町（rulemaker.js）は、近づいてから読みこむ */(function(){var el=document.querySelector("[data-rulemaker]");if(!el)return;var go=function(){var s=document.createElement("script");s.src="rulemaker.js?v=20261210a";document.body.appendChild(s);};if(!("IntersectionObserver" in window))return go();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"600px 0px"});io.observe(el);})();</script>
 
   <!-- 活動のようす（写真を横に流して見る） -->
   <section class="ap-strip-wrap band">
@@ -346,28 +364,28 @@
 
   <footer id="site-footer"></footer>
 
-  <script src="curtain.js?v=20261209a"></script>
-  <script src="content.js?v=20261209a"></script>
-  <script src="layout.js?v=20261209a"></script>
-  <script src="brand.js?v=20261209a"></script>
-  <script src="live.js?v=20261209a"></script>
-  <script src="yearplan.js?v=20261209a"></script>
-  <script src="render.js?v=20261209a"></script>
-  <script src="nav.js?v=20261209a"></script>
-  <script src="hero.js?v=20261209a"></script>
-  <script src="countdown.js?v=20261209a"></script>
-  <script src="reveal.js?v=20261209a"></script>
-  <script src="osatsu.js?v=20261209a"></script>
-  <script src="newplay.js?v=20261209a"></script>
-  <script>/* おみくじ（omikuji.js）と学びのコースの帯（course.js）は、近づいてから読みこむ */(function(){var v="20261209a",L=[["[data-steps3]","steps3.js"],["[data-chip3d]","chip3d.js"],["[data-omikuji]","omikuji.js"],["[data-course-mini]","course.js"],["[data-ask]","ask.js"]];L.forEach(function(p){var el=document.querySelector(p[0]);if(!el)return;var go=function(){var s=document.createElement("script");s.src=p[1]+"?v="+v;document.body.appendChild(s);};if(!("IntersectionObserver" in window))return go();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"600px 0px"});io.observe(el);});})();</script>
-  <script src="site.js?v=20261209a"></script>
-  <script src="econcal.js?v=20261209a"></script>
-  <script src="chapters.js?v=20261209a"></script>
-  <script src="home.js?v=20261209a"></script>
+  <script src="curtain.js?v=20261210a"></script>
+  <script src="content.js?v=20261210a"></script>
+  <script src="layout.js?v=20261210a"></script>
+  <script src="brand.js?v=20261210a"></script>
+  <script src="live.js?v=20261210a"></script>
+  <script src="yearplan.js?v=20261210a"></script>
+  <script src="render.js?v=20261210a"></script>
+  <script src="nav.js?v=20261210a"></script>
+  <script src="hero.js?v=20261210a"></script>
+  <script src="countdown.js?v=20261210a"></script>
+  <script src="reveal.js?v=20261210a"></script>
+  <script src="osatsu.js?v=20261210a"></script>
+  <script src="newplay.js?v=20261210a"></script>
+  <script>/* おみくじ（omikuji.js）と学びのコースの帯（course.js）は、近づいてから読みこむ */(function(){var v="20261210a",L=[["[data-steps3]","steps3.js"],["[data-chip3d]","chip3d.js"],["[data-omikuji]","omikuji.js"],["[data-course-mini]","course.js"],["[data-ask]","ask.js"]];L.forEach(function(p){var el=document.querySelector(p[0]);if(!el)return;var go=function(){var s=document.createElement("script");s.src=p[1]+"?v="+v;document.body.appendChild(s);};if(!("IntersectionObserver" in window))return go();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"600px 0px"});io.observe(el);});})();</script>
+  <script src="site.js?v=20261210a"></script>
+  <script src="econcal.js?v=20261210a"></script>
+  <script src="chapters.js?v=20261210a"></script>
+  <script src="home.js?v=20261210a"></script>
   <script>
     /* クイズの問題（約 12KB）：今週の 1 問が最初の画面にあるので、ページが表示されたらすぐ読みこむ */
     (function () {
-      var V = '20261209a', done = false;
+      var V = '20261210a', done = false;
       var load = function () {
         if (done) return; done = true;
         ['quiz-data.js', 'tryout.js', 'daily.js'].reduce(function (p, f) {
@@ -382,6 +400,6 @@
       load();
     })();
   </script>
-  <script src="herofloat.js?v=20261209a"></script>
+  <script src="herofloat.js?v=20261210a"></script>
 </body>
 </html>
