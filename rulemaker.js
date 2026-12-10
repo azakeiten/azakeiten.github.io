@@ -4,6 +4,7 @@
    ・変えられるルール：スタートの枚数（3・5・10）、クイズの倍率（×2・×3・×6）、0 枚になったときの救済
    ・倍率が高いほど正解しにくい（×2 は 60%、×3 は 40%、×6 は 20%）。どれも 1 枚あたりの平均は 1.2 倍で同じ → ちがうのは「ばらつき」
    ・同じルールなら同じ結果（乱数の種を固定）。1 人 1 つぶの点が、結果の枚数の場所へ動く。見た目は rulemaker.css
+   ・data-lang="en" なら英語（en.html）
    ================================================================ */
 (function () {
   const box = document.querySelector('[data-rulemaker]');
@@ -11,10 +12,44 @@
   box.dataset.ready = '1';
   if (!document.querySelector('link[href^="rulemaker.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'rulemaker.css?v=' + ((document.currentScript && document.currentScript.src.split('v=')[1]) || '1'); document.head.appendChild(l); }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const EN = box.dataset.lang === 'en';
   const N = 200, ROUNDS = 4;
-  const BINS = [[0, 0, '0 枚'], [1, 4, '1〜4'], [5, 9, '5〜9'], [10, 19, '10〜19'], [20, 39, '20〜39'], [40, 79, '40〜79'], [80, 1e9, '80 枚〜']];
+  const T = EN ? {
+    bins: ['0', '1–4', '5–9', '10–19', '20–39', '40–79', '80+'],
+    type: [['Careful', 'bets 1 each time'], ['Normal', 'bets half'], ['Bold', 'bets everything']],
+    qStart: 'Chips handed out at the door', start: n => `${n} chips`,
+    qOdds: 'Quiz multiplier', oddsSub: 'Higher means a harder question',
+    qRescue: 'When someone hits 0', rescue: ['Game over', 'Get 1 chip'],
+    legend: 'Dot colors', stats: ['Highest', 'Left with 0', '40 or more', 'Chips handed out'],
+    chip: n => n === 1 ? ' chip' : ' chips', ppl: n => n === 1 ? ' person' : ' people', locale: 'en-US',
+    note: 'An illustrative simulation: 200 visitors bet on 4 quiz rounds. A correct answer comes 60% of the time at ×2, 40% at ×3 and 20% at ×6, so every multiplier returns the same 1.2 chips per chip bet, on average.',
+    best: s => s.max >= 200 ? `The top player has ${s.max} chips. Bet everything and keep winning, and you end up with hundreds.` : `The top player has ${s.max} chips.`,
+    o2: (s, b) => `Correct 60% of the time. ${s.zero} people leave with 0. ${b}`,
+    o3: (s, b) => `Correct 40% of the time. ${b} Behind that, ${s.zero} people leave with 0.`,
+    o6: s => `×6 pays big, but only 1 answer in 5 is correct. Many never win in 4 rounds, and ${s.zero} people leave with 0.`,
+    diff: (v, w, name) => v === w ? '' : `${name} ${v > w ? 'rose' : 'fell'} by ${Math.abs(v - w)}`,
+    names: ['people with 0', 'people with 40 or more'], vs: ch => `Compared with the last rule, ${ch.join(' and ')}.`,
+    resc: n => `The rescue rule hands out ${n} extra chips.`, s10: 'Starting with 10 chips doubles what you hand out at the door.'
+  } : {
+    bins: ['0 枚', '1〜4', '5〜9', '10〜19', '20〜39', '40〜79', '80 枚〜'],
+    type: [['慎重', '毎回 1 枚'], ['ふつう', '半分を賭ける'], ['大胆', '全部を賭ける']],
+    qStart: '受付で配るチップ', start: n => `${n} 枚`,
+    qOdds: 'クイズの倍率', oddsSub: '高いほど、むずかしい問題',
+    qRescue: '0 枚になったら', rescue: ['おしまい', '1 枚もらえる'],
+    legend: '点の色', stats: ['最高', '0 枚で帰る人', '40 枚以上の人', '配ったチップ'],
+    chip: () => '枚', ppl: () => '人', locale: 'ja-JP',
+    note: '200 人が 4 回クイズに賭ける、たとえのシミュレーションです。正解する確率は ×2 で 60%、×3 で 40%、×6 で 20%。どの倍率でも、賭けた 1 枚あたりの平均は 1.2 枚で同じにしてあります。',
+    best: s => s.max >= 200 ? `いちばん多い人は ${s.max} 枚。全部を賭けて当て続けると、何百枚にもなる。` : `いちばん多い人は ${s.max} 枚。`,
+    o2: (s, b) => `正解は 60%。0 枚で帰る人は ${s.zero} 人。${b}`,
+    o3: (s, b) => `正解は 40%。${b}そのかげで、0 枚で帰る人が ${s.zero} 人いる。`,
+    o6: s => `×6 は当たれば大きいけれど、正解は 5 回に 1 回。4 回のうちに 1 度も当たらない人が多く、0 枚で帰る人は ${s.zero} 人。`,
+    diff: (v, w, name) => v === w ? '' : `${name}は ${Math.abs(v - w)} 人${v > w ? 'ふえ' : 'へり'}`,
+    names: ['0 枚の人', '40 枚以上の人'], vs: ch => `前のルールより、${ch.join('、')}ました。`,
+    resc: n => `救済のために、${n} 枚を追加で配っています。`, s10: 'スタートを 10 枚にすると、受付で配るチップは 5 枚のときの 2 倍です。'
+  };
+  const BINS = [[0, 0], [1, 4], [5, 9], [10, 19], [20, 39], [40, 79], [80, 1e9]];
   const ODDS = { 2: .6, 3: .4, 6: .2 };
-  const TYPE = [['慎重', 1, '#7fb3d5'], ['ふつう', 2, '#e3c68e'], ['大胆', 3, '#e06a4f']];   // 1：毎回 1 枚 2：半分 3：全部
+  const COL = ['#7fb3d5', '#e3c68e', '#e06a4f'];   // 慎重：毎回 1 枚 ふつう：半分 大胆：全部
   const rule = { start: 5, odds: 3, rescue: 0 };
   let prev = null;
 
@@ -35,29 +70,24 @@
       pp.c = Math.max(0, c);
     });
     const cs = people.map(x => x.c);
-    return { avg: cs.reduce((a, b) => a + b, 0) / N, max: Math.max(...cs), zero: cs.filter(c => c === 0).length, pen: cs.filter(c => c >= 40).length, given, rescued };
+    return { max: Math.max(...cs), zero: cs.filter(c => c === 0).length, pen: cs.filter(c => c >= 40).length, given, rescued };
   }
 
   const seg = (k, opts) => `<div class="rm-seg" role="radiogroup">${opts.map(([v, t]) => `<button type="button" role="radio" data-k="${k}" data-v="${v}" aria-checked="${rule[k] === v}">${t}</button>`).join('')}</div>`;
   box.innerHTML = `<div class="rm-panel">
       <div class="rm-ctl">
-        <div class="rm-q"><p>受付で配るチップ</p>${seg('start', [[3, '3 枚'], [5, '5 枚'], [10, '10 枚']])}</div>
-        <div class="rm-q"><p>クイズの倍率<small>高いほど、むずかしい問題</small></p>${seg('odds', [[2, '×2'], [3, '×3'], [6, '×6']])}</div>
-        <div class="rm-q"><p>0 枚になったら</p>${seg('rescue', [[0, 'おしまい'], [1, '1 枚もらえる']])}</div>
-        <ul class="rm-legend" aria-label="点の色">${TYPE.map(t => `<li><i style="--c:${t[2]}"></i>${t[0]}<small>${t[1] === 1 ? '毎回 1 枚' : t[1] === 2 ? '半分を賭ける' : '全部を賭ける'}</small></li>`).join('')}</ul>
+        <div class="rm-q"><p>${T.qStart}</p>${seg('start', [3, 5, 10].map(n => [n, T.start(n)]))}</div>
+        <div class="rm-q"><p>${T.qOdds}<small>${T.oddsSub}</small></p>${seg('odds', [[2, '×2'], [3, '×3'], [6, '×6']])}</div>
+        <div class="rm-q"><p>${T.qRescue}</p>${seg('rescue', [[0, T.rescue[0]], [1, T.rescue[1]]])}</div>
+        <ul class="rm-legend" aria-label="${T.legend}">${T.type.map((t, i) => `<li><i style="--c:${COL[i]}"></i>${t[0]}<small>${t[1]}</small></li>`).join('')}</ul>
       </div>
       <div class="rm-out">
-        <div class="rm-field" aria-hidden="true"><div class="rm-dots">${people.map(pp => `<i style="--c:${TYPE[pp.t][2]}"></i>`).join('')}</div><ol class="rm-axis">${BINS.map(b => `<li>${b[2]}</li>`).join('')}</ol></div>
-        <dl class="rm-stats" aria-live="polite">
-          <div><dt>最高</dt><dd data-s="max"></dd></div>
-          <div><dt>0 枚で帰る人</dt><dd data-s="zero"></dd></div>
-          <div><dt>40 枚以上の人</dt><dd data-s="pen"></dd></div>
-          <div><dt>配ったチップ</dt><dd data-s="given"></dd></div>
-        </dl>
+        <div class="rm-field" aria-hidden="true"><div class="rm-dots">${people.map(pp => `<i style="--c:${COL[pp.t]}"></i>`).join('')}</div><ol class="rm-axis">${T.bins.map(b => `<li>${b}</li>`).join('')}</ol></div>
+        <dl class="rm-stats" aria-live="polite">${['max', 'zero', 'pen', 'given'].map((k, i) => `<div><dt>${T.stats[i]}</dt><dd data-s="${k}"></dd></div>`).join('')}</dl>
         <p class="rm-say" data-k="say" aria-live="polite"></p>
       </div>
     </div>
-    <p class="rm-note">200 人が 4 回クイズに賭ける、たとえのシミュレーションです。正解する確率は ×2 で 60%、×3 で 40%、×6 で 20%。どの倍率でも、賭けた 1 枚あたりの平均は 1.2 枚で同じにしてあります。</p>`;
+    <p class="rm-note">${T.note}</p>`;
 
   const field = box.querySelector('.rm-dots'), dots = [...field.children];
   function place() {
@@ -76,31 +106,24 @@
     });
     field.style.height = `${Math.max(150, top + 4)}px`;
   }
-  const delta = (v, pv, unit = ' 人', good = 0) => { if (pv == null || v === pv) return ''; const up = v > pv; return `<em class="${(up ? 1 : -1) * (good || 0) > 0 ? 'is-good' : (good ? 'is-bad' : '')}">${up ? '+' : '−'}${Math.abs(v - pv)}${unit}</em>`; };
+  const delta = (v, pv, unitF, good = 0) => { if (pv == null || v === pv) return ''; const up = v > pv; return `<em class="${(up ? 1 : -1) * good > 0 ? 'is-good' : (good ? 'is-bad' : '')}">${up ? '+' : '−'}${Math.abs(v - pv).toLocaleString(T.locale)}${' ' + unitF(Math.abs(v - pv)).trim()}</em>`; };
   // 説明は、そのときの計算結果から組み立てる（決めつけの文は使わない）
   function say(s, p) {
-    const t = [];
-    const best = s.max >= 200 ? `いちばん多い人は ${s.max} 枚。全部を賭けて当て続けると、何百枚にもなる。` : `いちばん多い人は ${s.max} 枚。`;
-    if (rule.odds === 2) t.push(`正解は 60%。0 枚で帰る人は ${s.zero} 人。${best}`);
-    else if (rule.odds === 3) t.push(`正解は 40%。${best}そのかげで、0 枚で帰る人が ${s.zero} 人いる。`);
-    else t.push(`×6 は当たれば大きいけれど、正解は 5 回に 1 回。4 回のうちに 1 度も当たらない人が多く、0 枚で帰る人は ${s.zero} 人。`);
-    if (p) {
-      const d = (v, w, name) => v === w ? '' : `${name}は ${Math.abs(v - w)} 人${v > w ? 'ふえ' : 'へり'}`;
-      const ch = [d(s.zero, p.zero, '0 枚の人'), d(s.pen, p.pen, '40 枚以上の人')].filter(Boolean);
-      if (ch.length) t.push(`前のルールより、${ch.join('、')}ました。`);
-    }
-    if (rule.rescue) t.push(`救済のために、${s.rescued} 枚を追加で配っています。`);
-    if (rule.start === 10) t.push('スタートを 10 枚にすると、受付で配るチップは 5 枚のときの 2 倍です。');
+    const t = [], b = T.best(s);
+    t.push(rule.odds === 2 ? T.o2(s, b) : rule.odds === 3 ? T.o3(s, b) : T.o6(s));
+    if (p) { const ch = [T.diff(s.zero, p.zero, T.names[0]), T.diff(s.pen, p.pen, T.names[1])].filter(Boolean); if (ch.length) t.push(T.vs(ch)); }
+    if (rule.rescue) t.push(T.resc(s.rescued));
+    if (rule.start === 10) t.push(T.s10);
     return t.join(' ');
   }
   function update() {
     const s = run();
     place();
     const q = k => box.querySelector(`[data-s="${k}"]`);
-    q('max').innerHTML = `${s.max}<small>枚</small>`;
-    q('zero').innerHTML = `${s.zero}<small>人</small>${delta(s.zero, prev && prev.zero, ' 人', -1)}`;
-    q('pen').innerHTML = `${s.pen}<small>人</small>${delta(s.pen, prev && prev.pen, ' 人', 1)}`;
-    q('given').innerHTML = `${s.given.toLocaleString('ja-JP')}<small>枚</small>${delta(s.given, prev && prev.given, ' 枚')}`;
+    q('max').innerHTML = `${s.max}<small>${T.chip(s.max)}</small>`;
+    q('zero').innerHTML = `${s.zero}<small>${T.ppl(s.zero)}</small>${delta(s.zero, prev && prev.zero, T.ppl, -1)}`;
+    q('pen').innerHTML = `${s.pen}<small>${T.ppl(s.pen)}</small>${delta(s.pen, prev && prev.pen, T.ppl, 1)}`;
+    q('given').innerHTML = `${s.given.toLocaleString(T.locale)}<small>${T.chip(s.given)}</small>${delta(s.given, prev && prev.given, T.chip)}`;
     box.querySelector('[data-k="say"]').textContent = say(s, prev);
     prev = s;
   }
