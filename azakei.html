@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AZAKEI として | 麻経 AZAKEI</title>
-  <meta name="description" content="AZAKEI（麻経）の合言葉、大切にしていること、活動の全体像、数字で見る AZAKEI、仲間募集。" />
+  <meta name="description" content="AZAKEI（麻経）は、新しい仕組みを自分たちでつくる同好会。入ったらできる 4 つの役割、入るまでの 3 歩、よくある質問。合言葉や活動の全体像も。" />
   <meta name="theme-color" content="#f8f9fa" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0f0e0c" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="icon-32.png" type="image/png" sizes="32x32" />
@@ -14,10 +14,10 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AZAKEI" />
   <meta property="og:title" content="AZAKEI として | 麻経 AZAKEI" />
-  <meta property="og:description" content="AZAKEI（麻経）の合言葉、大切にしていること、活動の全体像、数字で見る AZAKEI、仲間募集。" />
+  <meta property="og:description" content="AZAKEI（麻経）は、新しい仕組みを自分たちでつくる同好会。入ったらできる 4 つの役割、入るまでの 3 歩、よくある質問。合言葉や活動の全体像も。" />
   <meta property="og:url" content="https://azakeiten.github.io/azakei.html" />
   <link rel="canonical" href="https://azakeiten.github.io/azakei.html" />
-  <meta property="og:image" content="https://azakeiten.github.io/og.jpg" />
+  <meta property="og:image" content="https://azakeiten.github.io/og-azakei.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <script>/* テーマを描画前に決めてチラつきを防ぐ */(function(){var t;try{t=localStorage.getItem('azakei-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');try{var fs=localStorage.getItem('azakei-fs');if(fs)document.documentElement.dataset.fs=fs}catch(e){}try{if(sessionStorage.getItem('azakei-curtain'))document.documentElement.classList.add('curtain-pending')}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -26,7 +26,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="p-azakei.min.css?v=20261210c" />
+  <link rel="stylesheet" href="p-azakei.min.css?v=20261210d" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S1YQ2P951D"></script>
   <script>
@@ -323,7 +323,7 @@
   </section>
 
   <!-- 仲間募集（新しく入る人へ。join.css・下の小さなスクリプトが役割えらびを動かす） -->
-  <link rel="stylesheet" href="join.css?v=20261210c" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="join.css?v=20261210d" media="print" onload="this.media='all'" />
   <section class="jn" id="join" aria-labelledby="jn-h" data-toc="仲間になろう">
     <div class="container">
       <div class="reveal">
@@ -375,10 +375,11 @@
           <a href="https://www.instagram.com/azakei_vlog/" target="_blank" rel="noopener" class="jn-btn">Instagram で話を聞く</a>
           <a href="activities.html" class="jn-btn is-ghost">ふだんの様子を見る</a>
         </div>
+        <p class="jn-share"><button type="button" data-jn-share>この案内を、友だちに送る</button><span data-jn-done aria-live="polite"></span></p>
       </div>
     </div>
   </section>
-  <script>/* 仲間募集：2 つの質問で、合いそうな役割を光らせる */(function(){var q=document.querySelector('[data-jn-quiz]');if(!q)return;q.hidden=false;var a=[null,null],R=[[0,'考える','ルールや流れを考えるのが、得意そう。'],[1,'つくる','考えたものを、形にするのが得意そう。'],[3,'動かす','人を案内して、本番を回すのが得意そう。'],[2,'伝える','面白さを、人に届けるのが得意そう。']],roles=document.querySelectorAll('.jn-role'),ans=q.querySelector('[data-jn-ans]');q.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;var g=b.parentNode,k=+g.dataset.q;a[k]=+b.dataset.v;[].forEach.call(g.children,function(x){x.setAttribute('aria-pressed',x===b)});if(a[0]===null||a[1]===null){ans.textContent='もう 1 つも選んでください。';return;}var r=R[a[0]+a[1]*2];[].forEach.call(roles,function(x){x.classList.toggle('is-pick',+x.dataset.role===r[0])});ans.innerHTML='あなたに合いそうなのは <b>「'+r[1]+'」</b>。'+r[2]+'もちろん、ほかの役割もできます。';});})();</script>
+  <script>/* 仲間募集：2 つの質問で、合いそうな役割を光らせる */(function(){var q=document.querySelector('[data-jn-quiz]');if(!q)return;q.hidden=false;var a=[null,null],R=[[0,'考える','ルールや流れを考えるのが、得意そう。'],[1,'つくる','考えたものを、形にするのが得意そう。'],[3,'動かす','人を案内して、本番を回すのが得意そう。'],[2,'伝える','面白さを、人に届けるのが得意そう。']],roles=document.querySelectorAll('.jn-role'),ans=q.querySelector('[data-jn-ans]');q.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;var g=b.parentNode,k=+g.dataset.q;a[k]=+b.dataset.v;[].forEach.call(g.children,function(x){x.setAttribute('aria-pressed',x===b)});if(a[0]===null||a[1]===null){ans.textContent='もう 1 つも選んでください。';return;}var r=R[a[0]+a[1]*2];[].forEach.call(roles,function(x){x.classList.toggle('is-pick',+x.dataset.role===r[0])});ans.innerHTML='あなたに合いそうなのは <b>「'+r[1]+'」</b>。'+r[2]+'もちろん、ほかの役割もできます。';});})();(function(){var b=document.querySelector('[data-jn-share]');if(!b)return;var u=location.origin+location.pathname+'#join',t='麻経（AZAKEI）の仲間募集：新しい仕組みを、自分たちでつくる同好会。',o=document.querySelector('[data-jn-done]');b.addEventListener('click',function(){if(navigator.share){navigator.share({title:'仕組みをつくる側へ、ようこそ。',text:t,url:u}).catch(function(){});return;}var done=function(){o.textContent='リンクをコピーしました。LINE などに貼りつけて送れます。';};if(navigator.clipboard)navigator.clipboard.writeText(t+' '+u).then(done,function(){o.textContent=u;});else o.textContent=u;});})();</script>
 
   <!-- SNS -->
   <section class="services tight" id="sns">
@@ -445,18 +446,18 @@
 
   <footer id="site-footer"></footer>
 
-  <script src="curtain.js?v=20261210c"></script>
-  <script src="content.js?v=20261210c"></script>
-  <script src="layout.js?v=20261210c"></script>
-  <script src="brand.js?v=20261210c"></script>
-  <script src="live.js?v=20261210c"></script>
-  <script src="render.js?v=20261210c"></script>
-  <script src="nav.js?v=20261210c"></script>
-  <script src="reveal.js?v=20261210c"></script>
-  <script src="osatsu.js?v=20261210c"></script>
-  <script src="kisekae.js?v=20261210c"></script>
-  <script src="pagetoc.js?v=20261210c"></script>
-  <script src="site.js?v=20261210c"></script>
-  <script src="sty.js?v=20261210c"></script>
+  <script src="curtain.js?v=20261210d"></script>
+  <script src="content.js?v=20261210d"></script>
+  <script src="layout.js?v=20261210d"></script>
+  <script src="brand.js?v=20261210d"></script>
+  <script src="live.js?v=20261210d"></script>
+  <script src="render.js?v=20261210d"></script>
+  <script src="nav.js?v=20261210d"></script>
+  <script src="reveal.js?v=20261210d"></script>
+  <script src="osatsu.js?v=20261210d"></script>
+  <script src="kisekae.js?v=20261210d"></script>
+  <script src="pagetoc.js?v=20261210d"></script>
+  <script src="site.js?v=20261210d"></script>
+  <script src="sty.js?v=20261210d"></script>
 </body>
 </html>

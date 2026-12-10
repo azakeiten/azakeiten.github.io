@@ -66,3 +66,8 @@
   .jn-faq details p { padding-left: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .jn-role, .jn-faq summary::after { transition: none; } }
+/* 案内を送るボタン */
+.jn-share { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0; font-size: 13.5px; color: rgba(255, 255, 255, .9); }
+.jn-share button { min-height: 44px; padding: 8px 18px; border: 0; border-radius: 999px; background: rgba(0, 0, 0, .25); color: #fff; font: inherit; font-weight: 800; cursor: pointer; box-shadow: 0 0 0 1px rgba(255, 255, 255, .35) inset; }
+.jn-share button::before { content: "↗ "; }
+.jn-share button:hover { background: rgba(0, 0, 0, .4); }
