@@ -8,6 +8,20 @@
   const auto = (navigator.deviceMemory && navigator.deviceMemory <= 4) || c.saveData || /2g/.test(c.effectiveType || "");
   if (m === "lite" || (m !== "full" && auto)) h.classList.add("is-lite");
 })();
+// 画面の外にあるくり返しの動き（きらめき・ゆれる飾りなど）は止めておき、近づいたら動かす。上に重なったまま残るトップの背景も、スクロールで隠れたら止める
+(function() {
+  if (!('IntersectionObserver' in window)) return;
+  const st = document.createElement('style');
+  st.textContent = '[data-off] *, [data-off]::before, [data-off]::after, [data-off] *::before, [data-off] *::after, .hero-bg[data-off] { animation-play-state: paused !important; }';
+  document.head.appendChild(st);
+  const start = () => {
+    const io = new IntersectionObserver(es => es.forEach(e => e.target.toggleAttribute('data-off', !e.isIntersecting)), { rootMargin: '250px 0px' });
+    document.querySelectorAll('body > section, main > section, .page-hero, footer').forEach(el => io.observe(el));
+    const bg = document.querySelector('.hero .hero-bg');
+    if (bg) { let t = 0; const chk = () => { t = 0; bg.toggleAttribute('data-off', scrollY > innerHeight * 1.2); }; addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(chk); }, { passive: true }); chk(); }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true }); else start();
+})();
 (function() {
   const LINKS = [
     { href: 'about.html',      label: 'About',    ja: '麻経とは' },
