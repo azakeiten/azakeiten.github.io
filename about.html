@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>麻経とは | 麻経 AZAKEI</title>
-  <meta name="description" content="AZAKEI（麻経）とは。麻布中学校・高等学校の経済系同好会の成り立ち、活動の全体像、今後の展望。" />
+  <meta name="description" content="AZAKEI（麻経）は、新しい仕組みを自分たちでつくる同好会。麻布中学校・高等学校の経済系同好会の成り立ち、活動の全体像、今後の展望。" />
   <meta name="theme-color" content="#f8f9fa" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0f0e0c" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="icon-32.png" type="image/png" sizes="32x32" />
@@ -26,7 +26,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="p-about.min.css?v=20261210f" />
+  <link rel="stylesheet" href="p-about.min.css?v=20261211a" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S1YQ2P951D"></script>
   <script>
@@ -58,6 +58,25 @@
       <p class="page-hero-lead">AZAKEI（麻経）は、麻布中学校・高等学校の経済系同好会です。<br>「世の中の仕組みを理解して、自分たちで仕組みを作っていこう」——その一言から始まりました。</p>
     </div>
   </header>
+
+  <!-- ひと言・ふた言・み言で（hitokoto.css・下の小さなスクリプト） -->
+  <link rel="stylesheet" href="hitokoto.css?v=20261211a" media="print" onload="this.media='all'" />
+  <section class="hk" id="hitokoto" aria-labelledby="hk-h" data-toc="ひと言でいうと">
+    <div class="container">
+      <p class="hk-k reveal"><span aria-hidden="true">言</span>友だちに説明するなら</p>
+      <h2 class="hk-h reveal" id="hk-h">麻経を、<span class="keep-phrase">ひと言でいうと。</span></h2>
+      <div class="hk-seg reveal" role="group" aria-label="説明の長さ" data-hk-seg hidden>
+        <button type="button" data-n="1" aria-pressed="true">ひと言</button><button type="button" data-n="2" aria-pressed="false">ふた言</button><button type="button" data-n="3" aria-pressed="false">み言</button>
+      </div>
+      <ol class="hk-lines" data-hk-lines>
+        <li><i aria-hidden="true">一</i><p>麻経は、<em>新しい仕組みを、自分たちでつくる</em>同好会です。<small>ゲームのルールでも、展示の流れでも。「もっとこうしたら面白い」を形にします。</small></p></li>
+        <li><i aria-hidden="true">二</i><p>その仕組みを、<em>「経済」という見方</em>から考えます。<small>だから名前は、麻布経済同好会。経済は主役ではなく、仕組みを考えるための道具です。</small></p></li>
+        <li><i aria-hidden="true">三</i><p>文化祭では、<em>遊びながら経済を感じる展示</em>をつくってきました。<small>体験型展示「麻布経済展」には、3 日間で 2,364 人が来てくれました。</small></p></li>
+      </ol>
+      <p class="hk-foot reveal"><button type="button" data-hk-copy>この説明をコピー</button><a href="azakei.html#join">仲間になるには</a><span data-hk-done aria-live="polite"></span></p>
+    </div>
+  </section>
+  <script>/* ひと言・ふた言・み言：選んだ数だけ、説明の行を明るくする */(function(){var seg=document.querySelector('[data-hk-seg]'),ls=document.querySelectorAll('[data-hk-lines] li');if(!seg||!ls.length)return;seg.hidden=false;var n=1,set=function(k){n=k;[].forEach.call(seg.children,function(b){b.setAttribute('aria-pressed',+b.dataset.n===k)});[].forEach.call(ls,function(li,i){li.toggleAttribute('data-hide',i>=k)});};set(1);seg.addEventListener('click',function(e){var b=e.target.closest('button[data-n]');if(b)set(+b.dataset.n);});var c=document.querySelector('[data-hk-copy]'),o=document.querySelector('[data-hk-done]');if(c)c.addEventListener('click',function(){var t=[].slice.call(ls,0,n).map(function(li){var p=li.querySelector('p').cloneNode(true),sm=p.querySelector('small');if(sm)sm.remove();return p.textContent.trim();}).join('');var ok=function(){o.textContent='コピーしました。LINE などに貼りつけて使えます。';};if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){o.textContent=t;});else o.textContent=t;});})();</script>
 
   <!-- 成り立ち -->
   <section class="about" id="origin">
@@ -241,6 +260,7 @@
       </div>
       <ol class="clog reveal">
         
+        <li><time datetime="2026-12-11">2026.12.11</time><ul><li><a href="about.html#hitokoto">「麻経とは」に、ひと言・ふた言・み言の説明</a>「麻経とは」のいちばん上に、麻経を友だちに説明するときの言い方を置きました。「ひと言」「ふた言」「み言」を選ぶと、その長さの説明が明るくなります。ひと言は「新しい仕組みを、自分たちでつくる同好会」。ふた言目で「その仕組みを経済という見方から考える」、み言目で文化祭の展示のことを足します。「この説明をコピー」で、そのまま LINE などに貼れます。</li></ul></li>
         <li><time datetime="2026-12-10">2026.12.10</time><ul><li><a href="index.html#rule">トップに「ルールを 1 つ変えると、町が変わる。」</a>麻経がいちばん大事にしている「仕組みをつくる側に立つ」を、トップで体験できるようにしました。文化祭のチップの町で、受付で配るチップ（3・5・10 枚）、クイズの倍率（×2・×3・×6）、0 枚になったときの救済の 3 つのルールを変えると、200 人の来場者を表す点が、それぞれの結果の枚数の場所へ動きます。最高の枚数、0 枚で帰る人、40 枚以上の人、配ったチップの数と、前のルールからの変化も出ます（たとえのシミュレーション）。あわせて、トップの見出しを「新しい仕組みを、自分たちの手で。」に変えました。</li><li><a href="azakei.html#join">「仲間になろう」を、新しく入る人向けに作り直し</a>「AZAKEI として」のページの仲間募集を、「仕組みをつくる側へ、ようこそ。」として作り直しました。麻経がどんな同好会かをひと言で伝え、入ったらできることを「考える」「つくる」「伝える」「動かす」の 4 つの役割で紹介します。2 つの質問に答えると、合いそうな役割が光ります。入るまでの 3 歩（声をかける・見学する・1 つ選ぶ）と、よくある質問もまとめました。トップの最後の「仲間になる」からも行けます。</li><li><a href="en.html#rule">英語版にも「ルールを 1 つ変えると、町が変わる。」</a>English version のページに、トップと同じ「ルールの町」を英語で入れました。ボタンや結果の説明もすべて英語で出ます。あわせて、英語版の見出しを「New systems, built by our own hands.（新しい仕組みを、自分たちの手で。）」に変え、紹介文も「新しい仕組みを自分たちでつくり、それを経済の見方で考える同好会」という説明にそろえました。スマホ幅で全 21 ページを見直し、画面からはみ出す所がないことも確かめています。</li><li><a href="azakei.html#join">仲間募集を、そのまま友だちに送れるように</a>「仲間になろう」の最後に「この案内を、友だちに送る」ボタンを付けました。スマホなら共有の画面が開き、パソコンならリンクがコピーされるので、LINE などに貼りつけて送れます。送ったときに出るカード画像も、「仕組みをつくる側へ、ようこそ。」と 4 つの役割が並ぶ専用のものに変えました。</li><li><a href="glossary.html">6 つのページに、送ったときのカード画像</a>LINE や SNS でリンクを送ったときに出る画像を、経済用語ミニ辞典、エコノミスト診断、経済の路線図、各種コンテスト、英語版、英語版の診断の 6 ページで専用のものにしました。「経済の言葉を、やさしく 317 語。」「あなたは、どの投資家？」のように、そのページで何ができるかがひと目でわかります。</li><li><a href="index.html">開いた直後を軽く</a>部員の日誌や日程を読みこむしくみ（Firebase）は大きいので、それを出す場所が画面に近づいてから読みこむようにしました。トップでは、開いて 2 秒ほどのところで画面の動きが止まっていたのが、なくなります。あわせて、画面の外にあるきらめきや揺れる飾りは止めておき、近づいたら動かすようにしました（トップでは、動き続けていた 39 か所が 17 か所に）。スクロールして見えなくなったトップの背景の動きも止めます。</li></ul></li>
         <li><time datetime="2026-12-09">2026.12.09</time><ul><li><a href="quiz.html#fukubukuro">あそび場に「その福袋、買う？」</a>お正月の福袋を、買うか見送るかを決める遊びです（値段と確率はたとえ）。4 つのお店で、平均の値打ち（期待値）を見積もる、「定価の合計」より自分が使う物の値打ちを見る、目立つ大当たりにまどわされない、「取り返したい」気持ち（サンクコスト）に流されない、の 4 つを体験します。袋を開けると中身が飛び出しますが、点がつくのは運ではなく判断です。運よく得をしても、平均で損をする判断なら「もう一歩」。あそび場は 48 の遊びになりました。</li></ul></li>
         <li><time datetime="2026-12-08">2026.12.08</time><ul><li><a href="index.html#deck">「1 分でわかる麻経」のスライドを、スマホの横向きでも片手でも</a>スマホで開いたときは、スライドごとに字と図の大きさを画面に合わせ、下のボタンにかくれないようにしました。横向きでは、文を左、図やグラフを右に並べます。下のボタンは「←」「止める」「→」「その他」「閉じる」だけにして、親指で押しやすい大きさにし、一覧・台本・ナレーション・お札マンの発表などは「その他」にまとめました。画面の右側を押しても次へ進みます。ナレーションの字幕やお札マンのふきだしが、スライドの字と重ならないようにもしました。ナレーションは、文と文のあいだに少し間をあけ、人が話す速さに近づけました。あわせて、経済ラボの実験の数を 47 に直しました。</li><li><a href="index.html#deck">ナレーションとお札マンの声を、もっと人の声に近く</a>スライドのナレーション、お札マンのせりふ、文化祭の案内の声（全部で約 700 の文）を作りなおしました。声の上がり下がりや、ことばの速さの変化、息つぎの間を大きくして、読み上げより「話している」ように聞こえるようにしています。音の質も上げ、前より細かい音まで聞こえるようにしました。</li></ul></li>
@@ -268,14 +288,14 @@
 
   <footer id="site-footer"></footer>
 
-  <script src="curtain.js?v=20261210f"></script>
-  <script src="content.js?v=20261210f"></script>
-  <script src="layout.js?v=20261210f"></script>
-  <script src="brand.js?v=20261210f"></script>
-  <script src="render.js?v=20261210f"></script>
-  <script src="nav.js?v=20261210f"></script>
-  <script src="reveal.js?v=20261210f"></script>
-  <script src="pagetoc.js?v=20261210f"></script>
-  <script src="site.js?v=20261210f"></script>
+  <script src="curtain.js?v=20261211a"></script>
+  <script src="content.js?v=20261211a"></script>
+  <script src="layout.js?v=20261211a"></script>
+  <script src="brand.js?v=20261211a"></script>
+  <script src="render.js?v=20261211a"></script>
+  <script src="nav.js?v=20261211a"></script>
+  <script src="reveal.js?v=20261211a"></script>
+  <script src="pagetoc.js?v=20261211a"></script>
+  <script src="site.js?v=20261211a"></script>
 </body>
 </html>
