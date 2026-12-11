@@ -40,3 +40,5 @@
 @media (max-width: 860px) { .rm-panel { grid-template-columns: minmax(0, 1fr); } .rm-legend { grid-template-columns: repeat(3, auto); justify-content: start; gap: 6px 16px; } .rm-legend small { display: none; } }
 @media (max-width: 560px) { .rm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rm-axis { font-size: 10px; } .rm-seg button { font-size: 13.5px; } }
 @media (prefers-reduced-motion: reduce) { .rm-dots i, .rm-dots { transition: none !important; } }
+.rm-gos { display: flex; flex-wrap: wrap; gap: 10px; }
+.rm-go.is-ghost { background: transparent; color: #fff !important; box-shadow: 0 0 0 1.5px rgba(227, 198, 142, .6) inset; }

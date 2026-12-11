@@ -1,6 +1,6 @@
 /* ================================================================
    course.js — マイページ：学びのコース（あそび場と経済ラボの遊びを、テーマごとに 5 つずつつなぐ）
-   ・4 つのコース。遊びの記録（trophy.js と同じキー）があるか、ためした印（azakei_play_tried / azakei_lab_tried）があれば、その駅に印がつく
+   ・11 のコース（いちばん上は、麻経の軸の「仕組みをつくるコース」）。遊びの記録（trophy.js と同じキー）があるか、ためした印（azakei_play_tried / azakei_lab_tried）があれば、その駅に印がつく
    ・5 つそろうと「修了」のハンコ。次に遊ぶとよい駅への近道つき
    ・記録はこのブラウザの中だけ（localStorage を読むだけで、書きかえない）。見た目は course.css
    ================================================================ */
@@ -62,10 +62,13 @@
     jutai: ['lab', 'jutai', '渋', '朝の道路、どうすいてもらう？', 'azakei_jutai', 'sim.html#jutai'],
     suido: ['lab', 'suido', '水', '人がへる町の水道代', 'azakei_suido', 'sim.html#suido'],
     kobai: ['lab', 'kobai', '購', '購買のパン、どう売る？', 'azakei_kobai', 'sim.html#kobai'],
+    tsuuka: ['lab', 'tsuuka', '券', 'お祭りの券の工房', 'azakei_tsuuka', 'sim.html#tsuuka'],
+    koubou: ['lab', 'koubou', '創', '仕組みをつくる工房', 'azakei_village', 'sim.html#koubou'],
     esg: ['play', 'esg', '応', 'どの会社を応援する？', 'azakei_esg', 'quiz.html#esg']
   };
   // [印, コース名, ひとこと, 色, 駅の順, 修了したときのお札マンのひとこと（labtalk.js の course_* と同じ文。声は voice/vv）]
   const C = [
+    ['創', '仕組みをつくるコース', '券のルール、村の税、みんなの池、朝の道路、購買の売り方。遊ぶ側から、ルールをつくる側へ。', '#b5322a', ['tsuuka', 'koubou', 'ike', 'jutai', 'kobai'], '仕組みをつくるコース、修了！ ルールを 1 つ変えると、人の動きが変わる。それを考えるのが、麻経のいちばん大事なところなんだ。'],
     ['店', 'お店をひらくコース', '値段・費用・ライバル・お金の集め方。お店の社長になったつもりで。', '#c8642c', ['shop', 'kibo', 'danryoku', 'nesage', 'cf'], 'お店をひらくコース、修了！ 値段も費用もライバルも、社長の目で見られるようになったね。'],
     ['買', 'かしこい買い物コース', '値札のしかけ、止めどき、見えないねだん、後払い、あやしい話。', '#2f7a6a', ['nefuda', 'sara', 'kikai', 'atobarai', 'sagi'], 'かしこい買い物コース、修了！ 値札のしかけにも、うまい話にも、もうだまされないね。'],
     ['社', '社会のしくみコース', 'お金のめぐり、国の予算、みんなのもの、ルールと人の動き。', '#5a4fb0', ['meguri', 'budget', 'koen', 'kawa', 'incen'], '社会のしくみコース、修了！ お金とルールで町がどう動くか、見えてきたね。'],
@@ -78,7 +81,7 @@
     ['地', 'まちと地球の課題コース', '電気の組み合わせ、CO2 の枠、道路の混雑、人がへる町の水道、会社の応援。', '#2f7a72', ['denki', 'waku', 'jutai', 'suido', 'esg'], 'まちと地球の課題コース、修了！ 電気も道路も水道も、みんなで分けあう方法が見えたね。']
   ];
   // 新しく足したコース（名前の横に「新しいコース」の札）
-  const NEWC = ['まちと地球の課題コース'];
+  const NEWC = ['仕組みをつくるコース'];
   const ALL = 'ぜんぶのコースを修了！ 町のお金のことなら、もうなんでも話せるね。';
   const arr = k => { try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
   const tried = { play: arr('azakei_play_tried'), lab: arr('azakei_lab_tried') };
