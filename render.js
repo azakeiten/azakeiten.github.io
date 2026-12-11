@@ -191,7 +191,8 @@
       if (snap.empty) throw 0;
       // 部員が書いた文字は、そのまま文字として表示（HTML として動かない）
       const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-      const safeLink = s => (/^(https:\/\/|[a-z0-9-]+\.html(#[\w-]+)?$)/i.test(s || '') ? s : '');
+      // リンクは https:// か サイト内のページだけ。引用符や < > を含むものは使わない（属性の外に出られないように）
+      const safeLink = s => (/^(https:\/\/[^\s"'<>`]+|[a-z0-9-]+\.html(#[\w-]+)?)$/i.test(s || '') ? s : '');
       const day = s => (/^\d{4}-\d{2}-\d{2}$/.test(s || '') ? s : '');
       const safeImg = s => (/^photos\/[a-z0-9-]+\.jpg$/.test(s || '') ? s : '');
       const posts = snap.docs.map(d => d.data());

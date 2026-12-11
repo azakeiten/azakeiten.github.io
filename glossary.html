@@ -2,6 +2,8 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.gstatic.com https://apis.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://www.gstatic.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://abacus.jasoncameron.dev https://formsubmit.co; frame-src 'self' https://azakei.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>経済用語ミニ辞典 | 麻経 AZAKEI</title>
   <meta name="description" content="GDP、円高・円安、配当、NISA、起業……。317 語の経済の言葉を、中高生向けにやさしく説明するミニ辞典。麻布中学校・高等学校の経済系同好会 AZAKEI（麻経）がつくりました。" />
@@ -26,8 +28,8 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="p-glossary.min.css?v=20261211d" />
-  <link rel="stylesheet" href="p-glossary-late.min.css?v=20261211d" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="p-glossary.min.css?v=20261212a" />
+  <link rel="stylesheet" href="p-glossary-late.min.css?v=20261212a" media="print" onload="this.media='all'" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S1YQ2P951D"></script>
   <script>
@@ -483,7 +485,7 @@
       <div class="sz reveal" data-seiza></div>
     </div>
   </section>
-  <script>/* ことばの星座（seiza.js）は、近づいてから読みこむ */(function(){var el=document.querySelector("[data-seiza]");if(!el)return;var go=function(){var s=document.createElement("script");s.src="seiza.js?v=20261211d";document.body.appendChild(s);};if(!("IntersectionObserver" in window))return go();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"400px"});io.observe(el);})();</script>
+  <script>/* ことばの星座（seiza.js）は、近づいてから読みこむ */(function(){var el=document.querySelector("[data-seiza]");if(!el)return;var go=function(){var s=document.createElement("script");s.src="seiza.js?v=20261212a";document.body.appendChild(s);};if(!("IntersectionObserver" in window))return go();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"400px"});io.observe(el);})();</script>
 
   <section class="services tight" id="sheet">
     <div class="container">
@@ -656,17 +658,17 @@
 
   <footer id="site-footer"></footer>
 
-  <script src="curtain.js?v=20261211d"></script>
-  <script src="content.js?v=20261211d"></script>
-  <script src="layout.js?v=20261211d"></script>
-  <script src="brand.js?v=20261211d"></script>
-  <script src="nav.js?v=20261211d"></script>
-  <script src="reveal.js?v=20261211d"></script>
-  <script src="glossary.js?v=20261211d"></script>
-  <script src="osatsu.js?v=20261211d"></script>
-  <script>/* 体験のプログラムは、近づいてから読みこむ（はじめに届く重さを軽くする） */(function(){var v="20261211d",L=[["[data-ws]","wordsheet.js"],["[data-npgame]","npgame.js"],["[data-nf]","newsfind.js"],["[data-gacha]","gacha.js"],["[data-rush]","rush.js"],["[data-narabe]","narabe.js"],["[data-shiri]","shiri.js"],["[data-koma]","koma.js"]];L.forEach(function(p){var el=document.querySelector(p[0]);if(!el)return;var go=function(){var s=document.createElement("script");s.src=p[1]+"?v="+v;document.body.appendChild(s);};if(!("IntersectionObserver" in window))return go();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"900px 0px"});io.observe(el);});})();</script>
-  <script src="pagetoc.js?v=20261211d"></script>
-  <script src="site.js?v=20261211d"></script>
-  <script>/* ことばかるた（karuta.js）は、近づいてから読みこむ */(function(){var el=document.querySelector("[data-karuta]");if(!el)return;var go=function(){var s=document.createElement("script");s.src="karuta.js?v=20261211d";document.body.appendChild(s);};if(!("IntersectionObserver" in window))return go();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"400px"});io.observe(el);})();</script>
+  <script src="curtain.js?v=20261212a"></script>
+  <script src="content.js?v=20261212a"></script>
+  <script src="layout.js?v=20261212a"></script>
+  <script src="brand.js?v=20261212a"></script>
+  <script src="nav.js?v=20261212a"></script>
+  <script src="reveal.js?v=20261212a"></script>
+  <script src="glossary.js?v=20261212a"></script>
+  <script src="osatsu.js?v=20261212a"></script>
+  <script>/* 体験のプログラムは、近づいてから読みこむ（はじめに届く重さを軽くする） */(function(){var v="20261212a",L=[["[data-ws]","wordsheet.js"],["[data-npgame]","npgame.js"],["[data-nf]","newsfind.js"],["[data-gacha]","gacha.js"],["[data-rush]","rush.js"],["[data-narabe]","narabe.js"],["[data-shiri]","shiri.js"],["[data-koma]","koma.js"]];L.forEach(function(p){var el=document.querySelector(p[0]);if(!el)return;var go=function(){var s=document.createElement("script");s.src=p[1]+"?v="+v;document.body.appendChild(s);};if(!("IntersectionObserver" in window))return go();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"900px 0px"});io.observe(el);});})();</script>
+  <script src="pagetoc.js?v=20261212a"></script>
+  <script src="site.js?v=20261212a"></script>
+  <script>/* ことばかるた（karuta.js）は、近づいてから読みこむ */(function(){var el=document.querySelector("[data-karuta]");if(!el)return;var go=function(){var s=document.createElement("script");s.src="karuta.js?v=20261212a";document.body.appendChild(s);};if(!("IntersectionObserver" in window))return go();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"400px"});io.observe(el);})();</script>
 </body>
 </html>

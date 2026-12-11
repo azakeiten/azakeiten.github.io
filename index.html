@@ -2,6 +2,8 @@
 <html lang="ja" class="is-apple">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.gstatic.com https://apis.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://www.gstatic.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://abacus.jasoncameron.dev https://formsubmit.co; frame-src 'self' https://azakei.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AZAKEI | 麻経 — Azabu Economics</title>
   <meta name="description" content="AZAKEI（麻経）は、新しい仕組みを自分たちでつくる、麻布中学校・高等学校の経済系同好会。ビジネスコンテストや日経ストックリーグへの挑戦、文化祭の体験型展示「麻布経済展」を行っています。" />
@@ -30,8 +32,8 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="p-index.min.css?v=20261211d" />
-  <link rel="stylesheet" href="p-index-late.min.css?v=20261211d" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="p-index.min.css?v=20261212a" />
+  <link rel="stylesheet" href="p-index-late.min.css?v=20261212a" media="print" onload="this.media='all'" />
   <style>.keep-phrase { display: inline-block; white-space: nowrap; }</style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S1YQ2P951D"></script>
@@ -212,7 +214,7 @@
   </section>
 
   <!-- ルールを 1 つ変えると、町が変わる。（つくる側の体験・rulemaker.js・rulemaker.css・近づいてから読みこむ） -->
-  <link rel="stylesheet" href="rulemaker.css?v=20261211d" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="rulemaker.css?v=20261212a" media="print" onload="this.media='all'" />
   <section class="rm-wrap" id="rule" aria-labelledby="rm-h">
     <div class="container">
       <div class="rm-head reveal">
@@ -227,7 +229,7 @@
       </div>
     </div>
   </section>
-  <script>/* ルールの町（rulemaker.js）は、近づいてから読みこむ */(function(){var el=document.querySelector("[data-rulemaker]");if(!el)return;var go=function(){var s=document.createElement("script");s.src="rulemaker.js?v=20261211d";document.body.appendChild(s);};if(!("IntersectionObserver" in window))return go();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"600px 0px"});io.observe(el);})();</script>
+  <script>/* ルールの町（rulemaker.js）は、近づいてから読みこむ */(function(){var el=document.querySelector("[data-rulemaker]");if(!el)return;var go=function(){var s=document.createElement("script");s.src="rulemaker.js?v=20261212a";document.body.appendChild(s);};if(!("IntersectionObserver" in window))return go();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"600px 0px"});io.observe(el);})();</script>
 
   <!-- 活動のようす（写真を横に流して見る） -->
   <section class="ap-strip-wrap band">
@@ -364,28 +366,28 @@
 
   <footer id="site-footer"></footer>
 
-  <script src="curtain.js?v=20261211d"></script>
-  <script src="content.js?v=20261211d"></script>
-  <script src="layout.js?v=20261211d"></script>
-  <script src="brand.js?v=20261211d"></script>
-  <script src="live.js?v=20261211d"></script>
-  <script src="yearplan.js?v=20261211d"></script>
-  <script src="render.js?v=20261211d"></script>
-  <script src="nav.js?v=20261211d"></script>
-  <script src="hero.js?v=20261211d"></script>
-  <script src="countdown.js?v=20261211d"></script>
-  <script src="reveal.js?v=20261211d"></script>
-  <script src="osatsu.js?v=20261211d"></script>
-  <script src="newplay.js?v=20261211d"></script>
-  <script>/* おみくじ（omikuji.js）と学びのコースの帯（course.js）は、近づいてから読みこむ */(function(){var v="20261211d",L=[["[data-steps3]","steps3.js"],["[data-chip3d]","chip3d.js"],["[data-omikuji]","omikuji.js"],["[data-course-mini]","course.js"],["[data-ask]","ask.js"]];L.forEach(function(p){var el=document.querySelector(p[0]);if(!el)return;var go=function(){var s=document.createElement("script");s.src=p[1]+"?v="+v;document.body.appendChild(s);};if(!("IntersectionObserver" in window))return go();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"600px 0px"});io.observe(el);});})();</script>
-  <script src="site.js?v=20261211d"></script>
-  <script src="econcal.js?v=20261211d"></script>
-  <script src="chapters.js?v=20261211d"></script>
-  <script src="home.js?v=20261211d"></script>
+  <script src="curtain.js?v=20261212a"></script>
+  <script src="content.js?v=20261212a"></script>
+  <script src="layout.js?v=20261212a"></script>
+  <script src="brand.js?v=20261212a"></script>
+  <script src="live.js?v=20261212a"></script>
+  <script src="yearplan.js?v=20261212a"></script>
+  <script src="render.js?v=20261212a"></script>
+  <script src="nav.js?v=20261212a"></script>
+  <script src="hero.js?v=20261212a"></script>
+  <script src="countdown.js?v=20261212a"></script>
+  <script src="reveal.js?v=20261212a"></script>
+  <script src="osatsu.js?v=20261212a"></script>
+  <script src="newplay.js?v=20261212a"></script>
+  <script>/* おみくじ（omikuji.js）と学びのコースの帯（course.js）は、近づいてから読みこむ */(function(){var v="20261212a",L=[["[data-steps3]","steps3.js"],["[data-chip3d]","chip3d.js"],["[data-omikuji]","omikuji.js"],["[data-course-mini]","course.js"],["[data-ask]","ask.js"]];L.forEach(function(p){var el=document.querySelector(p[0]);if(!el)return;var go=function(){var s=document.createElement("script");s.src=p[1]+"?v="+v;document.body.appendChild(s);};if(!("IntersectionObserver" in window))return go();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"600px 0px"});io.observe(el);});})();</script>
+  <script src="site.js?v=20261212a"></script>
+  <script src="econcal.js?v=20261212a"></script>
+  <script src="chapters.js?v=20261212a"></script>
+  <script src="home.js?v=20261212a"></script>
   <script>
     /* クイズの問題（約 12KB）：今週の 1 問が最初の画面にあるので、ページが表示されたらすぐ読みこむ */
     (function () {
-      var V = '20261211d', done = false;
+      var V = '20261212a', done = false;
       var load = function () {
         if (done) return; done = true;
         ['quiz-data.js', 'tryout.js', 'daily.js'].reduce(function (p, f) {
@@ -400,6 +402,6 @@
       load();
     })();
   </script>
-  <script src="herofloat.js?v=20261211d"></script>
+  <script src="herofloat.js?v=20261212a"></script>
 </body>
 </html>

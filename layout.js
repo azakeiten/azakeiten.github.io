@@ -1,6 +1,15 @@
 /* ================================================================
    layout.js — 全ページ共通のナビゲーションとフッター
    ================================================================ */
+// ほかのサイトの中に枠ごと埋めこまれて、ボタンを押させるだまし（クリックジャッキング）を防ぐ。麻経のサイト同士なら、そのまま
+(function() {
+  if (window.top === window.self) return;
+  let same = false;
+  try { same = window.top.location.origin === location.origin; } catch (e) {}
+  if (same) return;
+  document.documentElement.style.visibility = 'hidden';
+  try { window.top.location = location.href; } catch (e) {}
+})();
 // 動きを少なめにする（メモリの少ない端末・データ節約モードでは自動で。フッターの「動き」で切りかえも）
 (function() {
   const h = document.documentElement, c = navigator.connection || {};

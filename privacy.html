@@ -2,6 +2,8 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.gstatic.com https://apis.google.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://www.gstatic.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://abacus.jasoncameron.dev https://formsubmit.co; frame-src 'self' https://azakei.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>プライバシーポリシー | 麻経 AZAKEI</title>
   <meta name="description" content="麻経 AZAKEI のホームページで扱う情報と、その使い方について。" />
@@ -26,7 +28,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="p-privacy.min.css?v=20261211d" />
+  <link rel="stylesheet" href="p-privacy.min.css?v=20261212a" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S1YQ2P951D"></script>
   <script>
@@ -53,6 +55,7 @@
         <div class="pv-card"><span class="pv-seal" aria-hidden="true">名</span><b>名前の登録は、いりません</b><p>クイズ・投票・診断は、だれでもそのまま遊べます。</p></div>
         <div class="pv-card"><span class="pv-seal" aria-hidden="true">守</span><b>勝手に、ほかへ渡しません</b><p>お問い合わせの内容は、お返事とご相談のためだけに使います。</p></div>
         <div class="pv-card"><span class="pv-seal" aria-hidden="true">手</span><b>記録は、あなたの手元に</b><p>スタンプや自己ベストは、このブラウザの中だけに残ります。</p></div>
+        <div class="pv-card"><span class="pv-seal" aria-hidden="true">鍵</span><b>パスワードは、聞きません</b><p>麻経から、パスワードやお金を求める連絡はしません。</p></div>
       </div>
       <article class="legal reveal">
         <h2>1. お問い合わせフォームで受け取る情報</h2>
@@ -77,10 +80,22 @@
         <p>文字の大きさ・夜モード・クイズや年表ゲームの自己ベスト・両替所のチャレンジ・もらったバッジの一覧・お札マンから聞いた豆知識・お店のミッション・経済ラボの実験のクリア・世界のお金図鑑・まちがえた問題・診断の結果・見たページ（サイト探検スタンプとバッジ）・前回トップページに来た日・最後に見ていたページ・ことばガチャで出会った言葉などは、お使いのブラウザの中（ローカルストレージ）にだけ保存します。AZAKEI に送られることはありません。ブラウザのデータを消すと、リセットされます。用語辞典の単語カードで「覚えた」言葉も、ここに残ります。フッターの「動き」の設定や、コンテストのページの「ビジネスプランのたね」に書いた内容も、ここに残ります。お問い合わせの書きかけは、そのタブを閉じると消える場所（セッションストレージ）に一時的に残し、送信すると消します。</p>
         <div class="pv-reset"><button type="button" id="pvReset">このブラウザの記録を消す</button><span id="pvResetMsg" role="status" aria-live="polite">見たページ・バッジ・自己ベスト・診断の結果などを消します（文字の大きさ・夜モードの設定と、投票ずみの記録は残します）。</span></div>
 
-        <h2>5. お問い合わせ・内容の変更</h2>
+        <h2 id="anzen">5. サイトの安全のしくみ</h2>
+        <p>サイバー攻撃は、学校や小さな団体のサイトもねらわれます。麻経のサイトでは、次のしくみで、見に来てくれた人とサイトを守っています。</p>
+        <ol class="sec-list">
+          <li><span class="sec-k">読</span><div><b>決めた場所からしか、プログラムを読みこまない</b><p>このサイト自身と、Google のサービス（アクセス解析・Firebase・文字の形）など、あらかじめ決めた場所以外からのプログラムは動かないように、ブラウザに伝えています（コンテンツ セキュリティ ポリシー）。</p></div></li>
+          <li><span class="sec-k">枠</span><div><b>ほかのサイトの中に、埋めこませない</b><p>知らないサイトの中にこのページを透明に重ねて、ボタンを押させるだまし（クリックジャッキング）を防ぎます。</p></div></li>
+          <li><span class="sec-k">字</span><div><b>入力された文字は、文字としてだけ表示する</b><p>ランキングの名前や投稿の文に、プログラムをまぎれこませても動かないように、表示する前に変換しています。リンクも、https で始まるものとサイト内のページだけにしています。</p></div></li>
+          <li><span class="sec-k">印</span><div><b>外から借りた部品は、中身が変わっていないか確かめる</b><p>協賛資料の QR コードに使う部品は、決まった中身と一致したときだけ動くようにしています（サブリソース インテグリティ）。</p></div></li>
+          <li><span class="sec-k">票</span><div><b>書きこめる人と、書きこめる形を、サーバーで決める</b><p>投票やランキングは 1 人 1 回、書きかえや削除はできません。部員用の更新ページで書けるのは、決められた Google アカウントだけです。</p></div></li>
+          <li><span class="sec-k">鍵</span><div><b>通信は、いつも暗号化</b><p>サイトとのやりとりは、すべて https（暗号化された通信）です。</p></div></li>
+        </ol>
+        <p class="sec-note"><b>なりすましに気をつけてください。</b>麻経から、メールや DM でパスワード・お金・個人情報を求めることはありません。麻経の公式の場所は、このサイトと、ページのいちばん下に載せている SNS だけです。あやしい連絡や、サイトの弱点に気づいたときは、<a href="contact.html">お問い合わせフォーム</a>から教えてください。</p>
+
+        <h2>6. お問い合わせ・内容の変更</h2>
         <p>著作権・リンク・内容の扱いなどは、<a href="policy.html">サイトポリシー</a>にまとめています。このポリシーについてのご質問は、<a href="contact.html">お問い合わせフォーム</a>からどうぞ。内容を変えるときは、このページでお知らせします。</p>
 
-        <p class="legal-date">2026 年 10 月 7 日　制定</p>
+        <p class="legal-date">2026 年 10 月 7 日　制定／2026 年 12 月 12 日　「サイトの安全のしくみ」を追加</p>
       </article>
     </div>
   </section>
@@ -100,13 +115,13 @@
 
   <footer id="site-footer"></footer>
 
-  <script src="curtain.js?v=20261211d"></script>
-  <script src="content.js?v=20261211d"></script>
-  <script src="layout.js?v=20261211d"></script>
-  <script src="brand.js?v=20261211d"></script>
-  <script src="nav.js?v=20261211d"></script>
-  <script src="reveal.js?v=20261211d"></script>
-  <script src="pagetoc.js?v=20261211d"></script>
-  <script src="site.js?v=20261211d"></script>
+  <script src="curtain.js?v=20261212a"></script>
+  <script src="content.js?v=20261212a"></script>
+  <script src="layout.js?v=20261212a"></script>
+  <script src="brand.js?v=20261212a"></script>
+  <script src="nav.js?v=20261212a"></script>
+  <script src="reveal.js?v=20261212a"></script>
+  <script src="pagetoc.js?v=20261212a"></script>
+  <script src="site.js?v=20261212a"></script>
 </body>
 </html>
