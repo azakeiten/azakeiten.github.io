@@ -12,7 +12,7 @@
 (function() {
   if (!('IntersectionObserver' in window)) return;
   const st = document.createElement('style');
-  st.textContent = '[data-off] *, [data-off]::before, [data-off]::after, [data-off] *::before, [data-off] *::after, .hero-bg[data-off] { animation-play-state: paused !important; }';
+  st.textContent = '.footer-sharebox{margin:14px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:12px;color:var(--color-muted)}.footer-share{margin:0;min-height:44px;padding:8px 16px;border:1px solid currentColor;border-radius:999px;background:none;font:inherit;font-size:12.5px;font-weight:700;text-decoration:none;cursor:pointer;color:inherit}.footer-share::before{content:"↗ "}' + '[data-off] *, [data-off]::before, [data-off]::after, [data-off] *::before, [data-off] *::after, .hero-bg[data-off] { animation-play-state: paused !important; }';
   document.head.appendChild(st);
   const start = () => {
     const io = new IntersectionObserver(es => es.forEach(e => e.target.toggleAttribute('data-off', !e.isIntersecting)), { rootMargin: '250px 0px' });
@@ -198,6 +198,14 @@
     { en: 'Play', ja: '遊ぶ・学ぶ', links: [['quiz.html', '経済のあそび場'], ['diagnosis.html', 'エコノミスト診断'], ['sim.html', '経済ラボ'], ['rosen.html', '経済の路線図'], ['glossary.html', '経済用語ミニ辞典'], ['vote.html', '文化祭投票']] },
     { en: 'Connect', ja: 'つながる', links: [['contact.html', 'お問い合わせ'], ['sponsor.html', '協賛のご案内'], ['press.html', '取材・報道のみなさまへ'], ...sns.map(s => [s.url, s.name, s.handle])] }
   ];
+  // このページを送る（スマホは共有の画面、パソコンはリンクをコピー）
+  footer.addEventListener('click', e => {
+    if (!e.target.closest('[data-fshare]')) return;
+    const u = location.origin + location.pathname, t = document.title, o = footer.querySelector('[data-fshare-done]');
+    if (navigator.share) { navigator.share({ title: t, url: u }).catch(() => {}); return; }
+    const ok = () => { o.textContent = 'リンクをコピーしました。'; };
+    if (navigator.clipboard) navigator.clipboard.writeText(t + ' ' + u).then(ok, () => { o.textContent = u; }); else o.textContent = u;
+  });
   footer.innerHTML = `
     <a class="footer-ticker" href="contact.html" aria-label="お問い合わせへ">
       <span class="footer-ticker-track">${tick.repeat(8)}</span>
@@ -210,6 +218,7 @@
         <p class="footer-mission">世の中の仕組みを理解し、<br>自分たちで仕組みを創り出す。</p>
         <div class="fs-switch" role="group" aria-label="文字の大きさ"><span>文字の大きさ</span><button type="button" data-fs="">標準</button><button type="button" data-fs="l">大</button><button type="button" data-fs="xl">特大</button></div>
         <div class="fs-switch motion-switch" role="group" aria-label="動き"><span>動き</span><button type="button" data-motion="full">ふつう</button><button type="button" data-motion="lite">少なめ</button></div>
+        <p class="footer-sharebox"><button type="button" class="footer-members footer-share" data-fshare>このページを友だちに送る</button><span data-fshare-done aria-live="polite"></span></p>
         <a class="footer-members" href="admin.html">部員用 更新ページ</a>
       </div>
       ${FOOT_GROUPS.map(g => `<div class="footer-col">
