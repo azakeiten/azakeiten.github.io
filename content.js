@@ -22,6 +22,7 @@ window.AZAKEI = {
 
   /* ---- トップ「新しく、遊べるもの」（新しい順。date はその遊びを公開した日） ---- */
   newPlay: [
+    { date: '2026-12-11', seal: '購', tone: 'green', href: 'sim.html#kobai', eyebrow: '経済ラボ', title: '購買のパン、どう売る？', text: '300 人がほしいのに、パンは 120 個。早い者勝ち、学年の順番、くじ引き。売り方のルールを決めて、だれが買えるかを見てみよう。' },
     { date: '2026-12-09', seal: '福', tone: 'shu', href: 'quiz.html#fukubukuro', eyebrow: 'あそび場', title: 'その福袋、買う？', text: '4 つのお店の福袋を、買うか見送るか。平均の値打ち（期待値）や「取り返したい」気持ちのわなを、袋を開けながら体験しよう。' },
     { date: '2026-12-07', seal: '槌', tone: 'shu', href: 'quiz.html#auction', eyebrow: 'あそび場', title: 'いくらで落とす？ オークション', text: 'ライバル 3 人と、せり上げ式や封をした入札など 4 つのルールで勝負。勝ったのに損をする「勝者の呪い」も体験しよう。' },
     { date: '2026-12-06', seal: '浜', tone: 'green', href: 'sim.html#hama', eyebrow: '経済ラボ', title: '海の家、どこに建てる？', text: 'ライバルがとなりに来たら、どこへ逃げる？ お店を動かして、場所えらびの不思議をたしかめよう。' },

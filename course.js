@@ -61,6 +61,7 @@
     waku: ['lab', 'waku', '枠', 'CO2 の枠を売り買いする', 'azakei_waku', 'sim.html#waku'],
     jutai: ['lab', 'jutai', '渋', '朝の道路、どうすいてもらう？', 'azakei_jutai', 'sim.html#jutai'],
     suido: ['lab', 'suido', '水', '人がへる町の水道代', 'azakei_suido', 'sim.html#suido'],
+    kobai: ['lab', 'kobai', '購', '購買のパン、どう売る？', 'azakei_kobai', 'sim.html#kobai'],
     esg: ['play', 'esg', '応', 'どの会社を応援する？', 'azakei_esg', 'quiz.html#esg']
   };
   // [印, コース名, ひとこと, 色, 駅の順, 修了したときのお札マンのひとこと（labtalk.js の course_* と同じ文。声は voice/vv）]
