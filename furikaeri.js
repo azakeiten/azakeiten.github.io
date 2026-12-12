@@ -26,7 +26,7 @@
     const B = (window.AZAKEI_CALC_BADGES ? AZAKEI_CALC_BADGES() : window.AZAKEI_BADGES) || [];
     const got = B.filter(b => b[2]);
     // いちばん力を入れたこと（割合でくらべる）→ 1 年の称号
-    const sc = { play: play / 48, lab: lab / 48, word: (gl / 317 + mame / 24) / 2, quiz: Math.min(1, qb / 40) * .6 + Math.min(1, wStreak / 4) * .4 };
+    const sc = { play: play / 48, lab: lab / 49, word: (gl / 317 + mame / 24) / 2, quiz: Math.min(1, qb / 40) * .6 + Math.min(1, wStreak / 4) * .4 };
     const total = play + lab + gl + mame + got.length + (qb ? 1 : 0) + week;
     const TT = {
       play: ['遊びの探検家', '遊', 'あそび場を、いちばん歩きまわった 1 年でした。'],
@@ -51,7 +51,7 @@
     const dots = grid(48, d.play, 'is-p') + grid(47, d.lab, 'is-l');
     return [
       { tone: 'gold', auto: 1, html: `<p class="fk-k">年末の特別企画</p><p class="fk-year">2026</p><h2 class="fk-h">あなたと麻経の、<br>1 年をふりかえります。</h2><p class="fk-p">この端末のブラウザに残っている記録だけを使います。<br>どこにも送りません。</p>` },
-      { tone: 'red', auto: 1, html: `<p class="fk-k">ためした遊びと実験</p><p class="fk-big">${n(both)}<small>/ 96</small></p><div class="fk-dots" aria-hidden="true">${dots}</div><p class="fk-legend"><span class="is-p">あそび場 ${d.play} / 48</span><span class="is-l">経済ラボ ${d.lab} / 47</span></p><p class="fk-p">${tier(both, [[94, '全部ためしました。ほんとうに、ありがとう。'], [40, 'サイトの半分近くを、自分の手で動かしました。'], [10, 'いろいろな仕組みに、さわってみた 1 年。'], [1, 'はじめの一歩を、ふみ出しました。'], [0, 'まだ、どれも手つかず。楽しみがたくさん残っています。']])}</p>` },
+      { tone: 'red', auto: 1, html: `<p class="fk-k">ためした遊びと実験</p><p class="fk-big">${n(both)}<small>/ 97</small></p><div class="fk-dots" aria-hidden="true">${dots}</div><p class="fk-legend"><span class="is-p">あそび場 ${d.play} / 48</span><span class="is-l">経済ラボ ${d.lab} / 47</span></p><p class="fk-p">${tier(both, [[94, '全部ためしました。ほんとうに、ありがとう。'], [40, 'サイトの半分近くを、自分の手で動かしました。'], [10, 'いろいろな仕組みに、さわってみた 1 年。'], [1, 'はじめの一歩を、ふみ出しました。'], [0, 'まだ、どれも手つかず。楽しみがたくさん残っています。']])}</p>` },
       { tone: 'green', auto: 1, html: `<p class="fk-k">集めたことば</p><div class="fk-pair"><p class="fk-big">${n(d.gl)}<small>語</small><span>単語カードで覚えた言葉<br>（317 語のうち）</span></p><p class="fk-big">${n(d.mame)}<small>話</small><span>お札マンから聞いた豆知識<br>（24 話のうち）</span></p></div><p class="fk-p">${d.gl + d.mame ? 'ニュースで聞いた言葉が、前よりわかるようになったかも。' : '用語辞典の単語カードと、お札マンの話。来年はここから。'}</p>` },
       { tone: 'navy', auto: 1, html: `<p class="fk-k">クイズの記録</p><ul class="fk-list"><li><span>億万長者クイズの自己ベスト</span>${n(d.qb)}<small>枚</small></li><li><span>今週の 1 問の連続正解</span>${n(d.wStreak)}<small>週</small></li><li><span>今日の 1 問、続けて挑戦</span>${n(d.dStreak)}<small>日</small></li></ul><p class="fk-p">${d.qb || d.week ? '答えるたびに、経済の見え方が少しずつ変わります。' : 'トップページの「今週の 1 問」は、毎週月曜に新しくなります。'}</p>` },
       { tone: 'red', auto: 1, html: `<p class="fk-k">集めたバッジ</p><p class="fk-big">${n(d.got.length)}<small>/ ${d.B.length}</small></p><ul class="fk-badges" aria-label="バッジ">${d.B.map((b, i) => `<li class="${b[2] ? 'is-got' : ''}" style="--d:${i}" title="${b[2] || !String(b[3]).startsWith('ひみつ') ? b[1] : 'ひみつのバッジ'}">${b[2] || !String(b[3]).startsWith('ひみつ') ? b[0] : '？'}</li>`).join('')}</ul><p class="fk-p">${d.got.length ? `光っているのが、あなたが集めた ${d.got.length} 個。まだのバッジのもらい方は、マイページの下にあります。` : '最初のバッジは、すぐそこ。マイページの下に、もらい方があります。'}</p>` },
@@ -156,7 +156,7 @@
         <p class="fk-b-p">この端末に残っている記録から、あなたの 1 年を 7 枚でふりかえります。最後に、あなたの「1 年の称号」が出ます。</p>
         <button type="button" class="fk-b-go"><span aria-hidden="true">▶</span>ふりかえりを見る</button>
       </div>
-      <div class="fk-b-art" aria-hidden="true"><span>2026</span><i>${d0.play + d0.lab}<small>/ 96</small></i><i>${d0.got.length}<small>バッジ</small></i><i>${d0.gl}<small>語</small></i></div>
+      <div class="fk-b-art" aria-hidden="true"><span>2026</span><i>${d0.play + d0.lab}<small>/ 97</small></i><i>${d0.got.length}<small>バッジ</small></i><i>${d0.gl}<small>語</small></i></div>
     </div>`;
   host.querySelector('.fk-b-go').addEventListener('click', open);
   if (location.hash === '#furikaeri-start') setTimeout(open, 400);

@@ -62,13 +62,14 @@
     jutai: ['lab', 'jutai', '渋', '朝の道路、どうすいてもらう？', 'azakei_jutai', 'sim.html#jutai'],
     suido: ['lab', 'suido', '水', '人がへる町の水道代', 'azakei_suido', 'sim.html#suido'],
     kobai: ['lab', 'kobai', '購', '購買のパン、どう売る？', 'azakei_kobai', 'sim.html#kobai'],
+    gyoretsu: ['lab', 'gyoretsu', '列', '文化祭の行列、どうさばく？', 'azakei_gyoretsu', 'sim.html#gyoretsu'],
     tsuuka: ['lab', 'tsuuka', '券', 'お祭りの券の工房', 'azakei_tsuuka', 'sim.html#tsuuka'],
     koubou: ['lab', 'koubou', '創', '仕組みをつくる工房', 'azakei_village', 'sim.html#koubou'],
     esg: ['play', 'esg', '応', 'どの会社を応援する？', 'azakei_esg', 'quiz.html#esg']
   };
   // [印, コース名, ひとこと, 色, 駅の順, 修了したときのお札マンのひとこと（labtalk.js の course_* と同じ文。声は voice/vv）]
   const C = [
-    ['創', '仕組みをつくるコース', '券のルール、村の税、みんなの池、朝の道路、購買の売り方。遊ぶ側から、ルールをつくる側へ。', '#b5322a', ['tsuuka', 'koubou', 'ike', 'jutai', 'kobai'], '仕組みをつくるコース、修了！ ルールを 1 つ変えると、人の動きが変わる。それを考えるのが、麻経のいちばん大事なところなんだ。'],
+    ['創', '仕組みをつくるコース', '券のルール、村の税、みんなの池、朝の道路、購買の売り方、文化祭の行列。遊ぶ側から、ルールをつくる側へ。', '#b5322a', ['tsuuka', 'koubou', 'ike', 'jutai', 'kobai', 'gyoretsu'], '仕組みをつくるコース、修了！ ルールを 1 つ変えると、人の動きが変わる。それを考えるのが、麻経のいちばん大事なところなんだ。'],
     ['店', 'お店をひらくコース', '値段・費用・ライバル・お金の集め方。お店の社長になったつもりで。', '#c8642c', ['shop', 'kibo', 'danryoku', 'nesage', 'cf'], 'お店をひらくコース、修了！ 値段も費用もライバルも、社長の目で見られるようになったね。'],
     ['買', 'かしこい買い物コース', '値札のしかけ、止めどき、見えないねだん、後払い、あやしい話。', '#2f7a6a', ['nefuda', 'sara', 'kikai', 'atobarai', 'sagi'], 'かしこい買い物コース、修了！ 値札のしかけにも、うまい話にも、もうだまされないね。'],
     ['社', '社会のしくみコース', 'お金のめぐり、国の予算、みんなのもの、ルールと人の動き。', '#5a4fb0', ['meguri', 'budget', 'koen', 'kawa', 'incen'], '社会のしくみコース、修了！ お金とルールで町がどう動くか、見えてきたね。'],
