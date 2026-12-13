@@ -36,6 +36,8 @@
     if ([...name].length > 12) return { error: '名前は 12 文字までです。' };
     const low = name.toLowerCase();
     if (NG.some(w => low.includes(w))) return { error: 'その名前は使えません。' };
+    // URL やメールアドレスのような名前は、あやしいサイトへの誘導に使われるので登録しない（サーバーのルールでも止める）
+    if (/http|www\.|@|\.(com|net|org|jp|io|xyz|me)/i.test(name)) return { error: 'URL やメールアドレスは、名前に使えません。' };
     return { name };
   }
 

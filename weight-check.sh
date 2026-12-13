@@ -19,3 +19,6 @@ for p in *.html; do
   printf '%-18s %5dK %5dK %5dK %6dK%s\n' "$p" $((html/1024)) $((css/1024)) $((js/1024)) "$total" "$mark"
 done
 echo "予算: 1 ページ ${BUDGET_KB}KB まで（写真は別）"
+
+# ページの中のプログラムの「指紋」（CSP）が最新か。古いと、そのプログラムが止まる
+perl csp-sync.pl --check || echo "!! perl csp-sync.pl を動かしてから公開してください"

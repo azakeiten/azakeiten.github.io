@@ -86,6 +86,8 @@ service cloud.firestore {
         && request.resource.data.name is string
         && request.resource.data.name.size() >= 1
         && request.resource.data.name.size() <= 12
+        // 2026-12-13 追加：記号 < > と、URL・メールアドレスのような名前は登録できない（なりすまし・あやしいサイトへの誘導を防ぐ）
+        && !request.resource.data.name.matches('.*([<>]|[hH][tT][tT][pP]|[wW][wW][wW][.]|@|[.](com|net|org|jp|io|xyz|me)).*')
         && request.resource.data.score is int
         && request.resource.data.score >= 1
         && request.resource.data.score <= 38880
@@ -123,6 +125,8 @@ service cloud.firestore {
         && d.place is string && d.place.size() <= 40
         && d.tag is string && d.tag.size() <= 12
         && d.link is string && d.link.size() <= 200
+        // 2026-12-13 追加：リンクは https:// か、このサイトのページだけ。引用符や < > は入れられない
+        && (d.link == '' || d.link.matches("https://[^\\s\"'<>`]+") || d.link.matches('[a-z0-9-]+[.]html(#[A-Za-z0-9_-]+)?'))
         && d.img is string && (d.img == '' || d.img.matches('photos/[a-z0-9-]+[.]jpg'))
         && d.author == request.auth.token.email
         && d.updatedAt == request.time;

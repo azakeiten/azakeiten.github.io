@@ -235,12 +235,18 @@
   if (!form) return;
   const status = document.getElementById('formStatus');
   const cfg = D.contact || {};
+  const openedAt = Date.now();
 
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const data = Object.fromEntries(new FormData(form));
     if (form.type) data.type = form.type.options[form.type.selectedIndex].text;
     if (data._honey) return; // スパム対策（人には見えない入力欄）
+    // 機械による大量送信の対策：開いてすぐ（4 秒以内）の送信は受けつけない。1 度送ったら 1 分あける
+    let lastSent = 0; try { lastSent = +sessionStorage.getItem('azakei-contact-sent') || 0; } catch (e) {}
+    if (Date.now() - openedAt < 4000 || Date.now() - lastSent < 60000) { status.className = 'is-error'; status.textContent = '少し時間をおいてから、もう一度「送信する」を押してください。'; return; }
+    // 件名に改行がまぎれこまないように（メールの見出しを書きかえる攻撃の対策）
+    ['name', 'org', 'email'].forEach(k => { if (data[k]) data[k] = String(data[k]).replace(/[\r\n\u0000-\u001f]+/g, ' ').trim(); });
 
     if (cfg.formEndpoint) {
       status.className = '';
@@ -264,6 +270,7 @@
         });
         const json = await res.json().catch(() => ({}));
         if (!res.ok || String(json.success) !== 'true') throw new Error(json.message || res.status);
+        try { sessionStorage.setItem('azakei-contact-sent', String(Date.now())); } catch (e) {}
         form.reset();
         form.type.dispatchEvent(new Event('change'));
         form.message.dispatchEvent(new Event('input'));

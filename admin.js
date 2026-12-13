@@ -211,7 +211,7 @@
     if (!data.title) { err.textContent = 'タイトルを入れてください。'; f.title.focus(); return; }
     if (kind === 'diary' && !data.date) { err.textContent = '日誌には日付が必要です。'; f.date.focus(); return; }
     if (data.end && data.date && data.end < data.date) { err.textContent = '終わりの日が、はじまりの日より前になっています。'; return; }
-    if (data.link && !/^(https:\/\/|[a-z0-9-]+\.html(#[\w-]+)?$)/i.test(data.link)) { err.textContent = 'リンクは「https://」から始まるか、「festival.html」のようなこのサイトのページ名にしてください。'; return; }
+    if (data.link && !/^(https:\/\/[^\s"'<>`]+|[a-z0-9-]+\.html(#[\w-]+)?)$/i.test(data.link)) { err.textContent = 'リンクは「https://」から始まるか、「festival.html」のようなこのサイトのページ名にしてください。'; return; }
     data.author = user.email; data.updatedAt = fb.fs.serverTimestamp();
     const btn = f.querySelector('[type=submit]'); btn.disabled = true; err.textContent = '保存しています…';
     try {
