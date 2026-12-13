@@ -25,12 +25,12 @@
   const clock = m => { const h = 10 + Math.floor(m / 60), mm = Math.floor(m % 60); return `${h} 時${mm ? ' ' + mm + ' 分' : ''}`; };
   let done = []; try { done = JSON.parse(localStorage.getItem(KEY + '_m') || '[]'); } catch (e) {}
 
-  function run() {
-    const r = rng(st.rule.length * 131 + st.n), N = st.n;
+  function run(rule = st.rule) {
+    const r = rng(rule.length * 131 + st.n), N = st.n;
     const arr = [];
     for (let i = 0; i < N; i++) { let u = r(), h = 0; while (u > W[h] && h < 5) { u -= W[h]; h++; } arr.push({ t: h * 60 + r() * 60, in: 0, wait: 0 }); }
     arr.sort((a, b) => a.t - b.t);
-    const lineCap = st.rule === 'narabu' ? CAP : st.rule === 'mix' ? CAP / 2 : 0, tkCap = CAP - lineCap;
+    const lineCap = rule === 'narabu' ? CAP : rule === 'mix' ? CAP / 2 : 0, tkCap = CAP - lineCap;
     const tk = Array(ROUNDS).fill(0), hold = Array.from({ length: ROUNDS }, () => []);
     let ai = 0, empty = 0, soldOut = null, maxLine = 0;
     const line = [], lens = [], fill = [];
@@ -82,6 +82,8 @@
           <div class="gy-hours" aria-hidden="true">${[10, 11, 12, 13, 14, 15].map(h => `<small>${h} 時</small>`).join('')}</div>
           <p class="gy-tag" data-k="tag"></p>
         </div>
+        <div class="gy-acts"><button type="button" class="gy-btn" data-play>1 日を再生する</button><button type="button" class="gy-btn is-ghost" data-cmp aria-expanded="false">3 つをくらべる</button></div>
+        <div class="gy-cmp" data-k="cmp" hidden></div>
         <p class="gy-leg" aria-hidden="true"><span class="gy-l1">列の長さ</span><span class="gy-l2">その回の席のうまり方（うすいほど空席）</span></p>
         <dl class="kb-stats" aria-live="polite">
           <div><dt>入れた人</dt><dd data-s="in"></dd></div>
@@ -110,10 +112,38 @@
     if (st.n === 600) t.push('720 席に 600 人なら、どのやり方でもほとんど入れる。ルールの差が出るのは、席より人が多い日です。');
     return t.join(' ');
   }
+  let timer = null, last = null;
+  const TOP = 150;
+  function draw(s, upto = 24) {
+    box.querySelectorAll('.gy-bars i').forEach((b, i) => { b.style.height = (i < upto ? Math.max(1, s.lens[i] / Math.max(TOP, ...s.lens) * 100) : 0) + '%'; });
+    box.querySelectorAll('.gy-seats b').forEach((b, i) => { b.style.opacity = i < upto ? (0.12 + 0.88 * s.fill[i] / CAP).toFixed(2) : '0.05'; });
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } box.classList.remove('is-playing'); const p = box.querySelector('[data-play]'); if (p) p.textContent = '1 日を再生する'; }
+  function play() {
+    if (timer) { stop(); update(); return; }
+    const s = last || run();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(s); return; }
+    let k = 0; box.classList.add('is-playing'); box.querySelector('[data-play]').textContent = 'とめる';
+    const tag = box.querySelector('[data-k="tag"]');
+    draw(s, 0);
+    timer = setInterval(() => {
+      k++; draw(s, k);
+      tag.textContent = `${clock((k - 1) * 15)}　列 ${s.lens[k - 1]} 人・入った ${s.fill[k - 1]} 人`;
+      if (k >= 24) { stop(); update(); }
+    }, 260);
+  }
+  function compare() {
+    const el = box.querySelector('[data-k="cmp"]');
+    const rows = Object.keys(RULES).map(k => ({ k, s: run(k) }));
+    const best = { inN: Math.max(...rows.map(r => r.s.inN)), wait: Math.min(...rows.map(r => Math.round(r.s.wait))), empty: Math.min(...rows.map(r => r.s.empty)), pm: Math.max(...rows.map(r => r.s.pm)) };
+    const spark = s => { const m = Math.max(TOP, ...s.lens); return `<svg viewBox="0 0 96 24" aria-hidden="true"><polyline fill="none" stroke="#b5322a" stroke-width="2" stroke-linejoin="round" points="${s.lens.map((v, i) => `${(i * 96 / 23).toFixed(1)},${(23 - v / m * 22).toFixed(1)}`).join(' ')}"/></svg>`; };
+    const td = (v, b, u) => `<td class="${v === b ? 'is-best' : ''}">${v}<small>${u}</small></td>`;
+    el.innerHTML = `<table><caption>${st.n} 人が来たい日の、3 つのさばき方（金色がいちばんよい値）</caption><thead><tr><th scope="col">さばき方</th><th scope="col">列の形</th><th scope="col">入れた人</th><th scope="col">並ぶ時間</th><th scope="col">空いた席</th><th scope="col">午後の人</th></tr></thead><tbody>${rows.map(({ k, s }) => `<tr class="${k === st.rule ? 'is-cur' : ''}"><th scope="row">${RULES[k].name}</th><td class="gy-sp">${spark(s)}</td>${td(s.inN, best.inN, '人')}${td(Math.round(s.wait), best.wait, '分')}${td(s.empty, best.empty, '席')}${td(s.pm, best.pm, '%')}</tr>`).join('')}</tbody></table>`;
+  }
   function update() {
-    const s = run(), top = Math.max(150, ...s.lens);
-    box.querySelectorAll('.gy-bars i').forEach((b, i) => { b.style.height = Math.max(1, s.lens[i] / top * 100) + '%'; });
-    box.querySelectorAll('.gy-seats b').forEach((b, i) => { b.style.opacity = (0.12 + 0.88 * s.fill[i] / CAP).toFixed(2); });
+    const s = run(); last = s;
+    draw(s);
+    const cmp = box.querySelector('[data-k="cmp"]'); if (!cmp.hidden) compare();
     box.querySelector('[data-k="chart"]').setAttribute('aria-label', `列はいちばん長いときで ${s.maxLine} 人。空いた席は ${s.empty} 席。`);
     box.querySelector('[data-k="tag"]').textContent = st.rule === 'seiriken' ? (s.soldOut !== null ? `整理券は ${clock(s.soldOut)}ごろに配り終わり` : '整理券は 1 日もった') : `いちばん長い列 ${s.maxLine} 人`;
     const q = k => box.querySelector(`[data-s="${k}"]`);
@@ -134,7 +164,11 @@
     }
   }
   box.addEventListener('click', e => {
+    if (e.target.closest('[data-play]')) { play(); return; }
+    const c = e.target.closest('[data-cmp]');
+    if (c) { const el = box.querySelector('[data-k="cmp"]'); el.hidden = !el.hidden; c.setAttribute('aria-expanded', String(!el.hidden)); c.textContent = el.hidden ? '3 つをくらべる' : 'くらべるのをとじる'; if (!el.hidden) compare(); return; }
     const b = e.target.closest('[data-k][data-v]'); if (!b) return;
+    stop();
     const v = b.dataset.v; st[b.dataset.k] = isNaN(+v) ? v : +v;
     box.querySelectorAll(`[data-k="${b.dataset.k}"]`).forEach(x => x.setAttribute('aria-checked', x === b));
     update();

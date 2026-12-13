@@ -1,4 +1,4 @@
-/* 経済ラボ「文化祭の行列、どうさばく？」（gyoretsu.js が読みこむ。土台は kobai.css） */
+/* 経済ラボ「文化祭の行列、どうさばく？」（gyoretsu.js が読みこむ。土台は kobai.css）。くらべる表（.gy-cmp）とボタン（.gy-btn）は kobai.js も使う */
 .gy-chart { position: relative; padding: 34px 12px 8px; border-radius: 18px; background: #fffaf0; box-shadow: inset 0 0 0 1px rgba(42, 33, 24, .12); }
 .gy-bars { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 3px; align-items: end; height: 150px; }
 .gy-bars span { position: relative; height: 100%; }
@@ -12,3 +12,21 @@
 .gy-leg span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 3px; vertical-align: -1px; }
 .gy-l1::before { background: #b5322a; } .gy-l2::before { background: #c08a2e; }
 @media (prefers-reduced-motion: reduce) { .gy-bars i, .gy-seats b { transition: none; } }
+.gy-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.gy-btn { min-height: 44px; padding: 8px 18px; border: 0; border-radius: 999px; background: #b5322a; color: #fff !important; font-size: 14px; font-weight: 800; box-shadow: 0 3px 0 #7d1f19; }
+.gy-btn[data-play]::before { content: "▶ "; font-size: 11px; }
+.is-playing .gy-btn[data-play]::before { content: "■ "; }
+.gy-btn.is-ghost { background: transparent; color: #2a2118 !important; box-shadow: inset 0 0 0 2px rgba(42, 33, 24, .35); }
+.is-playing .gy-tag { background: #b5322a; }
+.gy-cmp { overflow-x: auto; border-radius: 16px; background: #fffaf0; box-shadow: inset 0 0 0 1px rgba(42, 33, 24, .12); }
+.gy-cmp table { width: 100%; min-width: 460px; border-collapse: collapse; font-size: 13px; }
+.gy-cmp caption { padding: 10px 12px 4px; text-align: left; font-size: 12px; color: #7a6a55; }
+.gy-cmp th, .gy-cmp td { padding: 8px 10px; text-align: right; border-top: 1px solid rgba(42, 33, 24, .1); white-space: nowrap; }
+.gy-cmp thead th { font-size: 11.5px; color: #7a6a55; border-top: 0; }
+.gy-cmp tbody th { text-align: left; font-weight: 800; }
+.gy-cmp td { font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 700; }
+.gy-cmp td small { margin-left: 2px; font-family: 'Noto Sans JP', sans-serif; font-size: 11px; font-weight: 600; }
+.gy-cmp td.is-best { color: #9a6a14; background: rgba(192, 138, 46, .16); }
+.gy-cmp tr.is-cur th::before { content: "▸ "; color: #b5322a; }
+.gy-sp svg { display: block; width: 96px; height: 24px; margin-left: auto; }
+@media (max-width: 560px) { .gy-cmp table { min-width: 0; } .gy-cmp .gy-sp, .gy-cmp thead th:nth-child(2) { display: none; } .gy-cmp th, .gy-cmp td { padding: 8px 5px; } .gy-cmp td { font-size: 14.5px; } .gy-cmp td small { font-size: 10px; } }
