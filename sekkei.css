@@ -1,0 +1,47 @@
+/* 「仕組みの設計室」（sekkei.js が読みこむ） */
+.sk { --sk-ink: #17324d; --sk-a: #b5322a; }
+.sk button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+.sk-steps { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(14px, 2.4vw, 26px); }
+.sk-k { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 0 0 10px; font-weight: 800; font-size: 15px; }
+.sk-k b { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--sk-a); color: #fff; font-family: 'DM Sans', sans-serif; font-size: 14px; }
+.sk-k small { font-weight: 500; font-size: 12px; color: var(--color-muted); }
+.sk-ps { display: grid; gap: 8px; }
+.sk-ps button { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-surface, #fff); text-align: left; font-size: 14.5px; font-weight: 700; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.sk-ps button span, .sk-ls button span { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: rgba(23, 50, 77, .1); font-family: 'Shippori Mincho', serif; font-weight: 800; font-size: 17px; }
+.sk-ps button[aria-checked="true"] { border-color: var(--sk-a); box-shadow: 0 0 0 2px var(--sk-a) inset; }
+.sk-ps button[aria-checked="true"] span { background: var(--sk-a); color: #fff; }
+.sk-ls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.sk-ls button { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; min-height: 64px; padding: 10px 12px; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-surface, #fff); text-align: left; transition: border-color .2s, box-shadow .2s, opacity .2s; }
+.sk-ls button span { grid-row: 1 / 3; }
+.sk-ls button b { font-size: 14.5px; }
+.sk-ls button small { font-size: 11.5px; color: var(--color-muted); }
+.sk-ls button:disabled { opacity: .45; cursor: not-allowed; }
+.sk-ls button[aria-pressed="true"] { border-color: #2f6aa3; box-shadow: 0 0 0 2px #2f6aa3 inset; background: rgba(47, 106, 163, .12); }
+.sk-ls button[aria-pressed="true"] span { background: #2f6aa3; color: #fff; }
+.sk-plan { margin-top: clamp(16px, 2.6vw, 26px); }
+.sk-empty { margin: 0; padding: 26px 18px; border: 2px dashed var(--color-border); border-radius: 18px; text-align: center; color: var(--color-muted); font-size: 14px; }
+/* 設計図（方眼の青い紙） */
+.sk-bp { position: relative; padding: clamp(18px, 3vw, 30px); border-radius: 20px; color: #eaf2fb; background-color: #17324d; background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 60px 60px, 60px 60px, 12px 12px, 12px 12px; box-shadow: 0 26px 50px -30px rgba(10, 30, 50, .8), inset 0 0 0 1px rgba(255,255,255,.12); }
+.sk-bp::after { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(234, 242, 251, .25); border-radius: 14px; pointer-events: none; }
+.sk-bh { display: flex; justify-content: space-between; gap: 10px; margin: 0 0 12px; font-family: 'DM Sans', sans-serif; font-size: 11.5px; letter-spacing: .08em; color: rgba(234, 242, 251, .7); }
+.sk-prob { margin: 0 0 14px; font-family: 'Shippori Mincho', serif; font-size: clamp(19px, 2.6vw, 25px); font-weight: 800; line-height: 1.5; }
+.sk-prob small, .sk-eff span, .sk-care span { display: block; font-family: 'Noto Sans JP', sans-serif; font-size: 11.5px; font-weight: 600; color: rgba(234, 242, 251, .65); }
+.sk-rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.sk-rows li { display: grid; gap: 8px; align-content: start; padding: 14px 16px; border-radius: 14px; background: rgba(10, 24, 40, .45); box-shadow: inset 0 0 0 1px rgba(234, 242, 251, .18); }
+.sk-lv { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 800; font-size: 14px; }
+.sk-lv span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: #eaf2fb; color: #17324d; font-family: 'Shippori Mincho', serif; }
+.sk-idea { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.7; }
+.sk-eff { margin: 0; }
+.sk-eff b { font-size: 17px; letter-spacing: .12em; color: #f2c46b; }
+.sk-care { margin: 0; font-size: 13.5px; line-height: 1.75; }
+.sk-mix { margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; background: rgba(242, 196, 107, .14); font-size: 13.5px; line-height: 1.8; }
+.sk-mix b { display: block; color: #f2c46b; font-size: 12.5px; }
+.sk-mix.is-one { background: none; padding: 0; color: rgba(234, 242, 251, .75); }
+.sk-words { margin: 14px 0 0; font-size: 13px; }
+.sk-words a { color: #f2c46b; }
+.sk-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; }
+.sk-acts button { min-height: 44px; padding: 8px 18px; border: 0; border-radius: 999px; background: #eaf2fb; color: #17324d !important; font-weight: 800; font-size: 14px; }
+.sk-acts span { font-size: 12.5px; }
+.sk-note { margin: 14px 0 0; font-size: 12px; line-height: 1.8; color: var(--color-muted); }
+@media (max-width: 860px) { .sk-steps { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .sk-ps button, .sk-ls button { transition: none; } }
