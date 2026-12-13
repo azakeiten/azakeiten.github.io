@@ -55,14 +55,16 @@
   let seen = []; try { seen = JSON.parse(localStorage.getItem(KEY + '_s') || '[]'); } catch (e) {}
   const star = n => '★★★'.slice(0, n) + '☆☆☆'.slice(0, 3 - n);
 
-  box.innerHTML = `<div class="sk-steps">
+  box.innerHTML = `<div class="sk-modes" role="tablist" aria-label="設計室の使い方"><button type="button" role="tab" aria-selected="true" data-m="ex">例から選ぶ</button><button type="button" role="tab" aria-selected="false" data-m="own">自分の困りごとで描く</button></div>
+    <div data-mode="ex"><div class="sk-steps">
       <div class="sk-step"><p class="sk-k"><b>1</b>困りごとを選ぶ</p>
         <div class="sk-ps" role="radiogroup" aria-label="困りごと">${Object.keys(P).map(k => `<button type="button" role="radio" aria-checked="false" data-p="${k}"><span aria-hidden="true">${P[k].seal}</span>${P[k].name}</button>`).join('')}</div></div>
       <div class="sk-step"><p class="sk-k"><b>2</b>しかけを選ぶ<small>2 つまで組み合わせられます</small></p>
         <div class="sk-ls" aria-label="しかけ">${Object.keys(L).map(k => `<button type="button" aria-pressed="false" data-l="${k}" disabled><span aria-hidden="true">${L[k].seal}</span><b>${L[k].name}</b><small>${L[k].sub}</small></button>`).join('')}</div></div>
     </div>
     <div class="sk-plan" data-k="plan" aria-live="polite"><p class="sk-empty">困りごとと、しかけを選ぶと、ここに設計図が描かれます。</p></div>
-    <p class="sk-note">★ は「考え方の例」です。どこかの学校で調べた数字ではありません。いちばん大事なのは「気をつけること」。どんなしかけにも、ねらいとちがう“すき間”があります。<span data-k="seen"></span></p>`;
+    <p class="sk-note">★ は「考え方の例」です。どこかの学校で調べた数字ではありません。いちばん大事なのは「気をつけること」。どんなしかけにも、ねらいとちがう“すき間”があります。<span data-k="seen"></span></p></div>
+    <div data-mode="own" hidden></div>`;
 
   function plan() {
     const el = box.querySelector('[data-k="plan"]');
@@ -105,4 +107,71 @@
     }
   });
   if (seen.length) box.querySelector('[data-k="seen"]').textContent = `　見た設計図 ${seen.length} / 16`;
+
+  // ---- 自分の困りごとで描く（書いた内容は、このページの中だけで使う。どこにも送らない・保存しない） ----
+  const own = box.querySelector('[data-mode="own"]');
+  const OL = Object.assign({}, L, { sonota: { seal: '工', name: 'そのほか', sub: '自分で考えたしかけ' } });
+  const os = { l: 'gohobi' };
+  own.innerHTML = `<div class="sk-own">
+      <div class="sk-form">
+        <label class="sk-f"><span>困りごと<small>30 字まで</small></span><input data-o="p" maxlength="30" placeholder="例：朝の昇降口が、混みすぎる"></label>
+        <div class="sk-f"><span>しかけの種類</span><div class="sk-chips" role="radiogroup" aria-label="しかけの種類">${Object.keys(OL).map(k => `<button type="button" role="radio" aria-checked="${k === os.l}" data-ol="${k}"><i aria-hidden="true">${OL[k].seal}</i>${OL[k].name}</button>`).join('')}</div></div>
+        <label class="sk-f"><span>しかけの中身<small>60 字まで</small></span><textarea data-o="idea" maxlength="60" rows="2" placeholder="例：学年ごとに、来る時間を 5 分ずつずらす"></textarea></label>
+        <label class="sk-f"><span>気をつけること（しかけのすき間）<small>80 字まで</small></span><textarea data-o="care" maxlength="80" rows="2" placeholder="例：部活の朝練がある人は、時間を守れないかも"></textarea></label>
+        <p class="sk-priv">書いた内容は、この画面の中だけで使います。どこにも送らず、保存もしません。名前など、人がわかることは書かないでね。</p>
+      </div>
+      <div class="sk-bp sk-ownbp" aria-live="polite">
+        <p class="sk-bh"><span>設計図 わたしの No.01</span><span>麻経 仕組みの設計室</span></p>
+        <p class="sk-prob"><small>困りごと</small><span data-v="p"></span></p>
+        <ol class="sk-rows"><li><p class="sk-lv"><span aria-hidden="true" data-v="seal"></span><span class="sk-lvn" data-v="lname"></span></p><p class="sk-idea" data-v="idea"></p><p class="sk-care"><span>気をつけること</span><b class="sk-carev" data-v="care"></b></p></li></ol>
+        <div class="sk-acts"><button type="button" data-png>画像で保存</button><button type="button" data-copyown>文でコピー</button><span data-k="odone" aria-live="polite"></span></div>
+      </div>
+    </div>`;
+  const ov = k => (own.querySelector(`[data-o="${k}"]`).value || '').replace(/[\u0000-\u001f]+/g, ' ').trim();
+  const ph = k => own.querySelector(`[data-o="${k}"]`).placeholder.replace(/^例：/, '');
+  const cur = () => ({ p: ov('p') || ph('p'), idea: ov('idea') || ph('idea'), care: ov('care') || ph('care'), l: OL[os.l], sample: !ov('p') });
+  function ownDraw() {
+    const c = cur(), q = k => own.querySelector(`[data-v="${k}"]`);
+    q('p').textContent = c.p; q('idea').textContent = c.idea; q('care').textContent = c.care; q('seal').textContent = c.l.seal; q('lname').textContent = c.l.name;
+    own.querySelector('.sk-ownbp').classList.toggle('is-sample', c.sample);
+  }
+  own.addEventListener('input', ownDraw);
+  own.addEventListener('click', e => {
+    const ch = e.target.closest('[data-ol]');
+    if (ch) { os.l = ch.dataset.ol; own.querySelectorAll('[data-ol]').forEach(b => b.setAttribute('aria-checked', String(b === ch))); ownDraw(); return; }
+    const o = own.querySelector('[data-k="odone"]'), c = cur();
+    if (e.target.closest('[data-copyown]')) {
+      const t = `【わたしの仕組みの設計図】困りごと：${c.p}\nしかけ（${c.l.name}）：${c.idea}\n気をつけること：${c.care}\n麻経（AZAKEI）仕組みの設計室 ${location.origin}${location.pathname}#sekkei`;
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => { o.textContent = 'コピーしました。'; }, () => { o.textContent = 'コピーできませんでした。'; });
+    } else if (e.target.closest('[data-png]')) { png(c); o.textContent = '画像を作りました。'; }
+  });
+  // 設計図を、1080 × 1080 の画像に描く（この端末の中で描いて、そのまま保存する）
+  function png(c) {
+    const W = 1080, cv = document.createElement('canvas'); cv.width = W; cv.height = W;
+    const g = cv.getContext('2d'), M = 'Shippori Mincho, serif', G = 'Noto Sans JP, sans-serif';
+    g.fillStyle = '#17324d'; g.fillRect(0, 0, W, W);
+    for (let x = 0; x <= W; x += 18) { g.fillStyle = x % 90 ? 'rgba(255,255,255,.035)' : 'rgba(255,255,255,.08)'; g.fillRect(x, 0, 1, W); g.fillRect(0, x, W, 1); }
+    g.strokeStyle = 'rgba(234,242,251,.35)'; g.lineWidth = 2; g.strokeRect(40, 40, W - 80, W - 80);
+    const wrap = (t, x, y, max, lh, font, color) => { g.font = font; g.fillStyle = color; let line = ''; for (const ch of t) { if (g.measureText(line + ch).width > max) { g.fillText(line, x, y); y += lh; line = ch; } else line += ch; } if (line) { g.fillText(line, x, y); y += lh; } return y; };
+    g.textBaseline = 'top';
+    wrap('設計図　わたしの No.01', 90, 90, 600, 40, `600 28px ${G}`, 'rgba(234,242,251,.7)');
+    g.textAlign = 'right'; wrap('麻経 仕組みの設計室', W - 90, 90, 500, 40, `600 28px ${G}`, 'rgba(234,242,251,.7)'); g.textAlign = 'left';
+    wrap('困りごと', 90, 170, 900, 40, `600 28px ${G}`, 'rgba(234,242,251,.65)');
+    let y = wrap(c.p, 90, 214, 900, 80, `800 62px ${M}`, '#eaf2fb') + 30;
+    g.fillStyle = 'rgba(10,24,40,.5)'; g.fillRect(90, y, 900, W - y - 190);
+    g.fillStyle = '#eaf2fb'; g.fillRect(130, y + 40, 64, 64);
+    g.textAlign = 'center'; wrap(c.l.seal, 162, y + 48, 80, 50, `800 44px ${M}`, '#17324d'); g.textAlign = 'left';
+    wrap(c.l.name, 214, y + 54, 600, 50, `800 36px ${G}`, '#eaf2fb');
+    y = wrap(c.idea, 130, y + 140, 820, 62, `700 44px ${G}`, '#eaf2fb') + 26;
+    y = wrap('気をつけること', 130, y, 820, 40, `600 28px ${G}`, 'rgba(234,242,251,.65)');
+    wrap(c.care, 130, y + 6, 820, 52, `500 36px ${G}`, '#f2c46b');
+    wrap('azakeiten.github.io  新しい仕組みを、自分たちでつくる。', 90, W - 130, 900, 40, `600 28px ${G}`, 'rgba(234,242,251,.75)');
+    const a = document.createElement('a'); a.download = 'azakei-sekkeizu.png'; a.href = cv.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove();
+  }
+  ownDraw();
+  box.querySelector('.sk-modes').addEventListener('click', e => {
+    const m = e.target.closest('[data-m]'); if (!m) return;
+    box.querySelectorAll('.sk-modes [data-m]').forEach(b => b.setAttribute('aria-selected', String(b === m)));
+    box.querySelectorAll('[data-mode]').forEach(d => { d.hidden = d.dataset.mode !== m.dataset.m; });
+  });
 })();
