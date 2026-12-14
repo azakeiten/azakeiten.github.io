@@ -20,5 +20,8 @@ for p in *.html; do
 done
 echo "予算: 1 ページ ${BUDGET_KB}KB まで（写真は別）"
 
+# サイト全体の総点検（数の表示・サイトの中のリンク）
+perl site-check.pl || echo "!! 上の総点検の結果を直してから公開してください"
+
 # ページの中のプログラムの「指紋」（CSP）が最新か。古いと、そのプログラムが止まる
 perl csp-sync.pl --check || echo "!! perl csp-sync.pl を動かしてから公開してください"
