@@ -67,3 +67,31 @@
 .sk2-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border-radius: 999px; background: #eaf1f9; color: #24527f; font-size: 13px; font-weight: 800; text-decoration: none; }
 @media (max-width: 640px) { .sk2-intro { grid-template-columns: 1fr; } .sk2-paper.is-mini { max-width: 240px; margin: 4px auto 0; } .sk2-sum { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .sk2-paper, .is-cracked, .sk2-ex { animation: none; } .is-cracked .sk2-crack path { animation: none; stroke-dashoffset: 0; } }
+/* ボタンの列・すき間チェッカー */
+.sk2-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.sk2-acts.is-c { justify-content: center; }
+.sk2-go.is-ghost { background: transparent; color: var(--ink) !important; box-shadow: inset 0 0 0 2px rgba(42, 33, 24, .4); }
+.sk2-ck { max-width: 640px; margin: 0 auto; }
+.sk2-ck-h { margin: 0 0 4px; font-family: 'Shippori Mincho', serif; font-size: clamp(22px, 3.4vw, 28px); font-weight: 800; }
+.sk2-ck-l { margin: 0 0 16px; font-size: 14px; line-height: 1.85; }
+.sk2-ck-in { display: grid; gap: 6px; margin-bottom: 16px; font-weight: 800; }
+.sk2-ck-in small { margin-left: 8px; font-size: 11.5px; font-weight: 700; color: #6d5d47; }
+.sk2-ck-in input { width: 100%; min-height: 50px; padding: 10px 14px; border: 0; border-radius: 12px; background: #fffdf6; color: var(--ink); font: inherit; font-size: 16px; box-shadow: inset 0 0 0 1.5px rgba(42, 33, 24, .3); }
+.sk2-ck-in input:focus { outline: 3px solid #2f6aa3; outline-offset: 1px; }
+.sk2-ck-list { display: grid; gap: 10px; margin: 0 0 12px; padding: 0; list-style: none; }
+.sk2-ck-list li { padding: 12px 14px; border-radius: 14px; background: #fffaf0; box-shadow: inset 0 0 0 1px rgba(42, 33, 24, .14); }
+.sk2-ck-list p { display: flex; gap: 10px; margin: 0 0 10px; font-size: 14px; line-height: 1.65; }
+.sk2-ck-list p i, .sk2-ck-r i { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--ink); color: #fbf4e6; font-family: 'Shippori Mincho', serif; font-style: normal; font-weight: 800; }
+.sk2-ck-list b, .sk2-ck-r b { display: block; font-size: 12px; color: #6d5d47; }
+.sk2-ck-a { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.sk2-ck-a button { min-height: 44px; border: 0; border-radius: 10px; background: #fff; font-size: 13.5px; font-weight: 800; box-shadow: inset 0 0 0 1px rgba(42, 33, 24, .2); }
+.sk2-ck-a button[data-v="ok"][aria-checked="true"] { background: #2f7a52; color: #fff; box-shadow: none; }
+.sk2-ck-a button[data-v="ng"][aria-checked="true"] { background: #b5322a; color: #fff; box-shadow: none; }
+.sk2-ck-a button[data-v="q"][aria-checked="true"] { background: #6d5d47; color: #fff; box-shadow: none; }
+.sk2-priv { margin: 0 0 14px; font-size: 12.5px; color: #6d5d47; }
+.sk2-ck-r { display: grid; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+.sk2-ck-r li { display: flex; gap: 10px; padding: 12px 14px; border-radius: 14px; background: #fffdf6; font-size: 14px; line-height: 1.7; box-shadow: inset 3px 0 0 #b5322a; animation: sk2-up .4s ease both; }
+.sk2-ck-r li:nth-child(2) { animation-delay: .08s; } .sk2-ck-r li:nth-child(3) { animation-delay: .16s; } .sk2-ck-r li:nth-child(n+4) { animation-delay: .24s; }
+.sk2-ck-r i { background: #b5322a; }
+.sk2-ck-q { margin: 0 0 12px; padding: 10px 14px; border-radius: 12px; background: #eaf1f9; font-size: 13.5px; line-height: 1.8; }
+@media (prefers-reduced-motion: reduce) { .sk2-ck-r li { animation: none; } }
