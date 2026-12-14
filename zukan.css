@@ -1,0 +1,37 @@
+/* 「AZAKEI として」の世の中の仕組み図鑑（azakei.html#zukan・zukan.js） */
+.zk-f { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
+.zk-f button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 16px; border: 0; border-radius: 999px; background: var(--color-surface, #fff); color: inherit; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; box-shadow: inset 0 0 0 1px var(--color-border, rgba(0, 0, 0, .15)); }
+.zk-f button i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: #1d3a5c; color: #fff; font-family: 'Shippori Mincho', serif; font-style: normal; font-size: 12px; }
+.zk-f button[aria-pressed="true"] { background: #1d3a5c; color: #fff; box-shadow: none; }
+.zk-f button[aria-pressed="true"] i { background: #e6c77f; color: #1d3a5c; }
+.zk-n { margin-left: auto; font-size: 12.5px; font-weight: 700; color: var(--color-text-muted, #6d5d47); }
+.zk-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.zk-c { perspective: 1200px; }
+.zk-c[hidden] { display: none; }
+.zk-in { display: grid; height: 100%; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+.zk-c.is-flip .zk-in { transform: rotateY(180deg); }
+.zk-fr, .zk-bk { grid-area: 1 / 1; display: flex; flex-direction: column; min-height: 290px; padding: 20px 20px 16px; border-radius: 20px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.zk-fr { position: relative; overflow: hidden; color: #f2ecdf; background: radial-gradient(120% 80% at 100% 0, rgba(230, 199, 127, .18), transparent 55%), repeating-linear-gradient(0deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 22px), repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 22px), #1d3a5c; box-shadow: 0 18px 34px -22px rgba(10, 25, 45, .8); }
+.zk-bk { transform: rotateY(180deg); color: #2a2118; background: #fffaf0; box-shadow: inset 0 0 0 1px rgba(42, 33, 24, .14), 0 18px 34px -22px rgba(40, 25, 10, .6); }
+.zk-tag { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 12px; font-weight: 800; letter-spacing: .08em; color: #e6c77f; }
+.zk-tag i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #e6c77f; color: #1d3a5c; font-family: 'Shippori Mincho', serif; font-style: normal; font-size: 16px; letter-spacing: 0; }
+.zk-fr h3 { margin: 0 0 4px; font-family: 'Shippori Mincho', serif; font-size: 21px; font-weight: 800; line-height: 1.4; color: #fff; }
+.zk-w { margin: 0 0 14px; font-size: 12px; font-weight: 700; color: rgba(242, 236, 223, .65); }
+.zk-p { margin: 0 0 16px; font-size: 13.5px; line-height: 1.8; }
+.zk-fr b, .zk-bk b { display: block; margin-bottom: 2px; font-size: 11.5px; font-weight: 800; letter-spacing: .1em; }
+.zk-fr b { color: #e6c77f; }
+.zk-m { margin: 0 0 12px; font-size: 13.5px; line-height: 1.8; }
+.zk-m b { color: #1d3a5c; }
+.zk-gap { position: relative; margin: 0 0 14px; padding: 10px 12px 10px 14px; border-radius: 12px; background: #fbeee0; font-size: 13.5px; line-height: 1.8; }
+.zk-gap::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 2px; background: #b5322a; }
+.zk-gap b { color: #b5322a; }
+.zk-b { align-self: flex-start; margin-top: auto; min-height: 44px; padding: 8px 18px; border: 0; border-radius: 999px; background: #e6c77f; color: #1d3a5c; font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; transition: transform .15s; }
+.zk-b::after { content: " ↻"; }
+.zk-b.is-back { background: #1d3a5c; color: #fff; }
+.zk-b:active { transform: scale(.97); }
+.zk-note { margin: 18px 0 0; font-size: 12.5px; line-height: 1.8; color: var(--color-text-muted, #6d5d47); }
+[data-theme="dark"] .zk-f button[aria-pressed="true"] { background: #e6c77f; color: #1d1a14; }
+[data-theme="dark"] .zk-f button[aria-pressed="true"] i { background: #1d3a5c; color: #fff; }
+[data-theme="dark"] .zk-fr { box-shadow: inset 0 0 0 1px rgba(230, 199, 127, .25); }
+@media (max-width: 560px) { .zk-n { flex-basis: 100%; margin-left: 2px; } .zk-fr, .zk-bk { min-height: 0; } }
+@media (prefers-reduced-motion: reduce) { .zk-in { transition: none; } }
