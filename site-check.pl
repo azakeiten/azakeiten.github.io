@@ -35,7 +35,7 @@ for my $f (@html, @js) {
       push @bad, "数：$f:$n「$v の$k」→ 本当は $want{$k}" if $v != $want{$k};
     }
     # 英語版：「N experiments」「N games and experiments」
-    while ($line =~ /\b(\d+) (games and experiments|experiments)\b/g) {
+    while ($line =~ /\b(\d+) (?:lab )?(games and experiments|experiments)\b/g) {
       my ($v, $w) = ($1, $2 eq 'experiments' ? $labs : $total);
       push @bad, "数：$f:$n「$v $2」→ 本当は $w" if $v != $w;
     }
