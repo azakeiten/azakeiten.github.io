@@ -24,5 +24,5 @@
 .ks-gaps li em { font-style: normal; color: #8a5a10; }
 .ks-gaps li em::before { content: "すき間："; font-weight: 800; }
 [data-kasa] .gy-cmp tbody th { white-space: normal; min-width: 7em; line-height: 1.35; font-size: 12.5px; }
-@media (max-width: 560px) { .ks-lv { grid-template-columns: 1fr; } .ks-chart .gy-bars { gap: 1px; } .ks-rain { gap: 1px; } [data-kasa] .gy-cmp th:nth-child(5), [data-kasa] .gy-cmp td:nth-child(5) { display: none; } }
+@media (max-width: 560px) { .ks-lv { grid-template-columns: 1fr; } .ks-chart .gy-bars { gap: 1px; } .ks-rain { gap: 1px; } [data-kasa] .gy-cmp th:nth-child(5), [data-kasa] .gy-cmp td:nth-child(5) { display: none; } [data-kasa] .gy-cmp thead th:nth-child(2) { display: table-cell; } }
 @media (prefers-reduced-motion: reduce) { .ks-lv button { transition: none; } }

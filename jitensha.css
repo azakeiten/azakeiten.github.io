@@ -1,0 +1,20 @@
+/* 経済ラボ「シェアサイクル、なぜ坂の上に自転車がない？」（jitensha.js が読みこむ。土台は kobai.css・gyoretsu.css・kasa.css） */
+.jt-map { position: relative; overflow: hidden; border-radius: 18px; box-shadow: inset 0 0 0 1px rgba(42, 33, 24, .12); }
+.jt-map svg { display: block; width: 100%; height: auto; }
+.jt-hill { fill: #cfdcb8; stroke: #8fa56f; stroke-width: 2; }
+.jt-arrow { fill: none; stroke: rgba(47, 95, 147, .35); stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; animation: jt-flow 1.6s linear infinite; }
+@keyframes jt-flow { to { stroke-dashoffset: -22; } }
+.jt-at { font-size: 12px; font-weight: 700; fill: #4a6f96; }
+.jt-st rect { fill: rgba(42, 33, 24, .1); stroke: rgba(42, 33, 24, .25); stroke-width: 1; transition: fill .35s; }
+.jt-st rect.is-on { fill: #2f6aa3; stroke: #1d4a78; }
+.jt-st text { font-size: 13px; font-weight: 800; fill: #2a2118; }
+.jt-st .jt-c { font-size: 12px; font-weight: 700; fill: #4a3c2c; }
+.jt-st.is-empty .jt-c { fill: #b5322a; font-weight: 800; }
+.jt-st.is-full .jt-c { fill: #9a6a14; font-weight: 800; }
+.jt-st.is-empty rect { stroke: #b5322a; stroke-dasharray: 2 2; }
+.jt-map .gy-tag { top: auto; bottom: 10px; }
+.jt-time { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 700; color: #7a6a55; }
+.jt-time input { width: 100%; min-height: 44px; accent-color: #2f6aa3; }
+[data-jitensha] .gy-cmp tbody th { white-space: normal; min-width: 7em; line-height: 1.35; font-size: 12.5px; }
+@media (max-width: 560px) { .jt-time { grid-template-columns: minmax(0, 1fr) auto; } .jt-tl { grid-column: 1 / -1; } .jt-st text { font-size: 21px; } .jt-st .jt-c { font-size: 19px; } .jt-at { display: none; } [data-jitensha] .gy-cmp th:nth-child(5), [data-jitensha] .gy-cmp td:nth-child(5) { display: none; } [data-jitensha] .gy-cmp thead th:nth-child(2) { display: table-cell; } }
+@media (prefers-reduced-motion: reduce) { .jt-arrow { animation: none; } .jt-st rect { transition: none; } }
