@@ -42,3 +42,33 @@
 @media (prefers-reduced-motion: reduce) { .rm-dots i, .rm-dots { transition: none !important; } }
 .rm-gos { display: flex; flex-wrap: wrap; gap: 10px; }
 .rm-go.is-ghost { background: transparent; color: #fff !important; box-shadow: 0 0 0 1.5px rgba(227, 198, 142, .6) inset; }
+/* 仕組みづくりの 4 ステップ（進んだステップは rulemaker.js が印をつける） */
+.rm-cy { margin-top: clamp(30px, 5vw, 52px); padding: clamp(18px, 3vw, 28px); border-radius: 24px; background: linear-gradient(160deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02)); box-shadow: inset 0 0 0 1px rgba(227, 198, 142, .22); }
+.rm-cy-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 18px; font-family: 'Shippori Mincho', serif; font-size: clamp(19px, 2.4vw, 24px); font-weight: 800; color: #fff; }
+.rm-cy-h small { font-family: 'Noto Sans JP', sans-serif; font-size: 13px; font-weight: 700; color: #e3c68e; }
+.rm-cy-l { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: cy; }
+.rm-cy-l::before { content: ""; position: absolute; left: 12%; right: 12%; top: 27px; height: 2px; background: repeating-linear-gradient(90deg, rgba(227, 198, 142, .55) 0 8px, transparent 8px 14px); }
+.rm-cy-l::after { content: ""; position: absolute; left: 12%; top: 23px; width: 10px; height: 10px; border-radius: 50%; background: #e6c77f; box-shadow: 0 0 12px 3px rgba(230, 199, 127, .6); animation: rm-cy-run 6s ease-in-out infinite; }
+@keyframes rm-cy-run { 0% { left: 12%; opacity: 0; } 8% { opacity: 1; } 88% { opacity: 1; } 100% { left: 87%; opacity: 0; } }
+.rm-cy-l li { position: relative; }
+.rm-cy-l a { display: flex; flex-direction: column; align-items: center; height: 100%; padding: 0 10px 16px; border-radius: 18px; color: #f6efe0 !important; text-align: center; text-decoration: none; transition: background .25s, transform .25s; }
+.rm-cy-l a:hover { background: rgba(255, 255, 255, .06); transform: translateY(-3px); }
+.rm-cy-s { position: relative; z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 10px; border-radius: 50%; background: #17110d; color: #e6c77f; font-family: 'Shippori Mincho', serif; font-size: 24px; font-weight: 800; box-shadow: inset 0 0 0 2px #e6c77f; transition: background .4s, color .4s; }
+.rm-cy-l small { font-size: 12px; font-weight: 700; letter-spacing: .06em; color: rgba(246, 239, 224, .65); }
+.rm-cy-l b { margin: 2px 0 6px; font-size: 15.5px; line-height: 1.45; color: #fff; }
+.rm-cy-t { font-size: 12.5px; line-height: 1.7; color: rgba(246, 239, 224, .72); }
+.rm-cy-l li.is-done .rm-cy-s { background: #e6c77f; color: #17110d; }
+.rm-cy-l li.is-done .rm-cy-s::after { content: "済"; position: absolute; right: -6px; bottom: -4px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #2f7a52; color: #fff; font-family: 'Noto Sans JP', sans-serif; font-size: 11px; box-shadow: 0 0 0 2px #17110d; }
+.rm-cy-l li.is-next .rm-cy-s { animation: rm-cy-pulse 2s ease-in-out infinite; }
+@keyframes rm-cy-pulse { 50% { box-shadow: inset 0 0 0 2px #e6c77f, 0 0 0 8px rgba(230, 199, 127, .18); } }
+.rm-cy-loop { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 6px 0 0; padding-top: 14px; border-top: 1px dashed rgba(227, 198, 142, .3); font-size: 13.5px; font-weight: 700; color: rgba(246, 239, 224, .82); text-align: center; }
+.rm-cy-loop span { font-size: 20px; color: #e6c77f; }
+@media (max-width: 720px) {
+  .rm-cy-l { grid-template-columns: 1fr; gap: 6px; }
+  .rm-cy-l::before { left: 27px; right: auto; top: 28px; bottom: 28px; width: 2px; height: auto; background: repeating-linear-gradient(180deg, rgba(227, 198, 142, .55) 0 8px, transparent 8px 14px); }
+  .rm-cy-l::after { display: none; }
+  .rm-cy-l a { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 14px; align-items: start; padding: 4px 8px 10px 0; text-align: left; }
+  .rm-cy-s { grid-row: span 3; margin: 0; }
+  .rm-cy-l b { margin: 0 0 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .rm-cy-l::after { display: none; } .rm-cy-l li.is-next .rm-cy-s { animation: none; } .rm-cy-l a { transition: none; } }

@@ -137,5 +137,15 @@
   people.forEach(pp => { pp.c = rule.start; }); place();
   const go = () => setTimeout(update, reduce ? 0 : 500);
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { io.disconnect(); go(); } }, { threshold: .35 }); io.observe(field); } else go();
+  // 仕組みづくりの 4 ステップ：遊んだことのあるステップに印、次のステップを光らせる（日本語のトップだけ）
+  const cy = !EN && document.querySelector('[data-cycle]');
+  if (cy) {
+    const items = [...cy.querySelectorAll('[data-cy]')];
+    const has = k => { try { const v = localStorage.getItem(k); return !!v && v !== '0' && v !== '[]'; } catch (e) { return false; } };
+    let n = 0;
+    items.forEach(li => { const d = has(li.dataset.cy); li.classList.toggle('is-done', d); if (d) n++; });
+    const nx = items.find(li => !li.classList.contains('is-done')); if (nx) nx.classList.add('is-next');
+    const lab = cy.querySelector('[data-cy-n]'); if (lab) lab.textContent = n ? (n === 4 ? '4 つとも、やってみました' : `あなたは ${n} / 4 ステップ`) : 'まずは、ステップ 1 から';
+  }
   let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(place, 150); });
 })();
