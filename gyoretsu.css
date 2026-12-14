@@ -15,9 +15,9 @@
 .gy-acts { display: flex; flex-wrap: wrap; gap: 8px; }
 .gy-btn { min-height: 44px; padding: 8px 18px; border: 0; border-radius: 999px; background: #b5322a; color: #fff !important; font-size: 14px; font-weight: 800; box-shadow: 0 3px 0 #7d1f19; }
 .gy-btn[data-play]::before { content: "▶ "; font-size: 11px; }
-.is-playing .gy-btn[data-play]::before { content: "■ "; }
+.kb.is-playing .gy-btn[data-play]::before { content: "■ "; }
 .gy-btn.is-ghost { background: transparent; color: #2a2118 !important; box-shadow: inset 0 0 0 2px rgba(42, 33, 24, .35); }
-.is-playing .gy-tag { background: #b5322a; }
+.kb.is-playing .gy-tag { background: #b5322a; }
 .gy-cmp { overflow-x: auto; border-radius: 16px; background: #fffaf0; box-shadow: inset 0 0 0 1px rgba(42, 33, 24, .12); }
 .gy-cmp table { width: 100%; min-width: 460px; border-collapse: collapse; font-size: 13px; }
 .gy-cmp caption { padding: 10px 12px 4px; text-align: left; font-size: 12px; color: #7a6a55; }
