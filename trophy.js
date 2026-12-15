@@ -8,7 +8,7 @@
 (function () {
   const box = document.querySelector('[data-trophy]');
   if (!box) return;
-  if (!document.querySelector('link[href^="trophy.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'trophy.css?v=20261215f'; document.head.appendChild(l); }
+  if (!document.querySelector('link[href^="trophy.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'trophy.css?v=20261215g'; document.head.appendChild(l); }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* [棚, id, 一字, 名前, 記録のキー, 単位, 配列の長さで数える] */
   const T = [
@@ -52,6 +52,7 @@
     ['play','match','組','部活のわりふり、どう決める？','azakei_match','/ 3',0],
     ['play','tohyo','票','多数決で、決めていい？','azakei_tohyo','/ 3',0],
     ['play','sukima','隙','そのルール、すき間はどこ？','azakei_sukima','/ 8',0],
+    ['play','hatsumei','発','昔の困りごと、どう解いた？','azakei_hatsumei','/ 10',0],
     ['play','enyasu','安','円安で、うれしい？こまる？','azakei_enyasu','/ 10',0],
     ['play','auction','槌','いくらで落とす？ オークション','azakei_auction','/ 4',0],
     ['play','fukubukuro','福','その福袋、買う？','azakei_fukubukuro','/ 4',0],
