@@ -149,6 +149,7 @@
     box.querySelector('[data-k="say"]').textContent = say(s);
     const g = box.querySelector('[data-k="gaps"]');
     g.innerHTML = st.lv.length ? `<p class="ks-gh">いまのしかけの「すき間」</p><ul>${st.lv.map(k => `<li><i aria-hidden="true">${LV[k].s}</i><span><b>${LV[k].name}</b>${LV[k].idea}</span><em>${LV[k].gap}</em></li>`).join('')}</ul>` : '';
+    if (window.AZAKEI_NOTE) st.lv.forEach(k => window.AZAKEI_NOTE('kasa-' + k));
     MIS.forEach(m => { if (m[2](s) && !done.includes(m[0])) done.push(m[0]); });
     try { localStorage.setItem(KEY + '_m', JSON.stringify(done)); localStorage.setItem(KEY, String(done.length)); } catch (e) {}
     box.querySelectorAll('[data-m]').forEach(li => { li.classList.toggle('is-done', done.includes(li.dataset.m)); li.classList.toggle('is-now', MIS.find(m => m[0] === li.dataset.m)[2](s)); });

@@ -151,6 +151,7 @@
       : '相手が先に選ぶなら、切る人は「どちらを取られても困らない」ように切るのがいちばん安全です。自分の目でちょうど半分ずつに切ると、必ず半分はもらえます。';
     const ks = []; if (rule === 'kiri' && you >= .495) ks.push('half'); if (you >= .55 && haru >= .55) ks.push('both');
     $('[data-k="out1"]').innerHTML = `<p class="kw-say ${tone}">${say}</p><ul class="kw-score"><li><i aria-hidden="true" style="background:${P[0].c}">あ</i>あなた（自分の目で）<b>${pct(you)}%</b></li><li><i aria-hidden="true" style="background:${P[1].c}">ハ</i>ハル（自分の目で）<b>${pct(haru)}%</b></li></ul><p class="kw-why">先に選んだのは${first}。${why}</p>${win(ks)}`;
+    if (tone === 'is-bad' && window.AZAKEI_NOTE) window.AZAKEI_NOTE('kw-jibun');
     $('[data-a="again"]').hidden = false; busy = false;
   };
   const again = () => { const st = $('[data-k="c1"]'); st.classList.remove('is-split', 'is-own'); $('[data-a="cut"]').hidden = false; $('[data-a="again"]').hidden = true; knife.disabled = false; $('[data-k="out1"]').innerHTML = ''; draw1(); };
@@ -218,6 +219,7 @@
       knife: '「ストップ」と言った人は、自分の目でちょうど 1/3。だれも 1/3 より少なくはなりません。でも、最後に残った人の分がいちばん大きくなりやすく、「うらやましい」は残ることがあります。'
     };
     $('[data-k="out2"]').innerHTML = `<div class="kw-tw"><table class="kw-res"><thead><tr><th scope="col">人</th><th scope="col">自分の目で</th><th scope="col">1/3 以上？</th><th scope="col">うらやましい相手</th></tr></thead><tbody>${rows.map(x => `<tr><th scope="row"><i aria-hidden="true" style="background:${x.p.c}">${x.p.s}</i>${x.p.nm}</th><td><b>${pct(x.v)}%</b></td><td>${x.v >= 1 / 3 - .003 ? '<span class="kw-yes">以上</span>' : '<span class="kw-no">足りない</span>'}</td><td>${x.envy.length ? x.envy.join('・') : 'いない'}</td></tr>`).join('')}</tbody></table></div><p class="kw-why">${NOTE[meth]}</p>${win(!under.length ? ['three'] : [])}`;
+    if (window.AZAKEI_NOTE) window.AZAKEI_NOTE(meth === 'boss' ? 'kw-jibun' : 'kw-' + meth);
     const ms = Object.keys(tried);
     $('[data-k="cmp"]').hidden = false;
     $('[data-k="cmp"]').innerHTML = `<p class="kw-ph">ためした分け方をくらべる</p><div class="kw-tw"><table><thead><tr><th scope="col">分け方</th>${P.map(p => `<th scope="col">${p.nm}</th>`).join('')}<th scope="col">1/3 より少ない人</th><th scope="col">うらやましい人</th></tr></thead><tbody>${ms.map(m => `<tr><th scope="row">${NAME[m]}</th>${tried[m].map(x => `<td>${pct(x.v)}%</td>`).join('')}<td>${tried[m].filter(x => x.v < 1 / 3 - .003).length} 人</td><td>${tried[m].filter(x => x.envy.length).length} 人</td></tr>`).join('')}</tbody></table></div>${ms.length === 3 ? '<div class="kw-fact"><p><b>本当の世界では</b>「切る人と、先に選ぶ人を分ける」やり方は、昔から知られた分け方です。2 人なら、切る人は自分の目で半分ずつに切るのがいちばん安全で、選ぶ人は必ず半分以上を取れます。3 人以上で「だれもほかの人をうらやましく思わない」分け方は、数学者たちが長く研究してきた問題で、3 人の方法は 1960 年ごろに考えられたと説明されています。この考え方は、遺産を分けるときや、海の底の資源の区画を分けるルールの説明にも出てきます。</p><p class="kw-small">ケーキの味、好み、数字はすべてたとえです。</p></div>' : `<p class="kw-small">あと ${3 - ms.length} つの分け方もためして、くらべてみよう。</p>`}`;

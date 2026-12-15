@@ -9,6 +9,17 @@
   const board = document.querySelector('[data-asobimap]');
   if (!board) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* すき間ノート：実験で見つけた「すき間」を記録して、マイページ（mypage.html#sukimanote）に集める */
+  window.AZAKEI_NOTE = id => {
+    let s = []; try { s = JSON.parse(localStorage.getItem('azakei_sukima_note') || '[]'); } catch (e) {}
+    if (s.includes(id)) return;
+    s.push(id); try { localStorage.setItem('azakei_sukima_note', JSON.stringify(s)); } catch (e) { return; }
+    let t = document.querySelector('.sn-toast');
+    if (!t) { t = document.createElement('p'); t.className = 'sn-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.innerHTML = `<span aria-hidden="true">隙</span><b>すき間ノートに記録</b><a href="mypage.html#sukimanote">${s.length} 個め・ノートを見る</a>`;
+    t.classList.remove('is-on'); void t.offsetWidth; t.classList.add('is-on');
+    clearTimeout(t.dataset.h); t.dataset.h = setTimeout(() => t.classList.remove('is-on'), 4500);
+  };
   /* 経済ラボ（sim.html）は labinfo.js の中身（window.AZAKEI_ASB）で、同じ形を使う */
   const CFG = window.AZAKEI_ASB || {};
   const T = Object.assign({ seal: '券', title: 'あそび場のきっぷ', sub: n => `${n} の遊び。気になるものから、どうぞ。`, doneWord: '遊んだ', unit: '遊び', listBtn: '遊びの一覧', endH: 'つぎは、どれで遊ぶ？', more: '遊び方をくわしく' }, CFG);

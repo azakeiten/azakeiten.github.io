@@ -212,6 +212,8 @@
       </tbody></table></div></div>
       <div class="hy-fact"><p class="hy-fh">本当の世界では</p><p>ネットのフリマや通販の★評価は、会ったことのない人どうしが安心して売り買いするための仕組みです。売る人だけが品物の本当の様子を知っている「情報のかたより」を、たくさんの買った人の声でうめようとしています。たとえば海外の大きなネットオークションでは、2008 年に、売る人が買う人へ悪い評価をつけられないように仕組みを変えました。仕返しをおそれて、買う人が正直な評価を書きにくくなっていたからだと説明されています。</p><p class="hy-small">このフリマ、お店、数字は、仕組みを見るためのたとえです。</p></div>`;
     res.hidden = false;
+    const NOTE = { '自作自演の★': 'hy-fake', '名前を変えて出直す': 'hy-reset', '書かれなかった低い★': 'hy-held', '保証のただ乗り': 'hy-guard', '新しいお店が売れない': 'hy-new' };
+    if (window.AZAKEI_NOTE) finds(r).forEach(([h]) => NOTE[h] && window.AZAKEI_NOTE(NOTE[h]));
     if (done.length === MIS.length && got.length) window.AZAKEI_TALK && window.AZAKEI_TALK(res, 'hyouka', 3, 3);
   }
 

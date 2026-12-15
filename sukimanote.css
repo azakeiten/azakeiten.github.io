@@ -1,0 +1,51 @@
+/* sukimanote.css — マイページ「すき間ノート」（sukimanote.js）
+   罫線のノートに、見つけたすき間のはんこ。色は明るい表示・夜モードとも同じに固定 */
+.sn { --sn-ink: #2a2118; --sn-sub: #6b5a44; --sn-shu: #b5432f; display: grid; gap: 18px; }
+.sn > * { min-width: 0; }
+.sn-head { display: grid; gap: 8px; }
+.sn-eye { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: var(--sn-shu); }
+html[data-theme="dark"] .sn-eye { color: #ef8a6f; }
+.sn-eye span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--sn-shu); color: #fff; font-family: 'Shippori Mincho', serif; transform: rotate(-8deg); }
+.sn-title { margin: 0; font-family: 'Shippori Mincho', serif; font-size: clamp(22px, 3.4vw, 32px); font-weight: 800; color: inherit; }
+.sn-lead { margin: 0; font-size: 14.5px; line-height: 1.9; max-width: 46em; opacity: .9; }
+.sn-meter { position: relative; display: flex; align-items: baseline; gap: 6px; max-width: 420px; padding: 10px 14px 18px; border-radius: 14px; background: #fff8ea; color: var(--sn-ink); box-shadow: inset 0 0 0 1px #ead8b6; overflow: hidden; }
+.sn-meter b { font-family: 'DM Sans', sans-serif; font-size: 30px; color: var(--sn-shu); line-height: 1; }
+.sn-meter span { font-size: 13px; font-weight: 700; color: var(--sn-sub); }
+.sn-meter i { position: absolute; left: 0; bottom: 0; height: 7px; background: linear-gradient(90deg, #b5432f, #e0913a); border-radius: 0 4px 4px 0; transition: width 1s; }
+
+/* ノート */
+.sn-book { position: relative; display: grid; gap: 22px; padding: 22px 18px 22px 44px; border-radius: 6px 18px 18px 6px; color: var(--sn-ink);
+  background: linear-gradient(90deg, transparent 30px, #e7a29a 30px 32px, transparent 32px), repeating-linear-gradient(#fffdf6 0 31px, #e4ecf3 31px 32px);
+  box-shadow: 0 1px 0 #e2d7c2, 0 14px 34px rgba(40, 25, 15, .16), inset 6px 0 0 #d9cbb0; }
+.sn-lab { display: grid; gap: 10px; }
+.sn-lh { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; }
+.sn-lh span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; background: #3a2a1c; color: #f3e3bd; font-family: 'Shippori Mincho', serif; flex: none; }
+.sn-lh a { color: var(--sn-ink); text-decoration: underline; text-decoration-color: #d2b98f; text-underline-offset: 4px; padding-block: 6px; }
+.sn-lh small { margin-left: auto; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--sn-sub); }
+.sn-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.sn-c { position: relative; display: grid; align-content: start; gap: 6px; padding: 12px 14px; border-radius: 12px; border: 1.5px dashed #cdbb98; background: rgba(255, 250, 240, .7); font-size: 13px; line-height: 1.7; color: var(--sn-sub); }
+.sn-c b { font-size: 14px; color: #8a7a62; letter-spacing: .1em; }
+.sn-c p { margin: 0; }
+.sn-c.is-got { border: 0; background: #fff; color: var(--sn-ink); box-shadow: 0 3px 10px rgba(40, 25, 15, .1); padding-right: 48px; animation: sn-in .5s ease both; }
+.sn-c.is-got b { color: var(--sn-ink); letter-spacing: 0; }
+.sn-stamp { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 32px; height: 32px; border: 2.5px solid var(--sn-shu); border-radius: 50%; color: var(--sn-shu); font-family: 'Shippori Mincho', serif; font-weight: 800; font-size: 15px; transform: rotate(-14deg); opacity: .9; animation: sn-stamp .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes sn-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes sn-stamp { from { opacity: 0; transform: rotate(-14deg) scale(2.2); } }
+.sn-tag { justify-self: start; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; color: #fff; }
+.is-cost { background: #8a6414; } .is-weak { background: #2c6a90; } .is-cheat { background: #a3402a; } .is-hide { background: #6a4fc9; } .is-weakfx { background: #5f6b4a; }
+
+/* 種類で数える */
+.sn-sum { display: grid; gap: 12px; padding: 18px; border-radius: 18px; background: #fff8ea; color: var(--sn-ink); box-shadow: inset 0 0 0 1px #ead8b6; }
+.sn-sh { margin: 0; font-family: 'Shippori Mincho', serif; font-size: 17px; font-weight: 800; }
+.sn-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.sn-bars li { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+.sn-bars span { font-size: 13.5px; font-weight: 800; display: grid; }
+.sn-bars span small { font-size: 11.5px; font-weight: 500; color: var(--sn-sub); line-height: 1.5; }
+.sn-bars i { height: 14px; min-width: 3px; border-radius: 7px; transition: width .8s; }
+.sn-bars b { font-family: 'DM Sans', sans-serif; font-size: 16px; font-variant-numeric: tabular-nums; }
+.sn-bars b small { font-size: 12px; color: var(--sn-sub); }
+@media (max-width: 600px) { .sn-bars li { grid-template-columns: minmax(0, 1fr) auto; } .sn-bars i { grid-column: 1 / -1; grid-row: 2; } .sn-book { padding-left: 38px; } }
+.sn-next { margin: 0; font-size: 13.5px; line-height: 1.85; }
+.sn-next a { color: #8a3a22; font-weight: 700; padding-block: 5px; }
+.sn-all { margin: 0; padding: 10px 14px; border-radius: 12px; background: #e4f1e8; color: #1f4a31; font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { .sn *, .sn *::before { animation: none !important; transition: none !important; } }
