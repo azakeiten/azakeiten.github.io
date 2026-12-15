@@ -1,0 +1,89 @@
+/* kiriwake.css — 経済ラボ「ケーキ、どう切ればもめない？」（kiriwake.js）
+   ケーキ屋さんのショーケースの紙。色は明るい表示・夜モードとも同じに固定 */
+.kw { --kw-ink: #2a2118; --kw-sub: #6b5a44; --kw-paper: #fffaf1; --kw-line: #ecdcc0; --kw-shu: #b5432f;
+  display: grid; gap: 16px; color: var(--kw-ink); }
+.kw > *, .kw-step > * { min-width: 0; }
+.kw button { font: inherit; cursor: pointer; }
+.kw button:disabled { cursor: default; opacity: .55; }
+.kw i[style] { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: #fff; font-style: normal; font-size: 11.5px; font-weight: 800; margin-right: 6px; vertical-align: -5px; flex: none; }
+
+/* 目標 */
+.kw-mis { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.kw-mis li { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #f6ecdc; font-size: 13px; font-weight: 700; border: 1.5px dashed #d2b98f; color: var(--kw-ink); }
+.kw-mis li.is-done { background: #e4f1e8; border-style: solid; border-color: #2f7a52; }
+.kw-chk { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #b8a27a; flex: none; display: grid; place-items: center; }
+.kw-mis li.is-done .kw-chk { background: #2f7a52; border-color: #2f7a52; }
+.kw-mis li.is-done .kw-chk::after { content: ''; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
+
+/* 好みの表 */
+.kw-pref, .kw-step, .kw-cmp { padding: 18px; border-radius: 22px; background: var(--kw-paper); box-shadow: inset 0 0 0 1px var(--kw-line), 0 10px 28px rgba(60, 30, 15, .12); }
+.kw-ph { margin: 0 0 10px; font-family: 'Shippori Mincho', serif; font-size: 17px; font-weight: 800; color: var(--kw-ink); }
+.kw-tw { overflow-x: auto; border-radius: 12px; background: #fff; }
+.kw table { width: 100%; border-collapse: collapse; font-size: 13px; color: var(--kw-ink); }
+.kw th, .kw td { padding: 8px 10px; border-bottom: 1px solid #f1e6d2; text-align: center; white-space: nowrap; }
+.kw th[scope="row"], .kw thead th:first-child { text-align: left; }
+.kw thead th { font-size: 12px; color: var(--kw-sub); font-weight: 800; }
+.kw-sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.kw-sw.is-ichigo { background: #f6b8c4; box-shadow: inset 0 0 0 2px #d8344f; } .kw-sw.is-plain { background: #f3dca6; box-shadow: inset 0 0 0 2px #c9a35a; }
+.kw-sw.is-choco { background: #6e4128; } .kw-sw.is-melon { background: #c3e29a; box-shadow: inset 0 0 0 2px #5f9e3c; }
+.kw-dots { color: #b5432f; letter-spacing: 2px; font-size: 12px; }
+.kw-small { margin: 8px 0 0; font-size: 12px; line-height: 1.7; color: var(--kw-sub); }
+
+/* 前半・後半 */
+.kw-step { display: grid; gap: 12px; }
+.kw-h { margin: 0; display: flex; align-items: center; gap: 10px; font-family: 'Shippori Mincho', serif; font-size: 19px; font-weight: 800; color: var(--kw-ink); }
+.kw-h span { padding: 3px 10px; border-radius: 6px; background: #3a2a1c; color: #f3e3bd; font-family: inherit; font-size: 12.5px; }
+.kw-seg { display: flex; flex-wrap: wrap; padding: 3px; border-radius: 12px; background: #f1e4cc; gap: 3px; }
+.kw-seg button { flex: 1 1 120px; min-height: 42px; padding: 6px 10px; border: 0; border-radius: 9px; background: transparent; color: #5a4a36; font-size: 13.5px; font-weight: 700; }
+.kw-seg button[aria-pressed="true"] { background: #3a2a1c; color: #fff; box-shadow: 0 2px 6px rgba(40, 25, 15, .25); }
+.kw-hint { margin: 0; font-size: 13px; line-height: 1.75; color: var(--kw-sub); }
+
+.kw-stage { position: relative; padding: 6px 4px 0; border-radius: 16px; background: radial-gradient(120% 90% at 50% 0%, #fff 0%, #f8efe0 70%); touch-action: pan-y; }
+.kw-cake { display: block; width: 100%; height: auto; overflow: visible; cursor: ew-resize; }
+.kw-pc { transition: transform .6s cubic-bezier(.3, 1.4, .5, 1); }
+.is-split .kw-pc[data-i="0"] { transform: translateX(-12px); }
+.is-split .kw-pc[data-i="1"] { transform: translateX(12px); }
+.is-split .kw-cake:has(.kw-pc[data-i="2"]) .kw-pc[data-i="1"] { transform: none; }
+.is-split .kw-pc[data-i="2"] { transform: translateX(12px); }
+.kw-who { animation: kw-pop .45s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes kw-pop { from { opacity: 0; transform: translateY(10px) scale(.4); } }
+.kw-who { transform-box: fill-box; transform-origin: center; }
+.kw-stop { position: absolute; top: 0; margin: 0; transform: translate(-50%, -60%); padding: 4px 10px; border-radius: 999px; background: var(--c); color: #fff; font-size: 12.5px; font-weight: 800; white-space: nowrap; animation: kw-pop .35s ease both; box-shadow: 0 4px 10px rgba(0, 0, 0, .2); }
+
+.kw-range { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; font-size: 13px; font-weight: 800; color: var(--kw-ink); }
+.kw-range input { width: 100%; min-height: 40px; accent-color: #b5432f; }
+.kw-read { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kw-read > div { display: grid; gap: 4px; padding: 10px 12px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px #f1e6d2; font-size: 12.5px; color: var(--kw-ink); }
+.kw-read b { font-size: 13px; color: var(--kw-sub); }
+.kw-read strong { font-family: 'DM Sans', sans-serif; font-size: 17px; font-variant-numeric: tabular-nums; }
+.kw-go { display: flex; flex-wrap: wrap; gap: 8px; }
+.kw-run { flex: 1 1 180px; min-height: 48px; padding: 10px 18px; border: 0; border-radius: 14px; background: var(--kw-shu); color: #fff; font-weight: 800; font-size: 15px; box-shadow: 0 4px 0 #7a2418; }
+.kw-run:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #7a2418; }
+.kw-again { flex: 1 1 140px; min-height: 48px; padding: 10px 16px; border: 1.5px solid #c9b48e; border-radius: 14px; background: none; color: var(--kw-ink); font-weight: 700; }
+.kw-again[hidden] { display: none; }
+
+/* 結果 */
+.kw-out:empty { display: none; }
+.kw-out { display: grid; gap: 10px; animation: kw-pop .35s ease both; }
+.kw-say { position: relative; margin: 0; padding: 12px 16px; border-radius: 16px; background: #fff; font-size: 14.5px; font-weight: 700; line-height: 1.7; color: var(--kw-ink); border: 2px solid #d9c6a2; }
+.kw-say.is-bad { border-color: #a3402a; background: #fbe9e5; color: #6e1f14; }
+.kw-say.is-meh { border-color: #8a6414; background: #fbf1dc; color: #5a3f0c; }
+.kw-say.is-ok { border-color: #2f7a52; background: #e9f4ec; color: #1f4a31; }
+.kw-say.is-wow { border-color: #2f7a52; background: linear-gradient(90deg, #e9f4ec, #fdf3dc); color: #1f4a31; }
+.kw-score { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kw-score li { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 4px; padding: 10px 12px; border-radius: 12px; background: #fff; font-size: 12.5px; font-weight: 700; color: var(--kw-sub); }
+.kw-score b { margin-left: auto; font-family: 'DM Sans', sans-serif; font-size: 24px; color: var(--kw-ink); font-variant-numeric: tabular-nums; }
+.kw-why { margin: 0; font-size: 13.5px; line-height: 1.85; color: var(--kw-ink); }
+.kw-got { margin: 0; padding: 10px 14px; border-radius: 12px; background: #e4f1e8; color: #1f4a31; font-weight: 800; font-size: 14px; }
+.kw-res b { font-family: 'DM Sans', sans-serif; font-size: 16px; }
+.kw-yes { color: #1f6a43; font-weight: 800; } .kw-no { color: #a3402a; font-weight: 800; }
+.kw-cmp[hidden] { display: none; }
+.kw-cmp table td { font-variant-numeric: tabular-nums; }
+.kw-fact { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: #f6ecdc; font-size: 13px; line-height: 1.85; color: var(--kw-ink); }
+.kw-fact p { margin: 0; }
+.kw-fact b { display: block; color: #8a4a1c; }
+@media (max-width: 560px) { .kw-read, .kw-score { grid-template-columns: 1fr; } .kw-range { grid-template-columns: 1fr; gap: 2px; } }
+@media (prefers-reduced-motion: reduce) { .kw *, .kw *::before { animation: none !important; transition: none !important; } }
+.kw-dots b { opacity: .35; font-weight: 400; }
+.kw-knife[hidden] { display: none; }
+@media (max-width: 560px) { .kw th, .kw td { padding: 7px 5px; font-size: 12px; white-space: normal; } .kw-res b { font-size: 14px; } }
