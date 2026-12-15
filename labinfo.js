@@ -14,6 +14,7 @@ window.AZAKEI_ASB = {
   listBtn: '実験の一覧',
   endH: 'つぎは、どの実験？',
   more: 'くわしい説明',
+  picks: ['#meguri', '#shop', '#oku', '#kasa', '#ike', '#iinkai'],
   cats: [['all', 'すべて'], ['money', 'お金をふやす・つかう'], ['biz', 'お店と会社'], ['world', '国と世界'], ['rule', 'みんなとルール'], ['game', 'ゲーム']],
   catn: { money: 'お金のやりくり', biz: 'お店と会社', world: '国と世界', rule: 'みんなとルール' },
   col: { money: ['#b8861a', '#6e4f0c'], biz: ['#2f7a52', '#174a30'], world: ['#3567a0', '#1d3c60'], rule: ['#7b5fb0', '#46327a'], game: ['#c0472f', '#7a2418'] },

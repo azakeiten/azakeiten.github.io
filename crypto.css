@@ -24,7 +24,7 @@
 .cx-tx { list-style: none; margin: 0; padding: 8px; display: grid; gap: 4px; border-radius: 10px; background: rgba(0, 0, 0, .25); font-size: 13px; }
 .cx-tx li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; } .cx-tx i { font-style: normal; color: var(--gold); } .cx-tx b { margin-left: auto; font-size: 15px; }
 .cx-amt { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; } .cx-amt b { margin: 0; min-width: 1.6em; text-align: center; color: var(--gold); }
-.cx-amt button { width: 28px; height: 28px; border-radius: 8px; border: 0; background: rgba(255, 255, 255, .14); font-weight: 800; font-size: 16px; line-height: 1; }
+.cx-amt button { width: 36px; height: 36px; border-radius: 8px; border: 0; background: rgba(255, 255, 255, .14); font-weight: 800; font-size: 16px; line-height: 1; }
 .cx-amt button:disabled { opacity: .3; }
 .cx-f { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin: 0; font-size: 11.5px; color: #9aa6bd; }
 .cx-f code { font-size: 13px; color: #cfe8da; } .cx-f.is-me code { font-size: 15px; font-weight: 700; color: #7fe0ae; }

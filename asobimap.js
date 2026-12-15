@@ -28,6 +28,36 @@
   const recent = {};
   NP.forEach(n => { const [p, h] = String(n.href || '').split('#'); if (p === page && h && upd - Date.parse(n.date) <= 5 * 864e5) recent['#' + h] = n.date; });
   if (NP.length) items.forEach(li => { const h = href(li), d = recent[h]; if (d) { li.setAttribute('data-new', ''); li.dataset.newDate = d; } else li.removeAttribute('data-new'); });
+  /* 「近い題材を、ちがう角度で」：題材が重なる遊びと実験を組にして、それぞれが何を確かめるものかを 1 行で書く。
+     ページをまたぐ組もある（sim＝経済ラボ・quiz＝あそび場）。遊び終わりの「つぎは」の上に出す */
+  const KIN = [
+    ['決め方の設計', [['sim#iinkai', '委員会決め、正直に書くと損をする？', '正直に書くと損をする決め方を、3 つくらべる'], ['quiz#match', '部活のわりふり、どう決める？', '受け入れ保留の手順を、3 問でたどる'], ['quiz#tohyo', '多数決で、決めていい？', '同じ気持ちでも、決め方で勝つ案が変わる']]],
+    ['みんなのもの', [['sim#ike', 'みんなの池', 'とりすぎると、みんなの魚がへっていく'], ['quiz#koen', 'みんなの公園', 'お金を出さない人も、公園は使えてしまう']]],
+    ['せりと入札', [['sim#seri', 'せりの会場', '4 人と札を上げて、せりの駆け引きを体験'], ['quiz#auction', 'いくらで落とす？ オークション', 'せりと入札をくらべ、勝者の呪いを知る']]],
+    ['環境を守る仕組み', [['sim#waku', 'CO2 の枠を売り買いする', 'CO2 の枠を売り買いして、へらし方をくらべる'], ['quiz#kawa', '川上の工場', '工場と漁師、両方が笑える環境税をさがす'], ['quiz#hatsumei', '昔の困りごと、どう解いた？', '排出量取引をふくむ、10 の仕組みの始まり']]],
+    ['円高と円安', [['sim#fx', '円高・円安の両替所', '円高・円安で、両替の結果をすばやく判断'], ['quiz#enyasu', '円安で、うれしい？こまる？', '円安のニュースで、得する人とこまる人']]],
+    ['値段の決まり方', [['sim#market', '値段の決まり方', 'ニュースから、値段の動きを読む'], ['quiz#shift', 'そのニュースで、グラフはどう動く？', '需要と供給の線が、どちらへずれるか'], ['sim#kisei', '値段を決めてしまうと？', '値段を決めてしまうと、行列や売れ残りが出る']]],
+    ['税金', [['sim#receipt', 'レシートの中の税金', 'レシートの中の税率を、すばやく見分ける'], ['quiz#zeibako', 'その税金、どの箱？', '国税か地方税か、直接か間接か'], ['quiz#zeidan', '税の階段', '昇給したとき、手取りはいくら増える？']]],
+    ['物価', [['sim#infl', 'インフレのタイムマシン', '給料と物価、買えるものはふえた？'], ['sim#kago', 'わたしの物価のものさし', '自分の買い物かごで、物価をはかる']]],
+    ['すき間とごほうび', [['sim#kasa', '貸し傘、なぜ消える？', 'しかけを組み合わせて、傘を返してもらう'], ['quiz#sukima', 'そのルール、すき間はどこ？', 'きまりの抜け道を、先に見つける'], ['quiz#incen', 'ルールで、みんなは動く？', 'ごほうびのルールで、人がどう動くか']]],
+    ['足りないものの分け方', [['sim#gyoretsu', '文化祭の行列、どうさばく？', '並ぶ・整理券・組み合わせをくらべる'], ['sim#kobai', '購買のパン、どう売る？', '早い者勝ちは、ほんとうに公平？'], ['quiz#jika', 'チケットの値段は時価', 'その場で値段を動かして、列をさばく']]],
+    ['会社のしくみ', [['sim#kabu', '株式会社をつくろう', '株で集めるか借りるか、社長になって 5 年'], ['sim#tenbin', 'お店のバランスシート', 'お金の出入りを、会社の表で読む']]],
+    ['町の券とコイン', [['sim#tsuuka', 'お祭りの券の工房', '券を配りすぎると、値段はどうなる？'], ['sim#chiiki', 'めぐる町のお金', '町の外へ逃げるお金を、町にとどめる']]],
+    ['金利', [['sim#kinri', '景気の舵とり', '日本銀行として、金利を決める'], ['sim#ginko', '銀行のふしぎ', '銀行の店長として、貸すかことわるか'], ['quiz#loan', '固定か、変動か', '借りる側として、固定と変動をえらぶ']]],
+    ['タダと定額', [['sim#muryo', '無料アプリは、どうもうける？', 'タダなのに、会社がもうかるわけ'], ['quiz#subsc', 'サブスクと買い切り', '定額と買い切り、1 年でどちらが得か']]],
+    ['国と町のお金', [['sim#budget', '国の予算を 100 円にすると', '国の予算を 100 円にして、使い道を予想'], ['sim#saimu', 'まちの借金 10 年', '町長として、借金と満足度をはかる']]],
+    ['分け方と公平', [['sim#gini', '100 人の村の、お金の分け方', '100 人の村の差を、曲線で見る'], ['quiz#wakeru', '1,000 円、どう分ける？', '断られたら 2 人とも 0 円。いくらわたす？']]],
+    ['流れを変えるしかけ', [['sim#jutai', '朝の道路、どうすいてもらう？', '道路に料金をかけて、渋滞をへらす'], ['sim#jitensha', 'シェアサイクル、なぜ坂の上に自転車がない？', 'だれも悪くないのに、坂の上が空っぽ']]],
+    ['お金のはじまり', [['sim#meguri', 'お金のめぐり', 'お金がめぐる道を、配達でたどる'], ['quiz#koukan', '交換の島', 'お金のない島で、交換のむずかしさを知る'], ['quiz#shinka', 'お金の進化', '困りごとを解くと、お金が変身する']]],
+    ['お金をふやす', [['sim#double', 'お金が 2 倍になるまで', '2 倍になる年を、72 の法則で当てる'], ['sim#tsumitate', 'つみたてか、タイミングか', 'つみたてと、安いとき買いの勝負'], ['sim#sim-main', 'チップ配分', '預金・債券・株に分けて、10 年後へ']]],
+    ['お店の数字', [['sim#shop', '文化祭でお店をひらこう', '損益分岐点まで、あと何個？'], ['quiz#shiire', 'おにぎり、何個仕入れる？', '何個仕入れる？ 需要の予測と食品ロス']]],
+    ['期待値', [['sim#kuji', 'くじ引きの期待値', 'くじ屋の店主として、当たりを決める'], ['quiz#fukubukuro', 'その福袋、買う？', '福袋を買うか、期待値で判断する']]]
+  ];
+  const PG = page.replace('.html', ''), kinOf = id => { const me = PG + '#' + id, g = KIN.find(([, m]) => m.some(x => x[0] === me)); return g ? [g[0], g[1].filter(x => x[0] !== me)] : null; };
+  const kinHtml = id => {
+    const k = kinOf(id); if (!k) return '';
+    return `<div class="asb-kin"><p class="asb-kin-h"><small>テーマ：${k[0]}</small>近い題材を、ちがう角度で</p><ul>${k[1].map(([key, name, ang]) => { const [p, h] = key.split('#'), other = p !== PG; return `<li><a href="${other ? p + '.html' : ''}#${h}"><span class="asb-kin-p">${p === 'sim' ? '経済ラボ' : 'あそび場'}</span><b>${name}</b><small>${ang}</small></a></li>`; }).join('')}</ul></div>`;
+  };
   const stamp = li => { const a = li.querySelector('a'); if (!a.querySelector('.am-done')) a.insertAdjacentHTML('beforeend', `<span class="am-done" aria-label="${T.doneWord}">済</span>`); li.classList.add('is-done'); };
   items.forEach(li => {
     const a = li.querySelector('a');
@@ -58,8 +88,12 @@
   const CATS0 = CFG.cats || [['all', 'すべて'], ['game', 'クイズとゲーム'], ['money', 'お金のしくみ'], ['life', 'くらしと社会'], ['make', 'つくる']];
   // 「新しい」：「新」の印がついた遊びだけ（あれば「すべて」のとなりに出す）
   const isNew = li => li.hasAttribute('data-new');
-  const CATS = items.some(isNew) ? [CATS0[0], ['new', '新しい'], ...CATS0.slice(1)] : CATS0;
-  const inCat = (li, k) => k === 'all' || (k === 'new' ? isNew(li) : catsOf(li).includes(k));
+  /* 「はじめてなら」：初めての人向けに選んだ 6 つ（短めで、仕組みの考え方が伝わるもの） */
+  const PICKS = CFG.picks || ['#otsuri', '#koukan', '#hatsumei', '#wakeru', '#nefuda', '#sukima'];
+  const isPick = li => PICKS.includes(href(li));
+  const CATS1 = items.some(isPick) ? [CATS0[0], ['pick', 'はじめてなら'], ...CATS0.slice(1)] : CATS0;
+  const CATS = items.some(isNew) ? [CATS1[0], ['new', '新しい'], ...CATS1.slice(1)] : CATS1;
+  const inCat = (li, k) => k === 'all' || (k === 'new' ? isNew(li) : k === 'pick' ? isPick(li) : catsOf(li).includes(k));
   const cnt = k => items.filter(li => inCat(li, k)).length;
   const R = 24, LEN = 2 * Math.PI * R;
   const head = document.createElement('div');
@@ -271,7 +305,7 @@
       <p class="asb-now"><span class="am-s" data-cat="${li.dataset.cat}"${tint(li)}>${sl(i)}</span><span><small>${i + 1} / ${items.length}${inf[0] ? '・' + inf[0] : ''}</small><b>${nm(i)}</b></span></p>
       <span class="asb-pn"><a href="#${ids[prev]}" title="${nm(prev)}"><i aria-hidden="true">‹</i>前</a><a href="#${ids[next]}" title="${nm(next)}">次<i aria-hidden="true">›</i></a></span>`;
     const pick = [1, 2, 3].map(k => (i + k) % items.length);
-    end.innerHTML = `<p class="asb-end-h">${T.endH}</p><ul>${pick.map(j => `<li data-cat="${items[j].dataset.cat}"><a href="#${ids[j]}"><span class="am-s"${tint(items[j])}>${sl(j)}</span><b>${nm(j)}</b><small>${(INFO[ids[j]] || [''])[0]}</small></a></li>`).join('')}</ul><button type="button" class="asb-back" data-asb="list"><i aria-hidden="true">←</i>${T.listBtn}へもどる</button>`;
+    end.innerHTML = kinHtml(ids[i]) + `<p class="asb-end-h">${T.endH}</p><ul>${pick.map(j => `<li data-cat="${items[j].dataset.cat}"><a href="#${ids[j]}"><span class="am-s"${tint(items[j])}>${sl(j)}</span><b>${nm(j)}</b><small>${(INFO[ids[j]] || [''])[0]}</small></a></li>`).join('')}</ul><button type="button" class="asb-back" data-asb="list"><i aria-hidden="true">←</i>${T.listBtn}へもどる</button>`;
     s.before(bar); s.after(end);
     // 遊んでいるあいだは、見出しを出さず（上の帯に名前がある）、説明は 2 行にたたむ。「遊び方をくわしく」で開く
     const head = s.querySelector('.section-head'), lead = head && head.querySelector('.lead');
