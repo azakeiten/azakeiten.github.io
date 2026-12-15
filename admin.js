@@ -83,7 +83,9 @@
       <div class="adm-list-head"><h2>これまでの投稿</h2><small>ここに出るのは、このページから書いたものだけです</small></div>
       <ol class="adm-list"><li class="adm-msg">読みこみ中…</li></ol>
       <div class="adm-list-head"><h2>お札マンの名前の案</h2><small>お客さんが足した案。ふさわしくないものは「かくす」（消さずに残ります。「もどす」で元どおり）</small></div>
-      <ol class="adm-list adm-names"><li class="adm-msg">読みこみ中…</li></ol>`;
+      <ol class="adm-list adm-names"><li class="adm-msg">読みこみ中…</li></ol>
+      <div class="adm-list-head"><h2>しかけのアイデア箱</h2><small>お客さんの案。読んで、ふさわしいものだけ「載せる」。名前・連絡先・人を傷つける言葉があれば載せない（消さずに残ります）</small></div>
+      <ol class="adm-list adm-ideas"><li class="adm-msg">読みこみ中…</li></ol>`;
     root.querySelector('.adm-logout').addEventListener('click', () => fb.authMod.signOut(fb.auth));
     const f = root.querySelector('.adm-form');
     const sync = () => {
@@ -99,6 +101,7 @@
     f.querySelector('.adm-cancel').addEventListener('click', () => { editing = null; view(); });
     load();
     names();
+    ideas();
   }
 
   // お札マンの名前の案（mascotNames）：かくす・もどす だけ（消さない）
@@ -117,6 +120,31 @@
       const b = e.target.closest('[data-hide]'); if (!b) return;
       b.disabled = true;
       try { await fb.fs.updateDoc(fb.fs.doc(fb.db, 'mascotNames', b.dataset.hide), { hidden: b.dataset.v === '1' }); }
+      catch (er) { alert('切りかえられませんでした（' + (er.code || er.message) + '）'); b.disabled = false; }
+    });
+  }
+
+  // しかけのアイデア箱（ideas）：載せる・もどす だけ（消さない）。確認待ちを上に
+  function ideas() {
+    const ol = root.querySelector('.adm-ideas'); if (!ol) return;
+    const KIND = { tok: '得 ごほうび', son: '損 ばっそく', mieru: '見 見える化', raku: '楽 手間を減らす' };
+    const day = t => t && t.toDate ? t.toDate().toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+    fb.fs.onSnapshot(fb.fs.collection(fb.db, 'ideas'), snap => {
+      const all = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.ok === b.ok ? 0 : a.ok ? 1 : -1) || ((b.at && b.at.toMillis ? b.at.toMillis() : 0) - (a.at && a.at.toMillis ? a.at.toMillis() : 0)));
+      const wait = all.filter(x => !x.ok).length;
+      ol.innerHTML = all.length ? all.map(x => `
+        <li class="${x.ok ? '' : 'is-hidden'}">
+          <span class="adm-k">${x.ok ? '掲載中' : '確認待ち'}</span>
+          <div><b>${esc(x.idea)}</b><small>${esc(KIND[x.kind] || x.kind)}・困りごと：${esc(x.worry)}${x.at ? '・' + esc(day(x.at)) : ''}</small></div>
+          <button type="button" class="btn-ghost" data-idea="${esc(x.id)}" data-v="${x.ok ? '0' : '1'}">${x.ok ? 'もどす' : '載せる'}</button>
+        </li>`).join('') : '<li class="adm-msg">まだ案はありません。</li>';
+      const h = root.querySelector('.adm-ideas').previousElementSibling.querySelector('h2');
+      if (h) h.textContent = wait ? `しかけのアイデア箱（確認待ち ${wait} 件）` : 'しかけのアイデア箱';
+    }, e => { ol.innerHTML = `<li class="adm-err">読みこめませんでした（${esc(e.code || e.message)}）。firestore.rules を公開したか確かめてください。</li>`; });
+    ol.addEventListener('click', async e => {
+      const b = e.target.closest('[data-idea]'); if (!b) return;
+      b.disabled = true;
+      try { await fb.fs.updateDoc(fb.fs.doc(fb.db, 'ideas', b.dataset.idea), { ok: b.dataset.v === '1' }); }
       catch (er) { alert('切りかえられませんでした（' + (er.code || er.message) + '）'); b.disabled = false; }
     });
   }

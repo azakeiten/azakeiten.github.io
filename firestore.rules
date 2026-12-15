@@ -251,5 +251,75 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // ================================================================
+    //  しかけのアイデア箱（azakei.html の ideabox.js）。2026-12-15 追加
+    //    ideas/{uid-n}   … 案 { kind, worry, idea, at, ok }
+    //       ・名前・メールは聞かない。匿名ログインの 1 人につき 3 案まで（id は「uid-1」〜「uid-3」）
+    //       ・同じ人は、前の案から 10 分たたないと次を送れない（ideaMarks で数える）
+    //       ・送った直後は ok == false（公開されない）。部員（isEditor）が読んで ok を true にしたものだけ、誰でも読める
+    //       ・< > と、URL・メールアドレス・4 けた以上の数字（電話番号など）は入れられない
+    //       ・消さない。ふさわしくない案は、部員が ok を false のままにする（または false にもどす）
+    //    ideaMarks/{uid} … 何案送ったか { n, at }（本人だけ読める）
+    // ================================================================
+    function ideaMarkPath() {
+      return /databases/$(database)/documents/ideaMarks/$(request.auth.uid);
+    }
+    function ideaPath(n) {
+      return /databases/$(database)/documents/ideas/$(request.auth.uid + '-' + string(n));
+    }
+    function cleanText(s, lo, hi) {
+      return s is string && s.size() >= lo && s.size() <= hi
+        && !s.matches('(?s).*([<>]|[hH][tT][tT][pP]|[wW][wW][wW][.]|@|＠|[0-9０-９]{4,}|[.](com|net|org|jp|io|xyz|me)).*');
+    }
+
+    match /ideas/{id} {
+      allow get: if resource.data.ok == true
+        || (signedIn() && id.matches(request.auth.uid + '-[1-3]'))
+        || isEditor();
+      allow list: if resource.data.ok == true || isEditor();
+
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['kind', 'worry', 'idea', 'at', 'ok'])
+        && request.resource.data.keys().hasAll(['kind', 'worry', 'idea', 'at', 'ok'])
+        && request.resource.data.kind in ['tok', 'son', 'mieru', 'raku']
+        && cleanText(request.resource.data.worry, 4, 40)
+        && cleanText(request.resource.data.idea, 8, 120)
+        && request.resource.data.ok == false
+        && request.resource.data.at == request.time
+        && existsAfter(ideaMarkPath())
+        && getAfter(ideaMarkPath()).data.at == request.time
+        && id == request.auth.uid + '-' + string(getAfter(ideaMarkPath()).data.n);
+
+      // 部員：載せる・もどす だけ
+      allow update: if isEditor()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ok'])
+        && request.resource.data.ok is bool;
+
+      allow delete: if false;
+    }
+
+    match /ideaMarks/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list: if false;
+
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['n', 'at'])
+        && request.resource.data.n == 1
+        && request.resource.data.at == request.time
+        && existsAfter(ideaPath(1));
+
+      allow update: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['n', 'at'])
+        && request.resource.data.n == resource.data.n + 1
+        && request.resource.data.n <= 3
+        && request.resource.data.at == request.time
+        && request.time > resource.data.at + duration.value(10, 'm')
+        && existsAfter(ideaPath(request.resource.data.n));
+
+      allow delete: if false;
+    }
+
   }
 }
