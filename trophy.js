@@ -8,7 +8,7 @@
 (function () {
   const box = document.querySelector('[data-trophy]');
   if (!box) return;
-  if (!document.querySelector('link[href^="trophy.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'trophy.css?v=20261215e'; document.head.appendChild(l); }
+  if (!document.querySelector('link[href^="trophy.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'trophy.css?v=20261215f'; document.head.appendChild(l); }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* [棚, id, 一字, 名前, 記録のキー, 単位, 配列の長さで数える] */
   const T = [
@@ -111,7 +111,8 @@
     ['lab','kobai','購','購買のパン、どう売る？','azakei_kobai','/ 3',0],
     ['lab','gyoretsu','列','文化祭の行列、どうさばく？','azakei_gyoretsu','/ 3',0],
     ['lab','kasa','傘','貸し傘、なぜ消える？','azakei_kasa','/ 3',0],
-    ['lab','jitensha','輪','シェアサイクル、なぜ坂の上に自転車がない？','azakei_jitensha','/ 3',0]
+    ['lab','jitensha','輪','シェアサイクル、なぜ坂の上に自転車がない？','azakei_jitensha','/ 3',0],
+    ['lab','iinkai','委','委員会決め、正直に書くと損をする？','azakei_iinkai','/ 3',0]
   ];
   const raw = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const arr = k => { try { const v = JSON.parse(raw(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };

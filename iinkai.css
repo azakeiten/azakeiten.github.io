@@ -1,0 +1,60 @@
+/* 経済ラボ「委員会決め、正直に書くと損をする？」（iinkai.js が読みこむ） */
+[data-iinkai] { --ik-t: 38px; }
+.ik-rule { margin: 8px 0 0; font-size: 12.5px; line-height: 1.75; color: #7a6a55; }
+.ik-pref { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ik-pref button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px; padding: 6px 12px; border: 1px solid rgba(42, 33, 24, .18); border-radius: 12px; background: #fff; color: #2a2118; font: inherit; font-weight: 700; font-size: 14px; text-align: left; cursor: pointer; transition: transform .2s, border-color .2s; }
+.ik-pref button:not(:disabled):hover { border-color: #b08a4a; transform: translateY(-1px); }
+.ik-pref button:not(:disabled)::after { content: '↑'; margin-left: auto; font-size: 14px; color: #7a6a55; }
+.ik-pref button:disabled { cursor: default; opacity: 1; box-shadow: inset 0 0 0 2px #c9a35a; }
+.ik-pref span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #2a2118; color: #fff; font-size: 12px; }
+.ik-pref i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: rgba(23, 50, 77, .1); font-style: normal; font-family: 'Shippori Mincho', serif; font-weight: 800; }
+
+/* 部屋とコマ */
+.ik-stage { position: relative; margin: 6px 0 8px; padding: 14px; border-radius: 18px; background: linear-gradient(180deg, #f6efe0, #efe4cf); color: #2a2118; overflow: hidden; }
+.ik-wait { margin-bottom: 12px; }
+.ik-wh, .ik-rh small { font-size: 11.5px; color: #7a6a52; }
+.ik-wh { margin: 0 0 6px; font-weight: 700; }
+.ik-ws { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; min-height: calc(var(--ik-t) + 8px); padding: 4px; border-radius: 12px; background: rgba(42, 33, 24, .06); }
+.ik-slot { display: block; height: var(--ik-t); }
+.ik-rooms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.ik-room { padding: 10px 8px 12px; border-radius: 14px; background: #fffaf0; box-shadow: inset 0 0 0 1px rgba(42, 33, 24, .14); transition: box-shadow .3s; }
+.ik-room.is-full { box-shadow: inset 0 0 0 2px #b08a4a; }
+.ik-rh { display: grid; grid-template-columns: auto 1fr; column-gap: 6px; align-items: center; margin: 0 0 8px; line-height: 1.35; }
+.ik-rh i { grid-row: span 2; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: #1d3a5c; color: #fff; font-style: normal; font-family: 'Shippori Mincho', serif; font-weight: 800; }
+.ik-room[data-c="0"] .ik-rh i { background: #b5322a; } .ik-room[data-c="2"] .ik-rh i { background: #2f7a52; } .ik-room[data-c="3"] .ik-rh i { background: #8a6a2a; }
+.ik-rh b { font-size: 13.5px; }
+.ik-seats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.ik-seat { border-radius: 50%; background: rgba(42, 33, 24, .07); box-shadow: inset 0 0 0 1px rgba(42, 33, 24, .1); aspect-ratio: 1; height: auto; max-width: var(--ik-t); justify-self: center; width: 100%; }
+.ik-t { position: absolute; left: 0; top: 0; z-index: 2; display: grid; place-items: center; width: var(--ik-t); height: var(--ik-t); border-radius: 50%; background: #fff; color: #2a2118; box-shadow: 0 0 0 1.5px rgba(42, 33, 24, .35), 0 4px 8px -4px rgba(0, 0, 0, .4); font-family: 'DM Sans', sans-serif; font-weight: 800; font-size: 14px; transition: transform .75s cubic-bezier(.45, 0, .2, 1), box-shadow .3s, background .3s; will-change: transform; }
+.ik-t.is-you { z-index: 3; background: #e6c77f; font-family: inherit; font-size: 9.5px; letter-spacing: -.02em; box-shadow: 0 0 0 2px #8a6a2a, 0 6px 12px -4px rgba(138, 106, 42, .7); }
+.ik-t i { position: absolute; right: -4px; top: -5px; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: #1d3a5c; color: #fff; font-style: normal; font-size: 9px; font-family: 'Shippori Mincho', serif; }
+.ik-t.is-in { background: #fff; }
+.ik-t.is-you.is-in { background: #e6c77f; }
+.ik-t.is-hold { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px rgba(42, 33, 24, .45); outline: 2px dashed #b08a4a; outline-offset: 2px; }
+.ik-t.is-new { animation: ik-pop .5s .7s; }
+.ik-t.is-no { background: #f6d5d0; box-shadow: 0 0 0 2px #b5322a; animation: ik-no .5s .7s; }
+.ik-t.is-bump { background: #f8e3bd; box-shadow: 0 0 0 2px #c77a16; animation: ik-no .5s .7s; }
+@keyframes ik-pop { 40% { scale: 1.25; } }
+@keyframes ik-no { 20%, 60% { rotate: -12deg; } 40%, 80% { rotate: 12deg; } }
+.ik-legend { margin: 0 0 6px; font-size: 11.5px; line-height: 1.7; color: #7a6a55; }
+.ik-step { min-height: 3.4em; margin: 0 0 10px; padding: 10px 12px; border-left: 3px solid #b08a4a; border-radius: 0 10px 10px 0; background: rgba(176, 138, 74, .1); font-size: 14px; line-height: 1.75; font-weight: 600; }
+[data-iinkai] .gy-acts .gy-btn:disabled { opacity: .4; cursor: default; }
+[data-iinkai] .gy-cmp td small { display: block; }
+[data-iinkai] .gy-cmp th, [data-iinkai] .gy-cmp td { white-space: normal; }
+[data-iinkai] .gy-cmp thead th:nth-child(2) { display: table-cell; }
+[data-iinkai] .gy-cmp tr.is-cur th { color: #b5322a; }
+
+@media (max-width: 700px) {
+  [data-iinkai] { --ik-t: 30px; }
+  .ik-stage { padding: 10px; }
+  .ik-ws { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 6px; }
+  .ik-rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ik-t { font-size: 12px; }
+  .ik-t.is-you { font-size: 8px; }
+  .ik-rh small { font-size: 10px; }
+  [data-iinkai] .gy-cmp table { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-t { transition: none; }
+  .ik-t.is-new, .ik-t.is-no, .ik-t.is-bump { animation: none; }
+}

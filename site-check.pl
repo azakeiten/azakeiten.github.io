@@ -39,7 +39,7 @@ for my $f (@html, @js) {
       my ($v, $w) = ($1, $2 eq 'experiments' ? $labs : $total);
       push @bad, "数：$f:$n「$v $2」→ 本当は $w" if $v != $w;
     }
-    while ($line =~ /仕組みをつくるコース（(\d+) つの(?:体験|実験)）/g) {
+    while ($line =~ /仕組みをつくるコース（(\d+) (?:つの|の)(?:体験|実験)）/g) {
       push @bad, "数：$f:$n 仕組みをつくるコース $1 → 本当は $cn" if $1 != $cn;
     }
   }
