@@ -50,7 +50,7 @@
 .qm[data-qmake] .qm-btns .is-share { background: #b5432f; border-color: #b5432f; color: #fff; box-shadow: 0 4px 0 #7a2418; }
 .qm[data-qmake] .qm-send { background: #2a2015; color: #fffaf0; }
 .qm[data-qmake] .qm-btns button:disabled, .qm[data-qmake] .qm-send.is-off { opacity: .35; cursor: default; box-shadow: none; pointer-events: none; }
-.qm[data-qmake] .qm-need { margin: 0; font-size: 12px; color: #8a7558; }
+.qm[data-qmake] .qm-need { margin: 0; font-size: 12px; color: #6e5c42; }
 /* 遊ぶ */
 .qm[data-qmake] .qm-play:empty { display: none; }
 .qm[data-qmake] .qm-q, .qm[data-qmake] .qm-res, .qm[data-qmake] .qm-link { display: grid; gap: 8px; padding: 14px; border-radius: 18px; background: #fff; border: 2px solid #2a2015; box-shadow: 0 8px 0 rgba(42, 32, 21, .15); animation: qm-in .3s ease both; }

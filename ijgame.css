@@ -10,7 +10,7 @@
 @keyframes ij-spin { to { transform: rotate(360deg); } }
 .ij-tm b { font-family: 'Shippori Mincho', serif; font-size: clamp(20px, 3vw, 28px); color: #ffd76a; }
 .ij-best { margin: 0 0 12px; font-size: 13px; color: #c3bce0; } .ij-best b { font-size: 18px; color: #ffd76a; }
-.ij-go { display: inline-flex; align-items: center; gap: 8px; padding: 13px 26px; border: 0; border-radius: 14px; background: #8f74e6; color: #fff !important; font-weight: 800; font-size: 16px; box-shadow: 0 5px 0 #5a43a8; transition: transform .15s, box-shadow .15s; }
+.ij-go { display: inline-flex; align-items: center; gap: 8px; padding: 13px 26px; border: 0; border-radius: 14px; background: #6a4fc9; color: #fff !important; font-weight: 800; font-size: 16px; box-shadow: 0 5px 0 #5a43a8; transition: transform .15s, box-shadow .15s; }
 .ij-go:hover { transform: translateY(-2px); } .ij-go:active { transform: translateY(4px); box-shadow: 0 1px 0 #5a43a8; }
 .ij-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-weight: 800; font-size: 13px; }
 .ij-t b { font-family: 'Shippori Mincho', serif; font-size: 26px; } .ij-sc { margin-left: auto; } .ij-sc b { font-size: 22px; color: #ffd76a; }

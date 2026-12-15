@@ -37,3 +37,6 @@ radial-gradient(1px 1px at 93% 73%, rgba(255, 255, 255, 0.4), transparent 60%);b
 .pv-card:nth-child(4) .pv-seal{background:#3b4a63}
 @media (min-width:761px) and (max-width:1100px){.pv-sum{grid-template-columns:repeat(2,1fr)}}
 .sec-list li:last-child:nth-child(odd){grid-column:1/-1}
+
+.ph-cat.is-know{background:#86652c}.ph-cat.is-challenge{background:#a33a27}.os-bubble{color:#3a2f1f !important}html:not([data-theme="dark"]) .hero .hero-today .ht-t b{color:#7a4f14}.ms-k,.my-h small{color:#86652c}[data-theme="dark"] .ms-k,[data-theme="dark"] .my-h small{color:#c9a464}[data-theme="dark"] .ms-go,[data-theme="dark"] .my-next-go,[data-theme="dark"] .ms-week .is-today small{color:#ef8a6f}[data-theme="dark"] .am-chips button[data-c="new"]:not([aria-pressed="true"]){color:#ef8a6f;border-color:#ef8a6f}.am-tchips button[aria-pressed="true"]{background:#7d5f2c;border-color:#7d5f2c}.gl-group .gl-head span{background:color-mix(in srgb,var(--gc) 78%,#000)}[data-theme="dark"] .gl-group .gl-head span{background:var(--gc);color:#14110c}
+.section-label .ph-cat.is-know{background:#86652c}.section-label .ph-cat.is-challenge{background:#a33a27}html:not([data-theme="dark"]) .ms-week li:not(.is-today) small{color:#6e6556}

@@ -69,7 +69,7 @@
 /* 図鑑 */
 .cn[data-coins] .ct-book { padding: 14px 16px; border-radius: 22px; background: #fffaf0; border: 2px solid #ecdcbc; }
 .cn[data-coins] .ct-bh { margin: 0 0 10px; display: flex; align-items: baseline; gap: 10px; font-family: "Shippori Mincho", serif; font-size: 18px; font-weight: 800; }
-.cn[data-coins] .ct-bh small { font-family: "DM Sans", sans-serif; font-size: 13px; color: #b8861a; }
+.cn[data-coins] .ct-bh small { font-family: "DM Sans", sans-serif; font-size: 13px; color: #8a6414; }
 .cn[data-coins] .ct-grid { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
 .cn[data-coins] .ct-grid li { display: grid; justify-items: center; gap: 2px; text-align: center; perspective: 400px; }
 .cn[data-coins] .ct-grid b { font-size: 11px; line-height: 1.35; } .cn[data-coins] .ct-grid small { font-size: 9.5px; color: #8a7558; }

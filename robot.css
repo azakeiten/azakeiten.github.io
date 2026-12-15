@@ -53,3 +53,5 @@
 @media (max-width: 900px) { .rb[data-robot] { grid-template-columns: minmax(0, 1fr); } .rb[data-robot] .rb-learn { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .rb[data-robot] .rb-stats { grid-template-columns: 1fr 1fr; } .rb[data-robot] .rb-years li { font-size: 10px; } }
 @media (prefers-reduced-motion: reduce) { .rb[data-robot] *, .rb-bread, .rb-swing { animation: none !important; transition: none !important; } }
+
+.rb[data-robot] .rb-years li.is-on,.rb-go{background:#2c6a90}

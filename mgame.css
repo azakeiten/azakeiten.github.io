@@ -60,3 +60,5 @@
 .mq-n { padding: 7px 8px; width: min(100%, 140px); }
 .mq-n span { width: 32px; height: 32px; font-size: 16px; }
 .mq-n b { font-size: 15px; }
+
+[data-theme="dark"] .mq-sub{color:#d9b46a}

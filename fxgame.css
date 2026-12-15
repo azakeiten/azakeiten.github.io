@@ -11,7 +11,7 @@
 @keyframes fxg-blink { 50% { opacity: .4; } }
 @keyframes fxg-tick { 0%, 100% { transform: none; } 50% { transform: translateY(-3px); color: #ff8f78; } }
 .fxg-best { margin: 0 0 12px; font-size: 13px; color: #b5c4d3; } .fxg-best b { font-size: 18px; color: #ffd76a; }
-.fxg-go { display: inline-flex; align-items: center; gap: 8px; padding: 13px 26px; border: 0; border-radius: 14px; background: #e0573f; color: #fff !important; font-weight: 800; font-size: 16px; box-shadow: 0 5px 0 #8f2a1a; transition: transform .15s, box-shadow .15s; }
+.fxg-go { display: inline-flex; align-items: center; gap: 8px; padding: 13px 26px; border: 0; border-radius: 14px; background: #c0412a; color: #fff !important; font-weight: 800; font-size: 16px; box-shadow: 0 5px 0 #8f2a1a; transition: transform .15s, box-shadow .15s; }
 .fxg-go:hover { transform: translateY(-2px); } .fxg-go:active { transform: translateY(4px); box-shadow: 0 1px 0 #8f2a1a; }
 .fxg-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-weight: 800; font-size: 13px; }
 .fxg-t b { font-family: 'Shippori Mincho', serif; font-size: 26px; } .fxg-sc { margin-left: auto; } .fxg-sc b { font-size: 22px; color: #ffd76a; }

@@ -293,6 +293,21 @@
   const end = document.createElement('div'); end.className = 'asb-end';
   let cur = -1, fromList = false;
   const cardOf = i => items[i];
+  /* 画面読み上げ：遊んでいる区画で「結果」「おわり」などの欄が出たり変わったりしたら、その文を読み上げる。
+     もともと読み上げの欄（aria-live）がある遊びは、その遊びにまかせる（二重に読まない） */
+  const live = document.createElement('p'); live.className = 'sr-only'; live.setAttribute('aria-live', 'polite'); document.body.appendChild(live);
+  const RES = /(^|\s)[a-z0-9]{1,4}-(res|result|end|msg|verdict|judge)(\s|$)/, said = new WeakMap();
+  let liveT = 0, liveSec = null;
+  const liveScan = () => {
+    if (!liveSec || liveSec.querySelector('[aria-live]:not(.sr-only), [role="status"], [role="alert"]')) return;
+    const els = [...liveSec.querySelectorAll('[class]')].filter(x => typeof x.className === 'string' && RES.test(x.className) && x.getClientRects().length && !x.closest('[aria-hidden="true"]'));
+    for (let k = els.length - 1; k >= 0; k--) {
+      const t = (els[k].innerText || '').replace(/\s+/g, ' ').trim().slice(0, 240);
+      if (t && said.get(els[k]) !== t) { said.set(els[k], t); live.textContent = ''; setTimeout(() => { live.textContent = t; }, 60); return; }
+    }
+  };
+  const liveMo = new MutationObserver(() => { clearTimeout(liveT); liveT = setTimeout(liveScan, 450); });
+  const liveWatch = s => { liveMo.disconnect(); liveSec = s; if (s) { s.querySelectorAll('[class]').forEach(x => { if (typeof x.className === 'string' && RES.test(x.className)) said.set(x, (x.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 240)); }); liveMo.observe(s, { childList: true, subtree: true, characterData: true }); } };
   const show = (i, how) => {
     if (cur === i) return;
     cur = i;
@@ -306,7 +321,7 @@
       <span class="asb-pn"><a href="#${ids[prev]}" title="${nm(prev)}"><i aria-hidden="true">‹</i>前</a><a href="#${ids[next]}" title="${nm(next)}">次<i aria-hidden="true">›</i></a></span>`;
     const pick = [1, 2, 3].map(k => (i + k) % items.length);
     end.innerHTML = kinHtml(ids[i]) + `<p class="asb-end-h">${T.endH}</p><ul>${pick.map(j => `<li data-cat="${items[j].dataset.cat}"><a href="#${ids[j]}"><span class="am-s"${tint(items[j])}>${sl(j)}</span><b>${nm(j)}</b><small>${(INFO[ids[j]] || [''])[0]}</small></a></li>`).join('')}</ul><button type="button" class="asb-back" data-asb="list"><i aria-hidden="true">←</i>${T.listBtn}へもどる</button>`;
-    s.before(bar); s.after(end);
+    s.before(bar); s.after(end); liveWatch(s);
     // 遊んでいるあいだは、見出しを出さず（上の帯に名前がある）、説明は 2 行にたたむ。「遊び方をくわしく」で開く
     const head = s.querySelector('.section-head'), lead = head && head.querySelector('.lead');
     if (lead && !head.querySelector('.asb-more')) { head.classList.add('asb-fold'); lead.insertAdjacentHTML('afterend', `<button type="button" class="asb-more" aria-expanded="false">${T.more}</button>`); }

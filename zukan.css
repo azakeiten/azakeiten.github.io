@@ -35,3 +35,5 @@
 [data-theme="dark"] .zk-fr { box-shadow: inset 0 0 0 1px rgba(230, 199, 127, .25); }
 @media (max-width: 560px) { .zk-n { flex-basis: 100%; margin-left: 2px; } .zk-fr, .zk-bk { min-height: 0; } }
 @media (prefers-reduced-motion: reduce) { .zk-in { transition: none; } }
+
+[data-theme="dark"] .zk-note{color:#b9a888}[data-theme="dark"] .zk-note a{color:#e9c88a}
