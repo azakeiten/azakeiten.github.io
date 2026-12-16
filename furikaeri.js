@@ -26,7 +26,7 @@
     const B = (window.AZAKEI_CALC_BADGES ? AZAKEI_CALC_BADGES() : window.AZAKEI_BADGES) || [];
     const got = B.filter(b => b[2]);
     // いちばん力を入れたこと（割合でくらべる）→ 1 年の称号
-    const sc = { play: play / 48, lab: lab / 49, word: (gl / 317 + mame / 24) / 2, quiz: Math.min(1, qb / 40) * .6 + Math.min(1, wStreak / 4) * .4 };
+    const sc = { play: play / 50, lab: lab / 55, word: (gl / 317 + mame / 24) / 2, quiz: Math.min(1, qb / 40) * .6 + Math.min(1, wStreak / 4) * .4 };
     const total = play + lab + gl + mame + got.length + (qb ? 1 : 0) + week;
     const TT = {
       play: ['遊びの探検家', '遊', 'あそび場を、いちばん歩きまわった 1 年でした。'],

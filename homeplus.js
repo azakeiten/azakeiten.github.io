@@ -108,7 +108,7 @@
     const course = ['azakei_sukima', 'azakei_sekkei', 'azakei_kasa', 'azakei_village'].filter(k => { try { return localStorage.getItem(k) !== null; } catch (e) { return false; } }).length;
     if (triedN || sn) {
       const tile = (n, of, t, href) => `<li><a href="${href}"><b>${n}<small>/ ${of}</small></b><span>${t}</span><i style="--v:${Math.min(1, n / of)}" aria-hidden="true"></i></a></li>`;
-      me.innerHTML = `<p class="fin-me-h">あなたの仕組みづくり</p><ul>${tile(Math.min(105, triedN), 105, 'ためした遊びと実験', 'mypage.html#trophy')}${tile(Math.min(41, sn), 41, '見つけたすき間', 'mypage.html#sukimanote')}${tile(course, 4, '仕組みづくりの 4 ステップ', '#rule')}</ul><p class="fin-me-next">すき間を見つけたら、次はあなたのしかけを。<a href="azakei.html#ideabox">しかけのアイデア箱へ<span aria-hidden="true">→</span></a></p>`;
+      me.innerHTML = `<p class="fin-me-h">あなたの仕組みづくり</p><ul>${tile(Math.min(105, triedN), 105, 'ためした遊びと実験', 'mypage.html#trophy')}${tile(Math.min(57, sn), 57, '見つけたすき間', 'mypage.html#sukimanote')}${tile(course, 4, '仕組みづくりの 4 ステップ', '#rule')}</ul><p class="fin-me-next">すき間を見つけたら、次はあなたのしかけを。<a href="azakei.html#ideabox">しかけのアイデア箱へ<span aria-hidden="true">→</span></a></p>`;
       me.hidden = false;
     }
   }

@@ -69,3 +69,9 @@
 .sk-ownbp.is-sample .sk-bh span:first-child::after { content: "（見本）"; }
 .sk-carev { display: block; font-weight: 500; color: #f2c46b; }
 @media (max-width: 860px) { .sk-own { grid-template-columns: minmax(0, 1fr); } }
+
+/* すき間ノートに記録した知らせ（sekkei.js） */
+.sk-sn { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 10px 14px; border-radius: 12px; background: #fbf1dc; border: 1.5px dashed #c79a3a; font-size: 13px; line-height: 1.7; color: #4d3708; }
+.sk-sn span { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: #8a4a1c; color: #fff; font-family: 'Shippori Mincho', serif; font-weight: 800; font-size: 13px; }
+.sk-sn b { color: #8a4a1c; }
+.sk-sn a { margin-left: auto; font-weight: 800; color: #8a4a1c; min-height: 32px; display: inline-flex; align-items: center; }

@@ -52,6 +52,23 @@
       ['ii-boston', '正直者が損をする', '第一希望から順に決めると、人気の委員会を正直に書いた人が、2 回目にはどこも埋まっていて損をする。みんなが作戦を考え、本当の希望が見えなくなる。', 'hide'],
       ['ii-hayai', '早い者勝ちの競争', '正直に書いても損はしないが、早く出す競争になる。先に入れるはずの人が入れないこともある。', 'weak'],
       ['ii-envy', '正当な不満', '入りたかった委員会に、自分より後の順番の人が入っている。決め方しだいで、こういう不満が残る。', 'weakfx']] },
+    { s: '設', nm: '仕組みの設計室', href: 'azakei.html#sekkei', how: '困りごととしかけを選んで、設計図を描いてみよう', list: [
+      ['sd-gomi-gohobi', 'ゴミ・ごほうび', 'ゴミをわざと出して、袋をふやす人が出るかも。ごほうびには、ねらいとちがう近道ができやすい。', 'cheat'],
+      ['sd-gomi-bassoku', 'ゴミ・ばっそく', '見つからないように、ほかの場所へ捨てる人がふえるかも。見張りの手間もかかる。', 'cost'],
+      ['sd-gomi-mieru', 'ゴミ・見える化', '数字が多いクラスを責める空気になりやすい。くらべ方の工夫がいる。', 'weakfx'],
+      ['sd-gomi-kantan', 'ゴミ・手間を減らす', '箱がふえると、回収する係の手間もふえる。だれが集めるかまで決めておく。', 'cost'],
+      ['sd-hon-gohobi', '図書室の本・ごほうび', '読まずに借りて返すだけの人が出るかも。スタンプの数え方に気をつける。', 'form'],
+      ['sd-hon-bassoku', '図書室の本・ばっそく', '罰が「遅れてもいい値段」に見えると、かえって遅れる人がふえることもある。', 'cheat'],
+      ['sd-hon-mieru', '図書室の本・見える化', 'お知らせが多すぎると、だれも見なくなる。', 'weakfx'],
+      ['sd-hon-kantan', '図書室の本・手間を減らす', 'ポストの本を回収して記録する手間が、図書委員にかかる。', 'cost'],
+      ['sd-souji-gohobi', '掃除当番・ごほうび', '急いで雑になるかも。「きれいか」を確かめる人と基準が必要。', 'form'],
+      ['sd-souji-bassoku', '掃除当番・ばっそく', 'だれがさぼったかを決める人が必要で、もめごとのもとになりやすい。', 'cost'],
+      ['sd-souji-mieru', '掃除当番・見える化', 'シールだけ貼って、掃除しない人が出るかも。', 'form'],
+      ['sd-souji-kantan', '掃除当番・手間を減らす', 'だれの担当でもない場所が生まれやすい。', 'weakfx'],
+      ['sd-kobai-gohobi', '購買のパン・ごほうび', '予約したのに来ない人の分が、売れ残るかも。', 'weakfx'],
+      ['sd-kobai-bassoku', '購買のパン・ばっそく', '友だちに頼んで、2 個目を買う人が出るかも。', 'cheat'],
+      ['sd-kobai-mieru', '購買のパン・見える化', '残りが少ないと、みんながいっせいに走り出す。', 'weakfx'],
+      ['sd-kobai-kantan', '購買のパン・手間を減らす', '売る人とお金の管理が 2 倍になる。', 'cost']] },
     { s: '隙', nm: 'そのルール、すき間はどこ？', href: 'quiz.html#sukima', how: 'あそび場で、貼り紙のすき間を当ててみよう', list: [
       ['sk-0', '宿題を出したらスタンプ', '答えを写して出すだけの人がふえる。数えるものが目標になると、ねらいからずれる。', 'form'],
       ['sk-1', 'ゴミ 1 袋で 10 円', '家のゴミを袋に入れて持ってくる人が出る。お金は「袋の数」で、町のきれいさとは関係がない。', 'form'],
@@ -94,12 +111,12 @@
     <div class="sn-book">
       ${LABS.map(l => { const k = l.list.filter(x => got.includes(x[0])).length; return `<details class="sn-lab"${k ? ' open' : ''}>
         <summary class="sn-lh"><span aria-hidden="true">${l.s}</span><b>${l.nm}</b><small>${k} / ${l.list.length}</small></summary>
-        <ul class="sn-list">${l.list.map(x => card(x, l)).join('')}</ul><a class="sn-try" href="${l.href}">${l.href.startsWith('quiz') ? 'あそび場' : '経済ラボ'}でためす</a></details>`; }).join('')}
+        <ul class="sn-list">${l.list.map(x => card(x, l)).join('')}</ul><a class="sn-try" href="${l.href}">${l.href.startsWith('quiz') ? 'あそび場でためす' : l.href.startsWith('azakei') ? '設計室で描く' : '経済ラボでためす'}</a></details>`; }).join('')}
     </div>
     <div class="sn-sum">
       <p class="sn-sh">すき間を、種類で数える</p>
       ${n ? `<ul class="sn-bars">${tags.map(t => `<li><span>${TAG[t.k][0]}<small>${TAG[t.k][1]}</small></span><i class="is-${t.k}" style="width:${(t.c / max * 100).toFixed(1)}%"></i><b>${t.c}<small> / ${t.t}</small></b></li>`).join('')}</ul>
-      <p class="sn-next">自分で仕組みをつくるときは、この 5 つの種類を「点検表」にしてみよう。<a href="glossary.html#sekkei-sheet">仕組みの設計シート</a>の「すき間さがし」の欄や、<a href="azakei.html#ideabox">アイデア箱</a>で使えます。</p>`
+      <p class="sn-next">自分で仕組みをつくるときは、この 6 つの種類を「点検表」にしてみよう。<a href="glossary.html#sekkei-sheet">仕組みの設計シート</a>の「すき間さがし」の欄や、<a href="azakei.html#ideabox">アイデア箱</a>で使えます。</p>`
       : '<p class="sn-next">まだ 1 つも見つけていません。まずは<a href="sim.html#kasa">「貸し傘、なぜ消える？」</a>で、しかけを 1 つ選んでみよう。</p>'}
       ${n === N ? '<p class="sn-all">すき間を全部見つけました。ここまで見つけられたら、もう立派な「仕組みの点検係」です。</p>' : ''}
     </div>

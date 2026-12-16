@@ -71,6 +71,10 @@
     if (!st.p || !st.l.length) { el.innerHTML = `<p class="sk-empty">${st.p ? 'つぎに、しかけを選んでください。' : '困りごとと、しかけを選ぶと、ここに設計図が描かれます。'}</p>`; return; }
     st.l.forEach(l => { const id = st.p + '-' + l; if (!seen.includes(id)) seen.push(id); });
     try { localStorage.setItem(KEY + '_s', JSON.stringify(seen)); localStorage.setItem(KEY, String(seen.length)); } catch (e) {}
+    /* 「気をつけること」を、マイページのすき間ノート（azakei_sukima_note）に記録。新しく記録したときだけ、設計図の下に知らせる */
+    let note = []; try { note = JSON.parse(localStorage.getItem('azakei_sukima_note') || '[]'); } catch (e) {}
+    const fresh = st.l.map(l => 'sd-' + st.p + '-' + l).filter(id => !note.includes(id));
+    if (fresh.length) { note = note.concat(fresh); try { localStorage.setItem('azakei_sukima_note', JSON.stringify(note)); } catch (e) { note = []; } }
     const no = String(Object.keys(P).indexOf(st.p) * 4 + Object.keys(L).indexOf(st.l[0]) + 1).padStart(2, '0');
     const rows = st.l.map(l => { const [idea, n, care] = D[st.p][l]; return `<li><p class="sk-lv"><span aria-hidden="true">${L[l].seal}</span>${L[l].name}</p><p class="sk-idea">${idea}</p><p class="sk-eff"><span>効き目のめやす</span><b aria-label="3 段階の ${n}">${star(n)}</b></p><p class="sk-care"><span>気をつけること</span>${care}</p></li>`; }).join('');
     const words = [P[st.p].word, ...st.l.map(l => L[l].word)].filter((w, i, a) => a.findIndex(x => x[0] === w[0]) === i);
@@ -80,6 +84,7 @@
         <p class="sk-prob"><small>困りごと</small>${P[st.p].name}</p>
         <ol class="sk-rows">${rows}</ol>
         ${two}
+        ${fresh.length && note.length ? `<p class="sk-sn"><span aria-hidden="true">隙</span><b>すき間ノートに記録</b>「気をつけること」${fresh.length} つ（ノートは全部で ${note.length} 個に）<a href="mypage.html#sukimanote">ノートを見る</a></p>` : ''}
         <p class="sk-words">関係する経済のことば：${words.map(w => `<a href="glossary.html#${w[0]}">${w[1]}</a>`).join('・')}</p>
         <div class="sk-acts"><button type="button" data-copy>この設計図をコピー</button><span data-k="done" aria-live="polite"></span></div>
       </div>`;
