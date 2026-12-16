@@ -81,6 +81,7 @@
 .kw-cmp table td { font-variant-numeric: tabular-nums; }
 .kw-fact { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: #f6ecdc; font-size: 13px; line-height: 1.85; color: var(--kw-ink); }
 .kw-fact p { margin: 0; }
+.kw-fact p + p { margin-top: 8px; }
 .kw-fact b { display: block; color: #8a4a1c; }
 @media (max-width: 560px) { .kw-read, .kw-score { grid-template-columns: 1fr; } .kw-range { grid-template-columns: 1fr; gap: 2px; } }
 @media (prefers-reduced-motion: reduce) { .kw *, .kw *::before { animation: none !important; transition: none !important; } }
