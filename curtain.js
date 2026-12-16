@@ -13,11 +13,14 @@
   c.setAttribute('aria-hidden', 'true');
   c.innerHTML = '<span class="curtain-inner">AZAKEI<span class="curtain-seal">麻経</span></span>';
   document.body.appendChild(c);
-  var arrived = false;
-  try { arrived = !!sessionStorage.getItem('azakei-curtain'); sessionStorage.removeItem('azakei-curtain'); } catch (e) {}
+  var arrived = false, seal = '';
+  try { arrived = sessionStorage.getItem('azakei-curtain') || ''; sessionStorage.removeItem('azakei-curtain'); } catch (e) {}
+  /* 前のページで押したカードの印（1 文字）があれば、その印から幕を上げる */
+  if (/^[\u3040-\u30ff\u3400-\u9fff]$/.test(arrived)) { seal = arrived; c.classList.add('is-seal'); c.firstChild.dataset.def = c.firstChild.innerHTML; c.firstChild.innerHTML = '<span class="curtain-big">' + seal + '</span>'; }
+  arrived = !!arrived;
   if (arrived && !document.getElementById('loader') && !reduce) {
     document.body.classList.add('has-curtain');
     c.classList.add('is-out');
   }
-  document.documentElement.classList.remove('curtain-pending');
+  document.documentElement.classList.remove('curtain-pending', 'cseal');
 })();

@@ -29,7 +29,7 @@ try {
     document.body.classList.add('has-curtain');
     curtain.classList.add('is-out');
   }
-  document.documentElement.classList.remove('curtain-pending');
+  document.documentElement.classList.remove('curtain-pending', 'cseal');
 
   /* ---- ヒーローのワードマークを1文字ずつに分割 ---- */
   const wm = document.querySelector('.hero-wordmark');
@@ -299,10 +299,16 @@ try {
       return;
     }
     e.preventDefault();
+    // 押したカードに印（「番」「切」など 1 文字）があれば、幕の真ん中にその印を出す。次のページも同じ印から幕が上がる
+    const sealEl = [...a.querySelectorAll('[aria-hidden="true"]')].find(x => /^[\u3040-\u30ff\u3400-\u9fff]$/.test(x.textContent.trim()));
+    const seal = sealEl ? sealEl.textContent.trim() : '';
+    const inner = curtain.querySelector('.curtain-inner');
+    if (inner) { if (!inner.dataset.def) inner.dataset.def = inner.innerHTML; inner.innerHTML = seal ? `<span class="curtain-big">${seal}</span>` : inner.dataset.def; }
+    curtain.classList.toggle('is-seal', !!seal);
     curtain.classList.remove('is-out');
     void curtain.offsetWidth;
     curtain.classList.add('is-in');
-    try { sessionStorage.setItem('azakei-curtain', '1'); } catch (err) {}
+    try { sessionStorage.setItem('azakei-curtain', seal || '1'); } catch (err) {}
     setTimeout(() => { location.href = a.href; }, 220); // v31：幕は短く
   });
   // 「戻る」で戻ってきたとき（ページが保存されていた場合）は幕を開ける
@@ -526,7 +532,7 @@ try {
 
   /* ---- ③ ページ移動の幕に「麻経」の印 ---- */
   const curtain = document.querySelector('.curtain');
-  if (curtain && !curtain.querySelector('.curtain-seal')) curtain.innerHTML = '<span class="curtain-inner">AZAKEI<span class="curtain-seal">麻経</span></span>';
+  if (curtain && !curtain.querySelector('.curtain-seal, .curtain-big')) curtain.innerHTML = '<span class="curtain-inner">AZAKEI<span class="curtain-seal">麻経</span></span>';
 
   /* ---- ⑥ 来場者のグラフ ---- */
   const vz = document.querySelector('[data-visitors]');
@@ -1034,7 +1040,14 @@ try {
     if (np) items.push(`<a href="#newplay">前に来たときから、新しく遊べるものが <b>${np}</b> こふえています</a>`);
     // トロフィー棚：ためした遊びの数（あそび場と経済ラボ）
     const tried = new Set([].concat(get('azakei_play_tried', []) || [], get('azakei_lab_tried', []) || []).map(String)).size;
-    if (tried) items.push(`<a href="mypage.html#trophy">トロフィー棚：ためした遊び <b>${Math.min(95, tried)}</b> / 95</a>`);
+    if (tried) items.push(`<a href="mypage.html#trophy">トロフィー棚：105の遊びと実験のうち <b>${Math.min(105, tried)}</b> をためしました</a>`);
+    // すき間ノート：実験で見つけた仕組みのすき間の数
+    const sn = (get('azakei_sukima_note', []) || []).length;
+    if (sn) items.push(`<a href="mypage.html#sukimanote">すき間ノート：見つけたすき間 <b>${sn}</b> 個</a>`);
+    // まだためしていない、いちばん新しい遊び
+    const triedSet = new Set([].concat(get('azakei_play_tried', []) || [], get('azakei_lab_tried', []) || []).map(String));
+    const fresh1 = (window.AZAKEI && AZAKEI.newPlay || []).filter(n => /#/.test(n.href) && !triedSet.has('#' + n.href.split('#')[1])).sort((x, y) => (y.date > x.date) - (y.date < x.date))[0];
+    if (fresh1) items.push(`<a href="${fresh1.href}">まだの新作：<b>${String(fresh1.title).replace(/[<>&"]/g, '')}</b></a>`);
     // 12 月と 1 月は、マイページの「2026 年、あなたと麻経。」（ふりかえり）へ
     if (tried && (jst.getUTCMonth() === 11 || jst.getUTCMonth() === 0)) items.push(`<a href="mypage.html#furikaeri">あなたの 1 年の<b>ふりかえり</b>が、できています</a>`);
     if (window.AZAKEI_BADGES) items.push(`<a href="mypage.html">わたしの記録：バッジ <b>${AZAKEI_BADGES.filter(b => b[2]).length}</b> / ${AZAKEI_BADGES.length}</a>`);
@@ -1405,7 +1418,7 @@ try {
 /* 「1 分でわかる麻経」スライド：[data-deck] を押したとき・#deck で来たときだけ deck.js を読みこむ */
 (function() {
   let loading = null;
-  const V = '20261216e';
+  const V = '20261216f';
   const css = () => new Promise(ok => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'deck.css?v=' + V; l.onload = l.onerror = ok; document.head.appendChild(l); });
   const js = () => new Promise((ok, ng) => { const s = document.createElement('script'); s.src = 'deck.js?v=' + V; s.onload = ok; s.onerror = ng; document.body.appendChild(s); });
   const load = () => loading || (loading = Promise.all([css(), js()]).catch(e => { loading = null; throw e; }));
@@ -1431,7 +1444,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-tour]'); if (!b) return;
   e.preventDefault();
   if (window.AZAKEI_TOUR) { window.AZAKEI_TOUR.start(); return; }
-  const s = document.createElement('script'); s.src = 'tour.js?v=20261216e'; s.onload = () => window.AZAKEI_TOUR && window.AZAKEI_TOUR.start(); document.body.appendChild(s);
+  const s = document.createElement('script'); s.src = 'tour.js?v=20261216f'; s.onload = () => window.AZAKEI_TOUR && window.AZAKEI_TOUR.start(); document.body.appendChild(s);
 });
 
 /* [data-until="YYYY-MM-DD"]：その日まで「あと ○ 日」を出す（過ぎたら出さない） */

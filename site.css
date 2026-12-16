@@ -9902,3 +9902,14 @@ html.fk-lock, html.fk-lock body { overflow: hidden; }
 @media print { .rpc { color: #000; background: none; box-shadow: none; border: 1px solid #999; } .rpc::after { display: none; } .rpc-year { color: #b5432f; -webkit-text-fill-color: #b5432f; background: none; } .rpc-k, .rpc-asof, .rpc-kpi li > span, .rpc-kpi b small { color: #444; } .rpc-kpi b { color: #000; } .rpc-kpi li { background: none; border-color: #ccc; } .rp-chipbar span, .rp-days span { transform: none !important; } }
 @media (prefers-reduced-motion: reduce) { .rp-chipbar span { transform: none; transition: none; } }
 .rp-figs.is-two { grid-template-columns: repeat(2, 1fr); }
+
+/* ---- ページ移動の幕に、押したカードの印（site.js・curtain.js・各ページの最初のスクリプト v472） ----
+   印のあるカード（「番」「切」など）を押すと、幕の真ん中にその印。次のページも同じ印から幕が上がる */
+.curtain.is-seal { padding-left: 0; letter-spacing: 0; }
+.curtain-big { display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; font-family: 'Shippori Mincho', serif; font-weight: 800; font-size: clamp(64px, 9vw, 112px); line-height: 1; letter-spacing: 0; color: #fff6e2; border-radius: .14em;
+  background: linear-gradient(160deg, #c8a96e, #7d6131); box-shadow: 0 0 0 1px rgba(255, 240, 205, .5) inset, 0 20px 60px rgba(0, 0, 0, .45); }
+.curtain.is-in .curtain-big { animation: cb-press .36s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes cb-press { from { opacity: 0; transform: scale(1.6) rotate(-8deg); } }
+html.curtain-pending.cseal::after { content: var(--cseal); font-family: 'Shippori Mincho', serif; font-weight: 800; font-size: clamp(64px, 9vw, 112px); letter-spacing: 0; padding-left: 0; color: #fff6e2;
+  background: linear-gradient(160deg, #c8a96e, #7d6131) center / 1.5em 1.5em no-repeat, #121519; }
+@media (prefers-reduced-motion: reduce) { .curtain.is-in .curtain-big { animation: none; } }
