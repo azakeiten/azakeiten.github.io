@@ -96,6 +96,7 @@
     stage.querySelectorAll('.hm-opt').forEach(b => { b.disabled = true; b.classList.toggle('is-real', b.dataset.ok === '1'); });
     btn.classList.add(ok ? 'is-hit' : 'is-miss');
     st.got[st.i] = ok; if (ok) st.ok++;
+    if (window.AZAKEI_NOTE) window.AZAKEI_NOTE('hm-' + q[0]);
     line();
     const a = K('ans'); a.hidden = false;
     a.innerHTML = `<p class="hm-stamp${ok ? '' : ' is-no'}" aria-hidden="true">${ok ? '本物' : '惜しい'}</p>

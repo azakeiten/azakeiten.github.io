@@ -20,7 +20,6 @@ html[data-theme="dark"] .sn-eye { color: #ef8a6f; }
 .sn-lab { display: grid; gap: 10px; }
 .sn-lh { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; }
 .sn-lh span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; background: #3a2a1c; color: #f3e3bd; font-family: 'Shippori Mincho', serif; flex: none; }
-.sn-lh a { color: var(--sn-ink); text-decoration: underline; text-decoration-color: #d2b98f; text-underline-offset: 4px; padding-block: 6px; }
 .sn-lh small { margin-left: auto; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--sn-sub); }
 .sn-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
 .sn-c { position: relative; display: grid; align-content: start; gap: 6px; padding: 12px 14px; border-radius: 12px; border: 1.5px dashed #cdbb98; background: rgba(255, 250, 240, .7); font-size: 13px; line-height: 1.7; color: var(--sn-sub); }
@@ -49,3 +48,16 @@ html[data-theme="dark"] .sn-eye { color: #ef8a6f; }
 .sn-next a { color: #8a3a22; font-weight: 700; padding-block: 5px; }
 .sn-all { margin: 0; padding: 10px 14px; border-radius: 12px; background: #e4f1e8; color: #1f4a31; font-weight: 800; }
 @media (prefers-reduced-motion: reduce) { .sn *, .sn *::before { animation: none !important; transition: none !important; } }
+/* 実験ごとに折りたたむ */
+.sn-book { gap: 10px; }
+.sn-lab { gap: 0; padding: 4px 0; }
+.sn-lab[open] { padding-bottom: 14px; }
+summary.sn-lh { list-style: none; cursor: pointer; min-height: 44px; padding: 6px 4px; border-radius: 10px; }
+summary.sn-lh::-webkit-details-marker { display: none; }
+summary.sn-lh:hover { background: rgba(181, 67, 47, .06); }
+summary.sn-lh b { font-size: 15px; color: var(--sn-ink); line-height: 1.4; }
+summary.sn-lh::after { content: ''; flex: none; width: 9px; height: 9px; margin-left: 6px; border: solid #8a7a62; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-3px); transition: transform .25s; }
+.sn-lab[open] > summary.sn-lh::after { transform: rotate(225deg) translate(-2px, -1px); }
+.sn-lab[open] .sn-list { margin-top: 8px; }
+.sn-try { display: inline-block; margin-top: 10px; padding: 6px 2px; font-size: 13px; font-weight: 800; color: #8a3a22; }
+.is-form { background: #2f6f6a; }

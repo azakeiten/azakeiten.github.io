@@ -89,6 +89,7 @@
     if (st.done) return; st.done = true;
     const q = Q[st.i], ok = o === 0;
     st.res[st.i] = ok; if (ok) st.ok++;
+    if (ok && window.AZAKEI_NOTE) window.AZAKEI_NOTE('sk-' + st.i);
     box.querySelectorAll('.sk2-ch button').forEach(b => { b.disabled = true; const v = +b.dataset.o; b.classList.toggle('is-right', v === 0); b.classList.toggle('is-wrong', v === o && !ok); });
     box.querySelector('[data-k="paper"]').classList.add('is-cracked');
     box.querySelector('[data-k="ex"]').innerHTML = `<p class="sk2-v ${ok ? 'is-ok' : 'is-ng'}">${ok ? '見つけた！' : 'おしい。いちばん起こりそうなのは、緑のすき間'}</p>

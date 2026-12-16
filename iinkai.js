@@ -205,6 +205,7 @@
       window.AZAKEI_TALK && window.AZAKEI_TALK(end, 'iinkai', 3, 3);
     }
   }
+  let sayN = 0;
   function say() {
     const h = result(st.m, 0), s = result(st.m, 1), t = [];
     t.push(`あなたは、正直に書くと${C[h.got[0]].name}（${rankTxt(h.you)}）、作戦で書くと${C[s.got[0]].name}（${rankTxt(s.you)}）。`);
@@ -214,6 +215,7 @@
     if (st.m === 'boston') t.push('みんなが正直に書けば、第一希望に入れる人はいちばん多くなる。でも、正直に書くと損をするとわかれば、みんなは正直に書かなくなる。');
     if (st.m === 'da') t.push('仮に入っても、順番が上の人が来たら席をゆずる。だから、正直に書いて損をすることはない。だれも「あの人より先のはずなのに」という不満を持たない。');
     if (st.m === 'hayai') t.push('正直に書いて損はしないけれど、早く出すための競争になる。先に入れるはずの人が、入れないこともある。');
+    if (window.AZAKEI_NOTE && sayN++) { if (st.m === 'boston' && s.you < h.you) window.AZAKEI_NOTE('ii-boston'); if (st.m === 'hayai') window.AZAKEI_NOTE('ii-hayai'); if (cur.envy.length) window.AZAKEI_NOTE('ii-envy'); }
     if (cur.envy.length) t.push(`正当な不満があるのは、${list(cur.envy)}。入りたかった委員会に、自分より後の順番の人が入っている。`);
     return t.join(' ');
   }
