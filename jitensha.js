@@ -163,7 +163,7 @@
       const end = document.createElement('p'); end.className = 'kb-end';
       end.textContent = '3 つの目標を、ぜんぶ見つけました。自転車が坂の下にたまるのは、だれかのせいではなく、みんなのふつうの選び方の結果です。そういう困りごとには、人の選び方を少し動かすしかけと、足りないぶんを直接おぎなうしかけを組み合わせるのが効きます。';
       box.querySelector('.kb-out').appendChild(end);
-      window.AZAKEI_TALK && window.AZAKEI_TALK(end, 'jitensha', 3, 3);
+      window.AZAKEI_TALK && window.AZAKEI_TALK(end, 'jitensha', 'top');
     }
   }
   box.addEventListener('click', e => {

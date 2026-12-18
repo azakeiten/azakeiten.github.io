@@ -202,7 +202,7 @@
       const end = document.createElement('p'); end.className = 'kb-end';
       end.textContent = '3 つの目標を、ぜんぶ見つけました。正直に書くと損をする決め方では、みんなが作戦を考え、本当に入りたい所を書けなくなります。受け入れ保留は、正直に書くのがいちばん、という仕組み。決め方を変えるだけで、人の書き方まで変わります。';
       box.querySelector('.kb-out').appendChild(end);
-      window.AZAKEI_TALK && window.AZAKEI_TALK(end, 'iinkai', 3, 3);
+      window.AZAKEI_TALK && window.AZAKEI_TALK(end, 'iinkai', 'top');
     }
   }
   let sayN = 0;

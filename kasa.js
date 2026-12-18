@@ -157,7 +157,7 @@
       const end = document.createElement('p'); end.className = 'kb-end';
       end.textContent = '3 つの目標を、ぜんぶ見つけました。いちばん強いしかけが、いちばんよい仕組みとはかぎりません。すき間が小さく、係が続けられるしかけを選ぶのが、仕組みづくりのコツです。';
       box.querySelector('.kb-out').appendChild(end);
-      window.AZAKEI_TALK && window.AZAKEI_TALK(end, 'kasa', 3, 3);
+      window.AZAKEI_TALK && window.AZAKEI_TALK(end, 'kasa', 'top');
     }
   }
   box.addEventListener('click', e => {

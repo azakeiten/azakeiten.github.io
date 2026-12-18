@@ -119,7 +119,7 @@
       const end = document.createElement('p'); end.className = 'kb-end';
       end.textContent = '3 つの目標を、ぜんぶ見つけました。1 つのルールでぜんぶかなうものはあったかな。どれを大事にするかで、いい売り方は変わります。';
       box.querySelector('.kb-out').appendChild(end);
-      window.AZAKEI_TALK && window.AZAKEI_TALK(end, 'kobai', 3, 3);
+      window.AZAKEI_TALK && window.AZAKEI_TALK(end, 'kobai', 'top');
     }
   }
   box.addEventListener('click', e => {

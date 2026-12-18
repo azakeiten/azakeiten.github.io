@@ -160,7 +160,7 @@
       const end = document.createElement('p'); end.className = 'kb-end';
       end.textContent = '3 つの目標を、ぜんぶ見つけました。1 つのやり方で 3 つともかなう設定はあったかな。2 つのルールを組み合わせると、それぞれの弱いところを、もう片方がおぎなえることがあります。';
       box.querySelector('.kb-out').appendChild(end);
-      window.AZAKEI_TALK && window.AZAKEI_TALK(end, 'gyoretsu', 3, 3);
+      window.AZAKEI_TALK && window.AZAKEI_TALK(end, 'gyoretsu', 'top');
     }
   }
   box.addEventListener('click', e => {

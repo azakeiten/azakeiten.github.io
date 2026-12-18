@@ -214,7 +214,7 @@
     res.hidden = false;
     const NOTE = { '自作自演の★': 'hy-fake', '名前を変えて出直す': 'hy-reset', '書かれなかった低い★': 'hy-held', '保証のただ乗り': 'hy-guard', '新しいお店が売れない': 'hy-new' };
     if (window.AZAKEI_NOTE) finds(r).forEach(([h]) => NOTE[h] && window.AZAKEI_NOTE(NOTE[h]));
-    if (done.length === MIS.length && got.length) window.AZAKEI_TALK && window.AZAKEI_TALK(res, 'hyouka', 3, 3);
+    if (done.length === MIS.length && got.length) window.AZAKEI_TALK && window.AZAKEI_TALK(res, 'hyouka', 'top');
   }
 
   box.addEventListener('click', e => {

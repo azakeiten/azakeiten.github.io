@@ -96,7 +96,7 @@
     done = [...done, ...got];
     try { localStorage.setItem(KEY + '_m', JSON.stringify(done)); localStorage.setItem(KEY, String(done.length)); } catch (e) {}
     misDraw();
-    if (done.length === MIS.length) setTimeout(() => window.AZAKEI_TALK && window.AZAKEI_TALK($('.kw-cmp:not([hidden])') || $('[data-k="out2"]'), 'kiriwake', 3, 3), 400);
+    if (done.length === MIS.length) setTimeout(() => window.AZAKEI_TALK && window.AZAKEI_TALK($('.kw-cmp:not([hidden])') || $('[data-k="out2"]'), 'kiriwake', 'top'), 400);
     return `<p class="kw-got">目標を達成：${got.map(k => MIS.find(m => m[0] === k)[1]).join('／')}</p>`;
   };
   misDraw();
