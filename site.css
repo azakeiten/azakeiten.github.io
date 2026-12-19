@@ -9924,3 +9924,9 @@ html.fk-lock, html.fk-lock body { overflow: hidden; }
 html.curtain-pending.cseal::after { content: var(--cseal); font-family: 'Shippori Mincho', serif; font-weight: 800; font-size: clamp(64px, 9vw, 112px); letter-spacing: 0; padding-left: 0; color: #fff6e2;
   background: linear-gradient(160deg, #c8a96e, #7d6131) center / 1.5em 1.5em no-repeat, #121519; }
 @media (prefers-reduced-motion: reduce) { .curtain.is-in .curtain-big { animation: none; } }
+
+/* スマホで絵の中の文字を読みやすく（朝ごはんの世界旅行・せりの会場）。文字どうしが重ならない大きさを測って決めた */
+@media (max-width: 560px) {
+  .as-map .as-c text { font-size: 14px; } .as-map .as-jp text { font-size: 15.5px; }
+  .sr-hall text.sr-board-l, .sr-hall text.sr-name, .sr-hall .sr-say text { font-size: 15px; } .sr-hall text.sr-num { font-size: 17px; }
+}
