@@ -36,8 +36,13 @@
   const keep = () => { try { localStorage.setItem(SAVE, JSON.stringify(saved.slice(0, MAX))); } catch (e) {} };
 
   let api = null, ready = false, busy = false, list = [], filter = '', more = false, mark = null, kind = 'tok';
+  /* つくる道のメモ（すき間ノート → 部品箱から来たとき）。このタブの中だけで、送らない */
+  let make = null; try { make = JSON.parse(sessionStorage.getItem('azakei_make') || 'null'); } catch (e) {}
+  if (make && make.part && KD[make.part.kind]) kind = make.part.kind;
+  const memoHtml = () => make && (make.gap || make.part) ? `<div class="mk-memo is-ib" data-k="memo"><ol class="mk-steps" aria-label="仕組みをつくる道"><li class="is-done"><span>1</span>すき間を見つける</li><li class="is-done"><span>2</span>部品を選ぶ</li><li class="is-now" aria-current="step"><span>3</span>案を書く</li></ol><p class="mk-h">設計メモ<small>このタブの中だけ。送られません</small></p>${make.gap ? `<p class="mk-gap"><b>直したいすき間</b>「${esc(make.gap.nm)}」${esc(make.gap.text)}<small>（${esc(make.gap.lab)}）</small></p>` : ''}${make.part ? `<p class="mk-part"><b>使う部品</b><i aria-hidden="true">${esc(make.part.s)}</i>${esc(make.part.nm)}</p>` : ''}<p class="mk-hint">この 2 つをヒントに、身のまわりの困りごとと、しかけを書いてみよう。<button type="button" class="mk-x" data-a="unmake">メモを消す</button></p></div>` : '';
 
   box.innerHTML = `
+    ${memoHtml()}
     <div class="ib-desk">
       <form class="ib-form" novalidate>
         <p class="ib-form-h"><span aria-hidden="true">投</span>しかけの案を書く</p>
@@ -105,6 +110,19 @@
     K('boxn').textContent = n ? `あなたの案 ${n} 枚` : '';
   };
   form.addEventListener('input', paintForm);
+  /* 部品箱で部品を選んだら、メモをその場で書きかえる */
+  const IDEA_PH = form.idea.placeholder;
+  const applyMake = () => {
+    try { make = JSON.parse(sessionStorage.getItem('azakei_make') || 'null'); } catch (e) { make = null; }
+    const old = box.querySelector('[data-k="memo"]'); if (old) old.remove();
+    const html = memoHtml(); if (html) box.querySelector('.ib-desk').insertAdjacentHTML('beforebegin', html);
+    if (make && make.part && KD[make.part.kind]) kind = make.part.kind;
+    form.idea.placeholder = make && make.part ? '例：「' + make.part.nm + '」の部品を使って、…' : IDEA_PH;
+    paintForm();
+  };
+  box.addEventListener('click', e => { if (!e.target.closest('[data-a="unmake"]')) return; try { sessionStorage.removeItem('azakei_make'); } catch (err) {} applyMake(); });
+  window.addEventListener('azakei-make', applyMake);
+  if (make && make.part) form.idea.placeholder = '例：「' + make.part.nm + '」の部品を使って、…';
   box.querySelectorAll('[data-ex]').forEach(b => b.addEventListener('click', () => { form.worry.value = b.dataset.ex; paintForm(); form.idea.focus(); }));
   const kbtns = [...box.querySelectorAll('[data-kind]')];
   kbtns.forEach((b, j) => {

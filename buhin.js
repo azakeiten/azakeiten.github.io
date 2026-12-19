@@ -25,6 +25,12 @@
     'sim#hyouka': 'フリマの★評価、信じていい？', 'sim#gurafu': 'グラフのうそを見破れ', 'sim#receipt': 'レシートの中の税金', 'quiz#lemon': 'フリマのなぞ',
     'sim#tsuuka': 'お祭りの券の工房', 'sim#chiiki': 'めぐる町のお金', 'sim#crypto': '暗号資産とブロックチェーン'
   };
+  /* つくる道のメモ（すき間ノートから来たとき）。このタブの中だけ */
+  let make = null; try { make = JSON.parse(sessionStorage.getItem('azakei_make') || 'null'); } catch (e) {}
+  const KIND = { '値': 'son', '足': 'tok', '見': 'mieru' };
+  const saveMake = () => { try { sessionStorage.setItem('azakei_make', JSON.stringify(make)); } catch (e) {} window.dispatchEvent(new CustomEvent('azakei-make')); };
+  const steps = n => `<ol class="mk-steps" aria-label="仕組みをつくる道">${['すき間を見つける', '部品を選ぶ', '案を書く'].map((t, i) => `<li class="${i < n ? 'is-done' : i === n ? 'is-now' : ''}"${i === n ? ' aria-current="step"' : ''}><span>${i + 1}</span>${t}</li>`).join('')}</ol>`;
+  window.AZAKEI_MAKE_STEPS = steps;
   const PARTS = [
     { s: '値', nm: '値段をつける', c: '#b5432f', does: '使う人が、使った分だけ払う。こむところや、とりすぎるところに値段がつくと、本当に必要な人だけが使うようになる。', labs: ['sim#jutai', 'sim#waku', 'sim#kisei', 'sim#warikan'], world: ['ロンドンの混雑料金（イギリス・2003 年から）', 'レジ袋の有料化（日本・2020 年 7 月から）'], gap: 'お金に余裕のある人だけが、使えるようになりやすい。' },
     { s: '順', nm: '順番とくじ', c: '#2b5f8a', does: '早い者勝ちのかわりに、順番に回す・くじで決める・時間を指定した券をくばる。足の速さや、近くにいるかどうかで決まらなくなる。', labs: ['sim#kobai', 'sim#gyoretsu', 'sim#touban', 'sim#iinkai'], world: [], gap: '公平に見えても、「どれくらいほしいか」は決め方に入らない。' },
@@ -40,6 +46,7 @@
   const href = k => { const [pg, id] = k.split('#'); return `${pg}.html#${id}`; };
   const usedParts = PARTS.filter(p => nTried(p) > 0).length;
   box.innerHTML = `<div class="bh">
+    ${make && make.gap ? `<div class="mk-memo" data-k="memo">${steps(1)}<p class="mk-gap"><b>直したいすき間</b>「${make.gap.nm}」${make.gap.text}<small>（${make.gap.lab}）</small></p><p class="mk-hint">このすき間を直せそうな部品の引き出しを、開けてみよう。<button type="button" class="mk-x" data-a="unmake">メモを消す</button></p></div>` : ''}
     <div class="bh-chest" role="tablist" aria-label="仕組みの部品の引き出し">
       ${PARTS.map((p, i) => `<button type="button" role="tab" class="bh-dr${nTried(p) ? ' is-used' : ''}" id="bh-t${i}" aria-controls="bh-p" aria-selected="false" data-i="${i}" style="--c:${p.c}"><span class="bh-knob" aria-hidden="true"></span><span class="bh-s" aria-hidden="true">${p.s}</span><b>${p.nm}</b><small>実験 ${p.labs.length}${nTried(p) ? `・ためした ${nTried(p)}` : ''}</small></button>`).join('')}
     </div>
@@ -49,6 +56,7 @@
   const panel = box.querySelector('#bh-p');
   const open = i => {
     const p = PARTS[i];
+    if (make && make.gap) { make.part = { s: p.s, nm: p.nm, kind: KIND[p.s] || '' }; saveMake(); }
     box.querySelectorAll('.bh-dr').forEach((b, j) => { b.setAttribute('aria-selected', String(j === i)); b.classList.toggle('is-open', j === i); });
     panel.setAttribute('aria-labelledby', 'bh-t' + i);
     panel.style.setProperty('--c', p.c);
@@ -59,10 +67,10 @@
         <div><p class="bh-h">この部品を使う実験</p><ul class="bh-labs">${p.labs.map(k => `<li><a href="${href(k)}"><span class="bh-pg">${k.startsWith('sim') ? '経済ラボ' : 'あそび場'}</span>${L[k]}${tried.has(k) ? '<em aria-label="ためした">済</em>' : ''}</a></li>`).join('')}</ul></div>
         <div>${p.world.length ? `<p class="bh-h">世の中では</p><ul class="bh-world">${p.world.map(w => `<li>${w}</li>`).join('')}</ul>` : ''}<p class="bh-h">よくあるすき間</p><p class="bh-gap"><span aria-hidden="true">隙</span>${p.gap}</p></div>
       </div>
-      <p class="bh-next"><span>この部品で、身のまわりの困りごとを直せないか考えてみよう。</span><a href="#sekkei">仕組みの設計室で描く</a><a href="#ideabox">アイデア箱に出す</a></p>
+      <p class="bh-next"><span>この部品で、身のまわりの困りごとを直せないか考えてみよう。</span><a href="#sekkei">仕組みの設計室で描く</a><a href="#ideabox">${make && make.gap ? 'このすき間と部品で、案を書く' : 'アイデア箱に出す'}</a></p>
     </div>`;
   };
-  box.addEventListener('click', e => { const b = e.target.closest('.bh-dr'); if (b) open(+b.dataset.i); });
+  box.addEventListener('click', e => { if (e.target.closest('[data-a="unmake"]')) { make = null; try { sessionStorage.removeItem('azakei_make'); } catch (err) {} window.dispatchEvent(new CustomEvent('azakei-make')); const m = box.querySelector('[data-k="memo"]'); if (m) m.remove(); return; } const b = e.target.closest('.bh-dr'); if (b) open(+b.dataset.i); });
   box.addEventListener('keydown', e => {
     const b = e.target.closest('.bh-dr'); if (!b || !['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
     e.preventDefault(); const n = PARTS.length, i = +b.dataset.i;

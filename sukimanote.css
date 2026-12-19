@@ -61,3 +61,6 @@ summary.sn-lh::after { content: ''; flex: none; width: 9px; height: 9px; margin-
 .sn-lab[open] .sn-list { margin-top: 8px; }
 .sn-try { display: inline-block; margin-top: 10px; padding: 6px 2px; font-size: 13px; font-weight: 800; color: #8a3a22; }
 .is-form { background: #2f6f6a; }
+/* つくる道へ：見つけたすき間から、部品箱へ */
+.sn-make { justify-self: start; min-height: 44px; margin-top: 4px; padding: 6px 12px; border: 0; border-radius: 10px; background: #8a4a1c; color: #fff; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; box-shadow: 0 2px 0 #5a2e10; }
+.sn-make:hover { background: #a0561f; }

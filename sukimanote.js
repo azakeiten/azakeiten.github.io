@@ -108,7 +108,7 @@
   const n = got.length, N = ALL.length;
 
   const card = (x, lab) => got.includes(x[0])
-    ? `<li class="sn-c is-got"><span class="sn-stamp" aria-hidden="true">隙</span><b>${x[1]}</b><p>${x[2]}</p><small class="sn-tag is-${x[3]}">${TAG[x[3]][0]}</small></li>`
+    ? `<li class="sn-c is-got"><span class="sn-stamp" aria-hidden="true">隙</span><b>${x[1]}</b><p>${x[2]}</p><small class="sn-tag is-${x[3]}">${TAG[x[3]][0]}</small><button type="button" class="sn-make" data-make="${x[0]}">このすき間を直す仕組みを考える</button></li>`
     : `<li class="sn-c"><b aria-label="まだ見つけていないすき間">？？？</b><p>${lab.how}。</p></li>`;
   const tags = Object.keys(TAG).map(k => ({ k, c: ALL.filter(x => x[3] === k && got.includes(x[0])).length, t: ALL.filter(x => x[3] === k).length }));
   const max = Math.max(1, ...tags.map(t => t.c));
@@ -133,4 +133,11 @@
       ${n === N ? '<p class="sn-all">すき間を全部見つけました。ここまで見つけられたら、もう立派な「仕組みの点検係」です。</p>' : ''}
     </div>
   </div>`;
+  /* つくる道：見つけたすき間 → 部品箱（azakei.html#buhin）→ アイデア箱。メモはこのタブの中だけ（sessionStorage azakei_make） */
+  box.addEventListener('click', e => {
+    const b = e.target.closest('[data-make]'); if (!b) return;
+    const l = LABS.find(z => z.list.some(x => x[0] === b.dataset.make)), x = l.list.find(y => y[0] === b.dataset.make);
+    try { sessionStorage.setItem('azakei_make', JSON.stringify({ gap: { lab: l.nm, nm: x[1], text: x[2] } })); } catch (err) {}
+    location.href = 'azakei.html#buhin';
+  });
 })();
