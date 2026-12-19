@@ -26,5 +26,8 @@ perl site-check.pl || echo "!! 上の総点検の結果を直してから公開�
 # 実験の登録もれ・お札マンのひとこと・すき間ノートの名前・プログラムで作る部品の見た目
 perl lab-check.pl || echo "!! 上の実験の点検の結果を直してから公開してください"
 
+# 安全の点検（秘密の鍵・電話番号・外のプログラム・http・noopener・CSP・Firestore のルール）
+perl sec-check.pl || echo "!! 上の安全の点検の結果を直してから公開してください"
+
 # ページの中のプログラムの「指紋」（CSP）が最新か。古いと、そのプログラムが止まる
 perl csp-sync.pl --check || echo "!! perl csp-sync.pl を動かしてから公開してください"

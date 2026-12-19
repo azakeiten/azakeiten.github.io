@@ -184,18 +184,35 @@
     if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); if (document.readyState === 'complete') once(); else addEventListener('load', once, { once: true }); } }, { rootMargin: '900px 0px' }); live.forEach(el => io.observe(el)); }
     else if (document.readyState === 'complete') setTimeout(once, 50); else addEventListener('load', () => setTimeout(once, 50), { once: true }); })(async () => {
     try {
-      const SDK = 'https://www.gstatic.com/firebasejs/12.19.0/';
-      const [appMod, fs] = await Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-firestore.js')]);
-      const app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(D.firebase);
-      const snap = await fs.getDocs(fs.query(fs.collection(fs.getFirestore(app), 'posts'), fs.limit(300)));
-      if (snap.empty) throw 0;
+      /* 書きこみは、この端末に 10 分だけ取っておく（ページを開くたびに Firestore を読まない＝読みこみの回数の上限に届きにくい）。
+         Firestore が止まっている・上限に届いたときは、古くても取っておいた分を出す（「準備中」にしない） */
+      const CK = 'azakei_posts_cache', FRESH = 10 * 60 * 1000;
+      let cached = null; try { cached = JSON.parse(localStorage.getItem(CK) || 'null'); } catch (e) {}
+      const revive = list => list.map(p => Object.assign({}, p, { updatedAt: p.u ? { toDate: () => new Date(p.u) } : null }));
+      let posts;
+      if (cached && Array.isArray(cached.p) && Date.now() - cached.t < FRESH) posts = revive(cached.p);
+      else {
+        try {
+          const SDK = 'https://www.gstatic.com/firebasejs/12.19.0/';
+          const [appMod, fs] = await Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-firestore.js')]);
+          const app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(D.firebase);
+          // つながらないとき Firestore は待ちつづけるので、8 秒であきらめて、取っておいた分を出す
+          const snap = await Promise.race([fs.getDocs(fs.query(fs.collection(fs.getFirestore(app), 'posts'), fs.limit(300))), new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 8000))]);
+          if (snap.empty) throw 0;
+          const raw = snap.docs.map(d => d.data());
+          const plain = raw.map(p => { const o = {}; ['kind', 'title', 'body', 'date', 'end', 'place', 'tag', 'link', 'img'].forEach(k => { if (typeof p[k] === 'string') o[k] = p[k]; }); o.u = p.updatedAt && p.updatedAt.toMillis ? p.updatedAt.toMillis() : 0; return o; });
+          try { localStorage.setItem(CK, JSON.stringify({ t: Date.now(), p: plain })); } catch (e) {}
+          posts = revive(plain);
+        } catch (e) {
+          if (cached && Array.isArray(cached.p) && cached.p.length) posts = revive(cached.p); else throw e;
+        }
+      }
       // 部員が書いた文字は、そのまま文字として表示（HTML として動かない）
       const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       // リンクは https:// か サイト内のページだけ。引用符や < > を含むものは使わない（属性の外に出られないように）
       const safeLink = s => (/^(https:\/\/[^\s"'<>`]+|[a-z0-9-]+\.html(#[\w-]+)?)$/i.test(s || '') ? s : '');
       const day = s => (/^\d{4}-\d{2}-\d{2}$/.test(s || '') ? s : '');
       const safeImg = s => (/^photos\/[a-z0-9-]+\.jpg$/.test(s || '') ? s : '');
-      const posts = snap.docs.map(d => d.data());
       // お知らせ用（更新日つきのものだけ）
       D.news = posts.filter(p => p.title && p.updatedAt && p.updatedAt.toDate).map(p => {
         const vote = p.kind === 'event' && p.tag === '投票';

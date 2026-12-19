@@ -17,6 +17,8 @@
   const PHOTOS = ((window.AZAKEI && window.AZAKEI.gallery) || []).filter(g => /^photos\/[a-z0-9-]+\.jpg$/.test(g.src || ''));
   const SDK = 'https://www.gstatic.com/firebasejs/12.19.0/';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // 書きこみを変えたら、この端末に取っておいた書きこみ（render.js の 10 分のとりおき）を消して、すぐ新しいのが見えるように
+  const dropCache = () => { try { localStorage.removeItem('azakei_posts_cache'); } catch (e) {} };
   const today = () => { const j = new Date(Date.now() + 9 * 3600e3); return j.toISOString().slice(0, 10); };
   let fb, user, posts = [], editing = null;
 
@@ -203,6 +205,7 @@
       btn.disabled = true; msg.textContent = '取りこんでいます…';
       try {
         for (const it of items) await fb.fs.addDoc(fb.fs.collection(fb.db, 'posts'), { ...it, author: user.email, updatedAt: fb.fs.serverTimestamp() });
+        dropCache();
         msg.classList.add('is-ok'); msg.textContent = `${items.length} 件を取りこみました。`;
         load();
       } catch (e) {
@@ -227,7 +230,7 @@
   async function del(id) {
     const p = posts.find(x => x.id === id);
     if (!p || !confirm(`「${p.title}」を消します。よろしいですか？（元に戻せません）`)) return;
-    try { await fb.fs.deleteDoc(fb.fs.doc(fb.db, 'posts', id)); load(); }
+    try { await fb.fs.deleteDoc(fb.fs.doc(fb.db, 'posts', id)); dropCache(); load(); }
     catch (e) { alert('消せませんでした（' + (e.code || e.message) + '）'); }
   }
 
@@ -245,6 +248,7 @@
     try {
       if (editing) await fb.fs.setDoc(fb.fs.doc(fb.db, 'posts', editing), data);
       else await fb.fs.addDoc(fb.fs.collection(fb.db, 'posts'), data);
+      dropCache();
       editing = null; view();
       const ok = root.querySelector('.adm-err'); if (ok) { ok.classList.add('is-ok'); ok.textContent = '保存しました。サイトに表示されています。'; }
     } catch (e) {
