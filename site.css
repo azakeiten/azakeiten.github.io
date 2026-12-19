@@ -9367,6 +9367,17 @@ html.asb-pre-play .page-hero, html.asb-pre-play .am-wrap, .asb-play .page-hero, 
 .asb-end [data-cat="game"] .am-s { background: #b5432f; } .asb-end [data-cat="money"] .am-s { background: #a77b16; } .asb-end [data-cat="life"] .am-s { background: #2f5a8a; } .asb-end [data-cat="make"] .am-s { background: #2f6b3a; }
 .asb-end b { font-size: 14px; } .asb-end small { font-size: 11.5px; color: #6b5a44; }
 .asb-end .asb-back { justify-self: start; border-color: var(--color-border, rgba(107, 74, 34, .3)); color: inherit; }
+/* 「近い題材を、ちがう角度で」：同じテーマの実験をならべる棚（asobimap.js の kinHtml） */
+.asb-kin { padding: 16px; border-radius: 20px; background: linear-gradient(180deg, #3a2a1c, #2a1e14); box-shadow: inset 0 0 0 1px rgba(242, 210, 150, .18), 0 10px 26px rgba(30, 18, 8, .25); color: #f6ead6; }
+.asb-kin-h { margin: 0 0 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-family: "Shippori Mincho", serif; font-size: 18px; font-weight: 800; color: #fff3dc; }
+.asb-kin-h small { order: -1; padding: 3px 10px; border-radius: 999px; background: rgba(242, 210, 122, .16); color: #f2d27a; font-family: inherit; font-size: 12px; font-weight: 800; letter-spacing: .04em; }
+.asb-kin ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+.asb-kin a { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-height: 100%; padding: 12px 14px; border-radius: 14px; background: #fffaf0; border-left: 4px solid #b5432f; }
+.asb-kin a[href^="quiz"], .asb-kin a[href^="sim"] { border-left-color: #2f6b3a; }
+.asb-kin-p { padding: 1px 8px; border-radius: 6px; background: #f1e4cc; color: #6b4a22; font-size: 11px; font-weight: 800; line-height: 1.7; }
+.asb-kin a[href^="quiz"] .asb-kin-p, .asb-kin a[href^="sim"] .asb-kin-p { background: #e4f1e8; color: #2f6b3a; }
+.asb-kin b { font-size: 14px; line-height: 1.5; }
+.asb-kin small { font-size: 12px; line-height: 1.6; }
 @media (max-width: 560px) {
   .am[data-asobimap].am-rich { grid-auto-flow: row; grid-auto-columns: auto; grid-template-rows: none; grid-template-columns: 1fr; overflow: visible; padding: 4px 0 8px; }
   .am-rich .am-box { min-height: 76px; padding: 14px 16px; } .am-rich .am-body { padding: 14px 16px 4px; } .am-rich .am-go { margin: 8px 16px 16px; }
