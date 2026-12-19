@@ -69,6 +69,7 @@
         ${Object.entries(C).filter(([k]) => k !== 'jp').map(([k, [n]]) => { const [x, y] = P(k); return `<g class="as-c" data-c="${k}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><circle r="9" class="as-c-ring"/><circle r="3.4" class="as-c-dot"/><text x="${(LB[k] || [0])[0]}" y="${(LB[k] || [0, -9])[1]}" style="text-anchor:${(LB[k] || [0, 0, "middle"])[2]}">${n}</text></g>`; }).join('')}
         <g class="as-jp" transform="translate(${jx.toFixed(1)},${jy.toFixed(1)})"><circle r="26" fill="url(#asGlow)" class="as-jp-glow"/><circle r="5" class="as-jp-dot"/><text y="19">日本</text></g>
       </svg>
+      <ul class="as-legend" aria-label="材料が来る国（スマホでは、地図の下にならべる）"></ul>
       <div class="as-total"><span>材料が旅したきょり（合計の目安）</span><b data-total>0</b><small>km</small></div>
     </div>
     <div class="as-side">
@@ -105,6 +106,8 @@
       });
     });
     routes.innerHTML = html;
+    const leg = box.querySelector('.as-legend');
+    if (leg) leg.innerHTML = [...used.keys()].sort((a, b) => km(b, 'jp') - km(a, 'jp')).map(k => `<li><i aria-hidden="true"></i>${C[k][0]}<small>約 ${fmt(km(k, 'jp')).toLocaleString()} km</small></li>`).join('') + (local ? '<li class="is-jp"><i aria-hidden="true"></i>日本（国産）</li>' : '');
     box.querySelectorAll('.as-c').forEach(g => g.classList.toggle('is-on', used.has(g.dataset.c)));
     box.querySelector('.as-jp').classList.toggle('is-local', local);
     box.querySelectorAll('.as-food').forEach(b => { const v = on.has(+b.dataset.f); b.classList.toggle('is-on', v); b.setAttribute('aria-pressed', v); });
@@ -128,7 +131,7 @@
      ・自己ベストは azakei_asagohan_best
      ================================================================ */
   (function () {
-    if (!document.querySelector('link[href^="asgame.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'asgame.css?v=20261219g'; document.head.appendChild(l); }
+    if (!document.querySelector('link[href^="asgame.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'asgame.css?v=20261219h'; document.head.appendChild(l); }
     const KEY = 'azakei_asagohan_best', N = 8, SEC = 12;
     const getB = () => { try { return +localStorage.getItem(KEY) || 0; } catch (e) { return 0; } };
     const g = document.createElement('div');

@@ -84,6 +84,12 @@
   .bk-step { padding: 14px; }
   .bk-sum2 { gap: 6px; } .bk-sum2 span { padding: 8px; font-size: 11px; } .bk-sum2 b { font-size: 16px; }
   .bk th, .bk td { padding: 7px 5px; font-size: 12px; }
-  .bk-pt, .bk-gt { font-size: 17px; } .bk-signt { font-size: 15px; } .bk-sum { font-size: 28px; }
 }
+/* スマホ用（bokin.js の NW）：看板を広げ、お店の文字を大きく短く */
+.bk-sv.is-n .bk-shopn { font-size: 30px; }
+.bk-sv.is-n .bk-shops { font-size: 23.5px; }
+.bk-sv.is-n .bk-pt { font-size: 23.5px; }
+.bk-sv.is-n .bk-gt { font-size: 23.5px; }
+.bk-sv.is-n .bk-signt { font-size: 24px; }
+.bk-sv.is-n .bk-sum { font-size: 36px; }
 @media (prefers-reduced-motion: reduce) { .bk *, .bk *::before { animation: none !important; transition: none !important; } }

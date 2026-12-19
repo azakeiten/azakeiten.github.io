@@ -10,6 +10,7 @@
   if (!box || box.dataset.ready) return;
   box.dataset.ready = '1';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NARROW = matchMedia('(max-width: 560px)').matches;   // スマホでは「あなた」の札を大きく
   const NS = 'http://www.w3.org/2000/svg';
   const P = 0.05, COST = 100000, YEARS = 10, STORM_P = 0.25;
   const CX = 320, CY = 205, SLOT = [CX, CY - 60];
@@ -89,7 +90,7 @@
   const build = () => {
     pts = layout(N);
     const s = N === 20 ? 1.7 : .82;
-    gH.innerHTML = pts.map(([x, y], i) => `<g class="hk-h${i ? '' : ' is-you'}" style="--roof:${ROOF[(i * 7) % ROOF.length]}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s})"><g class="hk-hb"><path class="hk-roof" d="M-11 -2 L0 -12 L11 -2 Z"/><rect class="hk-wall" x="-8.5" y="-3" width="17" height="12" rx="1"/><rect class="hk-win" x="-6" y="0" width="5" height="4" rx=".6"/><rect class="hk-door" x="1.5" y="1" width="4.5" height="8" rx=".6"/></g>${i ? '' : '<g class="hk-tag"' + (N === 20 ? '' : ' transform="scale(1.8)"') + '><rect x="-15" y="-27" width="30" height="12" rx="6"/><text y="-18.2">あなた</text></g>'}</g>`).join('');
+    gH.innerHTML = pts.map(([x, y], i) => `<g class="hk-h${i ? '' : ' is-you'}" style="--roof:${ROOF[(i * 7) % ROOF.length]}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s})"><g class="hk-hb"><path class="hk-roof" d="M-11 -2 L0 -12 L11 -2 Z"/><rect class="hk-wall" x="-8.5" y="-3" width="17" height="12" rx="1"/><rect class="hk-win" x="-6" y="0" width="5" height="4" rx=".6"/><rect class="hk-door" x="1.5" y="1" width="4.5" height="8" rx=".6"/></g>${i ? '' : '<g class="hk-tag"' + ' transform="scale(' + ((N === 20 ? 1 : 1.8) * (NARROW ? 1.8 : 1)) + ')"' + '><rect x="-15" y="-27" width="30" height="12" rx="6"/><text y="-18.2">あなた</text></g>'}</g>`).join('');
     hs = [...gH.children];
     svg.classList.toggle("is-many", N !== 20);
   };

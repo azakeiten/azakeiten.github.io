@@ -16,6 +16,8 @@
   const sleep = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
   const yen = n => Math.round(n).toLocaleString('ja-JP') + ' 円';
   const GOAL = 10000, BUDGET = 5000, N = 40, MAXV = 12000;
+  /* スマホ（幅 560 まで）は、看板を広げ、お店の文字を大きく短くする（はじめに 1 回だけ決める） */
+  const NW = matchMedia('(max-width: 560px)').matches;
 
   /* 40 人（決まった並び）。r が小さい人ほど入れやすい。a は入れる額 */
   let s = 6; const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
@@ -36,23 +38,26 @@
   const tried = {};
 
   const lv = v => 300 - Math.min(v, MAXV) / MAXV * 170; /* 箱の中の高さ */
-  const svg = () => `<svg viewBox="0 0 600 380" class="bk-sv" role="img" aria-label="文化祭の募金コーナー。ガラスの募金箱の前を 40 人が通り、入れた人の硬貨が箱に落ちる。右にパン屋さん">
+  const svg = () => `<svg viewBox="0 0 600 380" class="bk-sv${NW ? ' is-n' : ''}" role="img" aria-label="文化祭の募金コーナー。ガラスの募金箱の前を 40 人が通り、入れた人の硬貨が箱に落ちる。右にパン屋さん">
     <defs><linearGradient id="bk-gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".25" stop-color="#fff" stop-opacity=".1"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>
     <linearGradient id="bk-cn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8c66a"/><stop offset="1" stop-color="#b8862a"/></linearGradient></defs>
     <rect x="0" y="0" width="600" height="380" rx="18" class="bk-sky"/>
     <path d="M0 330H600V380H0z" class="bk-ground"/>
-    ${[40, 110, 470, 540].map(x => `<path d="M${x} 20v34" class="bk-str"/><path d="M${x - 14} 54h28l-14 22z" class="bk-flag" style="fill:${['#b5432f', '#2f6b3a', '#2b5f8a', '#8a6414'][x % 4]}"/>`).join('')}
-    <g class="bk-shop"><rect x="410" y="150" width="170" height="180" rx="6" class="bk-wall"/><path d="M400 150h190l-12-30H412z" class="bk-roof"/><g class="bk-awn">${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${410 + i * 28.3} 150h28.3v16a14 14 0 0 1-28.3 0z" class="${i % 2 ? 'a2' : 'a1'}"/>`).join('')}</g>
-      <text x="495" y="200" class="bk-shopn">パン屋さん</text><text x="495" y="218" class="bk-shops">（たとえ）</text>
+    ${(NW ? [470, 540] : [40, 110, 470, 540]).map(x => `<path d="M${x} 20v34" class="bk-str"/><path d="M${x - 14} 54h28l-14 22z" class="bk-flag" style="fill:${['#b5432f', '#2f6b3a', '#2b5f8a', '#8a6414'][x % 4]}"/>`).join('')}
+    <g class="bk-shop">${NW ? `<rect x="400" y="150" width="190" height="180" rx="6" class="bk-wall"/><path d="M392 150h206l-12-30H404z" class="bk-roof"/><g class="bk-awn">${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${400 + i * 31.67} 150h31.67v14a15.8 12 0 0 1-31.67 0z" class="${i % 2 ? 'a2' : 'a1'}"/>`).join('')}</g>` : `<rect x="410" y="150" width="170" height="180" rx="6" class="bk-wall"/><path d="M400 150h190l-12-30H412z" class="bk-roof"/><g class="bk-awn">${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${410 + i * 28.3} 150h28.3v16a14 14 0 0 1-28.3 0z" class="${i % 2 ? 'a2' : 'a1'}"/>`).join('')}</g>`}
+${NW ? `<text x="495" y="206" class="bk-shopn">パン屋さん</text><text x="495" y="234" class="bk-shops">（たとえ）</text>
+      <text x="495" y="262" class="bk-pt">足すお金</text>
+      <rect x="420" y="271" width="150" height="16" rx="8" class="bk-pb"/><rect x="420" y="271" width="150" height="16" rx="8" class="bk-pf" data-k="purse"/>
+      <text x="495" y="314" class="bk-pt" data-k="pt">のこり 5,000 円</text></g>` : `<text x="495" y="200" class="bk-shopn">パン屋さん</text><text x="495" y="218" class="bk-shops">（たとえ）</text>
       <rect x="430" y="236" width="130" height="16" rx="8" class="bk-pb"/><rect x="430" y="236" width="130" height="16" rx="8" class="bk-pf" data-k="purse"/>
-      <text x="495" y="270" class="bk-pt" data-k="pt">足すお金 のこり 5,000 円</text></g>
+      <text x="495" y="270" class="bk-pt" data-k="pt">足すお金 のこり 5,000 円</text></g>`}
     <g class="bk-jar"><rect x="185" y="116" width="120" height="196" rx="14" class="bk-glass"/>
       <rect x="191" y="300" width="108" height="0" rx="6" class="bk-fill" data-k="fill"/>
       <rect x="185" y="116" width="120" height="196" rx="14" fill="url(#bk-gl)"/>
       <rect x="215" y="104" width="60" height="14" rx="4" class="bk-lid"/><rect x="232" y="108" width="26" height="4" rx="2" class="bk-slot"/>
       <path d="M175 ${lv(GOAL)}H315" class="bk-goal"/><text x="170" y="${lv(GOAL) + 4}" class="bk-gt">目標 10,000 円</text>
       <text x="245" y="345" class="bk-sum" data-k="sum">0 円</text></g>
-    <rect x="130" y="58" width="230" height="38" rx="8" class="bk-sign"/><text x="245" y="83" class="bk-signt" data-k="sign"></text>
+    ${NW ? '<rect x="22" y="54" width="376" height="46" rx="9" class="bk-sign"/><text x="210" y="85" class="bk-signt" data-k="sign"></text>' : '<rect x="130" y="58" width="230" height="38" rx="8" class="bk-sign"/><text x="245" y="83" class="bk-signt" data-k="sign"></text>'}
     <g data-k="fly"></g><g data-k="walk"></g>
   </svg>`;
 
@@ -82,8 +87,8 @@
     const f = $('[data-k="fill"]'), y = lv(tot);
     f.setAttribute('y', y); f.setAttribute('height', Math.max(0, 306 - y));
     $('[data-k="sum"]').textContent = yen(tot);
-    $('[data-k="purse"]').setAttribute('width', Math.max(0, 130 * sp / BUDGET));
-    $('[data-k="pt"]').textContent = MODE[mode].ratio ? (sp > 0 ? `足すお金 のこり ${yen(sp)}` : '足すお金は、もうありません') : 'このやり方では、足しません';
+    $('[data-k="purse"]').setAttribute('width', Math.max(0, (NW ? 150 : 130) * sp / BUDGET));
+    $('[data-k="pt"]').textContent = MODE[mode].ratio ? (sp > 0 ? `${NW ? '' : '足すお金 '}のこり ${yen(sp)}` : (NW ? 'もうありません' : '足すお金は、もうありません')) : (NW ? '足しません' : 'このやり方では、足しません');
     box.classList.toggle('is-goal', tot >= GOAL);
   };
   const reset = () => { $('[data-k="hint"]').textContent = MODE[mode].hint; $('[data-k="sign"]').textContent = MODE[mode].ratio ? `${MODE[mode].ratio === 1 ? '同じ額' : '2 倍'}を、パン屋さんが足します` : '募金をおねがいします'; $('[data-k="fly"]').innerHTML = ''; $('[data-k="walk"]').innerHTML = ''; draw(0, MODE[mode].ratio ? BUDGET : 0); $('[data-k="cnt"]').textContent = '40 人が、募金箱の前を通ります。'; };

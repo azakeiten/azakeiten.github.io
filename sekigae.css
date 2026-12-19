@@ -96,5 +96,8 @@
   .sg-step, .sg-pref { padding: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .sg *, .sg *::before { animation: none !important; transition: none !important; } .sg-ar { stroke-dashoffset: 0; } }
-/* スマホで黒板と机の文字を大きく（文字どうしが重ならない大きさを測って決めた） */
-@media (max-width: 560px) { .sg-bt { font-size: 17px; } .sg-desk text { font-size: 16.5px; } }
+/* スマホ用のたて長の教室（sekigae.js の roomSvgN）。文字が 13〜15 ピクセルで読める */
+.sg-room.is-n .sg-bt { font-size: 17px; }
+.sg-room.is-n .sg-side { font-size: 16px; }
+.sg-room.is-n .sg-desk text { font-size: 17px; }
+.sg-room.is-n .sg-rk text { font-size: 15px; }

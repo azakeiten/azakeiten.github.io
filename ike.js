@@ -17,6 +17,9 @@
   const grow = f => f + R * f * (1 - f / K);
   // 釣り人：名前・色・場所（池のまわり）
   const WHO = [['あなた', '#b5432f', [330, 330]], ['まじめさん', '#3b5a78', [92, 190]], ['まねっこさん', '#5f7f4e', [330, 52]], ['よくばりさん', '#7a4a8a', [568, 190]]];
+  /* スマホ（幅 560 まで）は、名前を短くして、名前とかごの数を大きくする（はじめに 1 回だけ決める） */
+  const N = matchMedia('(max-width: 560px)').matches;
+  const SHORT = ['あなた', 'まじめ', 'まねっこ', 'よくばり'];
   const plan = (i, st) => {
     const low = st.fish < 40;
     if (i === 1) return low ? 2 : 3;
@@ -26,7 +29,7 @@
 
   box.innerHTML = `
     <div class="ik-stage">
-      <svg class="ik-pond" viewBox="0 0 660 380" role="img" aria-label="池と、まわりの 4 人の釣り人">
+      <svg class="ik-pond${N ? ' is-n' : ''}" viewBox="0 0 660 380" role="img" aria-label="池と、まわりの 4 人の釣り人">
         <defs><radialGradient id="ik-water" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#7cc3d8"/><stop offset="1" stop-color="#2f7f98"/></radialGradient></defs>
         <rect width="660" height="380" class="ik-grass"/>
         ${Array.from({ length: 26 }, (_, i) => `<path class="ik-tuft" d="M${(i * 97) % 640 + 10} ${(i * 53) % 360 + 12} l3 -8 l3 8 l3 -6"/>`).join('')}
@@ -35,7 +38,7 @@
         <g class="ik-ripples">${[0, 1, 2].map(i => `<ellipse cx="${250 + i * 70}" cy="${170 + (i % 2) * 40}" rx="20" ry="7" style="animation-delay:${-i * 1.1}s"/>`).join('')}</g>
         <g class="ik-fish"></g>
         <g class="ik-catch"></g>
-        ${WHO.map(([n, c, [x, y]], i) => `<g class="ik-man" data-m="${i}" transform="translate(${x} ${y})"><ellipse cy="26" rx="22" ry="6" class="ik-shadow"/><path d="M-12 24 Q-12 2 0 0 Q12 2 12 24 Z" fill="${c}"/><circle cy="-10" r="10" class="ik-head"/><path class="ik-rod" d="M8 4 L${x < 330 ? 60 : x > 330 ? -60 : 0} ${y < 190 ? 40 : y > 190 ? -50 : 0}"/><g class="ik-basket" transform="translate(${i === 0 ? 38 : i === 2 ? 38 : x < 330 ? -30 : 30} 18)"><rect x="-14" y="-4" width="28" height="16" rx="4"/><text y="9" data-b="${i}">0</text></g><text class="ik-name" y="${i === 2 ? -26 : 48}">${n}</text><g class="ik-say" transform="translate(0 ${i === 2 ? 60 : -34})"><rect x="-30" y="-13" width="60" height="22" rx="11"/><text y="3"></text></g></g>`).join('')}
+        ${WHO.map(([n, c, [x, y]], i) => `<g class="ik-man" data-m="${i}" transform="translate(${x} ${y})"><ellipse cy="26" rx="22" ry="6" class="ik-shadow"/><path d="M-12 24 Q-12 2 0 0 Q12 2 12 24 Z" fill="${c}"/><circle cy="-10" r="10" class="ik-head"/><path class="ik-rod" d="M8 4 L${x < 330 ? 60 : x > 330 ? -60 : 0} ${y < 190 ? 40 : y > 190 ? -50 : 0}"/><g class="ik-basket" transform="translate(${(i === 0 || i === 2 ? 38 : x < 330 ? -30 : 30) * (N ? 1.25 : 1)} ${N ? (i === 0 ? 0 : 8) : 18})">${N ? `<rect x="-22" y="-10" width="44" height="28" rx="5"/><text y="12" data-b="${i}">0</text>` : `<rect x="-14" y="-4" width="28" height="16" rx="4"/><text y="9" data-b="${i}">0</text>`}</g><text class="ik-name" y="${i === 2 ? (N ? -28 : -26) : !N ? 48 : i === 0 ? 43 : 56}">${N ? SHORT[i] : n}</text><g class="ik-say" transform="translate(0 ${i === 2 ? 60 : -34})"><rect x="-30" y="-13" width="60" height="22" rx="11"/><text y="3"></text></g></g>`).join('')}
         <g class="ik-dead"><text x="330" y="196">魚が、いなくなった</text></g>
       </svg>
       <div class="ik-hud"><p class="ik-year"><b data-k="year">1</b> 年目 / ${YEARS}</p><p class="ik-count"><span>池の魚</span><b data-k="fish">${START}</b><small>匹</small></p></div>

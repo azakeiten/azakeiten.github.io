@@ -31,7 +31,7 @@
         <g class="mg-gate" transform="translate(486 170)"><rect x="-20" y="-46" width="40" height="92" rx="8" fill="#5a6470"/><text y="-54" text-anchor="middle" class="mg-out-t">町の外</text><text y="6" text-anchor="middle" class="mg-gate-t">門</text></g>
         <g data-k="trail"></g>
         ${SHOPS.map(([s, n], i) => { const [x, y] = pos(i); return `<g class="mg-shop" data-i="${i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><path d="M-30 -10 L0 -34 L30 -10 Z" class="mg-roof"/><rect x="-26" y="-10" width="52" height="38" rx="4" class="mg-wall"/><text y="16" text-anchor="middle" class="mg-seal">${s}</text><text y="44" text-anchor="middle" class="mg-name">${n}</text>${i === 0 || i === 3 ? `<text y="-40" text-anchor="middle" class="mg-sale" data-k="s${i}"></text>` : `<text x="${i < 3 ? 34 : -34}" y="4" text-anchor="${i < 3 ? 'start' : 'end'}" class="mg-sale" data-k="s${i}"></text>`}</g>`; }).join('')}
-        <g class="mg-center" transform="translate(${CX} ${CY})"><text y="-8" text-anchor="middle" class="mg-c-h">町の売上</text><text y="18" text-anchor="middle" class="mg-c-n" data-k="sum">0 円</text></g>
+        <g class="mg-center" transform="translate(${CX} ${CY})"><text y="-16" text-anchor="middle" class="mg-c-h">町の売上</text><text y="18" text-anchor="middle" class="mg-c-n" data-k="sum">0 円</text></g>
         <g data-k="fly"></g>
       </svg>
       <div class="mg-stats"><p><small>めぐった回数</small><b data-k="hops">0</b></p><p><small>町の中の売上</small><b data-k="sum2">0 円</b></p><p class="is-out"><small>町の外へ出たお金</small><b data-k="out">0 円</b></p><p><small>1 万円の何倍？</small><b data-k="mul">—</b></p></div>

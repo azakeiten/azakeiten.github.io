@@ -86,5 +86,7 @@
 @media (max-width: 860px) { .ik[data-ike] { grid-template-columns: 1fr; } .ik[data-ike] .ik-learn { grid-template-columns: 1fr; } .ik[data-ike] .ik-r-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .ik[data-ike] .ik-result { flex-direction: column; gap: 10px; } .ik[data-ike] .ik-msg { font-size: 13px; } .ik[data-ike] .ik-hud b { font-size: 20px; } }
 @media (prefers-reduced-motion: reduce) { .ik[data-ike] *, .ik[data-ike] *::before, .ik[data-ike] *::after { animation: none !important; transition: none !important; } }
-/* スマホで絵の中の文字を読みやすく（文字どうしが重ならない大きさを測って決めた） */
-@media (max-width: 560px) { .ik-pond .ik-basket text { font-size: 16px; } .ik-pond text.ik-name { font-size: 17px; } }
+/* スマホ用（ike.js の N）：名前を短く、名前とかごの数を大きく */
+.ik-pond.is-n .ik-basket text { font-size: 24px; }
+.ik-pond.is-n text.ik-name { font-size: 26px; stroke-width: 5px; }
+@media (max-width: 560px) { .ik-chart .ik-c-t, .ik-chart .ik-c-l { font-size: 11px; } }

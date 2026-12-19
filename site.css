@@ -9925,8 +9925,38 @@ html.curtain-pending.cseal::after { content: var(--cseal); font-family: 'Shippor
   background: linear-gradient(160deg, #c8a96e, #7d6131) center / 1.5em 1.5em no-repeat, #121519; }
 @media (prefers-reduced-motion: reduce) { .curtain.is-in .curtain-big { animation: none; } }
 
-/* スマホで絵の中の文字を読みやすく（朝ごはんの世界旅行・せりの会場）。文字どうしが重ならない大きさを測って決めた */
+/* 朝ごはんの世界旅行：スマホでは地図の国の名前をかくし、地図の下にならべる（日本だけ大きく） */
 @media (max-width: 560px) {
-  .as-map .as-c text { font-size: 14px; } .as-map .as-jp text { font-size: 15.5px; }
-  .sr-hall text.sr-board-l, .sr-hall text.sr-name, .sr-hall .sr-say text { font-size: 15px; } .sr-hall text.sr-num { font-size: 17px; }
+  .as-map .as-c text { display: none; } .as-map .as-jp text { font-size: 26px; }
 }
+
+/* 朝ごはんの世界旅行：スマホでは、地図の国の名前のかわりに、地図の下に「材料が来る国」をならべる（遠い順） */
+.as[data-asagohan] .as-legend { display: none; flex-wrap: wrap; gap: 6px; margin: 10px 2px 0; padding: 0; list-style: none; }
+.as[data-asagohan] .as-legend:empty { display: none; }
+.as-legend li { display: inline-flex; align-items: baseline; gap: 6px; padding: 5px 10px; border-radius: 999px; background: rgba(227, 179, 65, .14); border: 1px solid rgba(227, 179, 65, .45); color: #f3e6c4; font-size: 14px; font-weight: 700; line-height: 1.4; }
+.as-legend li i { width: 8px; height: 8px; border-radius: 50%; background: #e3b341; align-self: center; box-shadow: 0 0 6px #e3b341; }
+.as-legend li small { color: #b9c9d6; font-size: 12.5px; font-weight: 600; }
+.as-legend li.is-jp { background: rgba(120, 200, 140, .14); border-color: rgba(120, 200, 140, .5); }
+.as-legend li.is-jp i { background: #7ac98c; box-shadow: 0 0 6px #7ac98c; }
+@media (max-width: 560px) { .as[data-asagohan] .as-legend:not(:empty) { display: flex; } }
+/* せりの会場：スマホ用（seri.js が .is-n をつけ、名前を短く・札とふきだしと封筒を大きくする） */
+.sr-hall.is-n .sr-board-l { font-size: 22px; }
+.sr-hall.is-n .sr-price { font-size: 50px; }
+.sr-hall.is-n .sr-name { font-size: 24px; }
+.sr-hall.is-n .sr-num { font-size: 24px; }
+.sr-hall.is-n .sr-say text { font-size: 22px; }
+.sr-hall.is-n .sr-env-t { font-size: 21px; }
+/* お金のめぐり：スマホでは丸の中の小さい説明をかくし（押すと右の欄に出る）、矢印の名前と丸の名前を大きく */
+@media (max-width: 560px) { .fl[data-flow] .fl-l { font-size: 28px; stroke-width: 5px; } .fl[data-flow] .fl-ns { display: none; } .fl[data-flow] .fl-nt { font-size: 42px; transform: translateY(8px); } }
+/* 保険（そなえ箱）：スマホでは箱の名前と金額を大きく */
+@media (max-width: 560px) { .hk-town .hk-bal { font-size: 24px; } .hk-town .hk-name { font-size: 23px; } }
+/* スマホで、絵の中の文字を 11 ピクセル以上に（地域通貨・パズル・ロボット・市場・上下グラフ。重ならない大きさを測って決めた） */
+@media (max-width: 560px) {
+  svg.mg-map text.mg-out-t, svg.mg-map text.mg-name, svg.mg-map text.mg-c-h { font-size: 19px; }
+  svg.mg-map text.mg-gate-t, svg.mg-map text.mg-seal { font-size: 22px; }
+  svg.pz-map .pz-slot text { font-size: 22.5px; } svg.pz-map .pz-node text { font-size: 26px; }
+  svg.rb-line text.rb-tag { font-size: 20px; }
+  svg.mk-chart text.mk-lab { font-size: 13px; } svg.mk-chart text.mk-name { font-size: 15px; } svg.mk-chart text.mk-dot-t { font-size: 12.5px; }
+  svg.ud-chart text.ud-lab { font-size: 13px; }
+}
+@media (max-width: 560px) { svg.hk-chart text.hk-yr { font-size: 10.5px; } svg.sh-chart text.sh-ax { font-size: 12.5px; } svg.sh-chart text.sh-bep-t { font-size: 13px; } }

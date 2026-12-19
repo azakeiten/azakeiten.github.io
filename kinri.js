@@ -15,6 +15,8 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const sleep = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
   const TURNS = 12;
+  /* スマホ（幅 560 まで）は、グラフをたて長にし、町の文字を大きく短くする（はじめに 1 回だけ決める） */
+  const N = matchMedia('(max-width: 560px)').matches;
   // ニュース：印・見出し・ひとこと・景気への影響・物価への影響
   const NEWS = [
     ['輸', '海外で日本の製品が大人気', '工場はフル回転。働く人の募集もふえています。', 1.2, .2],
@@ -36,12 +38,12 @@
   box.innerHTML = `
     <div class="kn-stage">
       <div class="kn-news" aria-live="polite"><span class="kn-news-seal" data-k="ns">—</span><div><p class="kn-news-q" data-k="nq"></p><p class="kn-news-h" data-k="nh"></p><p class="kn-news-t" data-k="nt"></p></div></div>
-      <svg class="kn-town" viewBox="0 0 640 300" role="img" aria-label="町のようす。お店の明かり、工場の煙、歩く人で景気をあらわす">
+      <svg class="kn-town${N ? ' is-n' : ''}" viewBox="0 0 640 300" role="img" aria-label="町のようす。お店の明かり、工場の煙、歩く人で景気をあらわす">
         <rect class="kn-sky" width="640" height="300"/>
         <circle class="kn-sun" cx="560" cy="70" r="30"/>
         <path class="kn-hill" d="M0 210 Q120 160 260 200 T520 190 T640 196 V300 H0 Z"/>
         <g class="kn-fac" transform="translate(530 150)"><rect x="0" y="40" width="96" height="70" class="kn-fac-b"/><path d="M0 40 L24 22 L24 40 L48 22 L48 40 L72 22 L72 40 L96 40" class="kn-fac-r"/><rect x="70" y="-20" width="14" height="62" class="kn-chim"/><g class="kn-smoke">${[0, 1, 2, 3].map(i => `<circle cx="77" cy="-26" r="${9 + i * 3}" style="animation-delay:${-i * .9}s"/>`).join('')}</g><text x="48" y="84" class="kn-fac-t">工場</text></g>
-        ${SHOPS.map(([x, h], i) => `<g class="kn-shop" data-s="${i}" transform="translate(${x} ${250 - h})"><rect width="70" height="${h}" class="kn-wall" style="--h:${(i * 37) % 360}"/><rect x="-4" y="-8" width="78" height="12" rx="3" class="kn-awn" style="--h:${(i * 37) % 360}"/>${Array.from({ length: Math.floor((h - 30) / 22) }, (_, r) => `<rect x="10" y="${12 + r * 22}" width="18" height="12" class="kn-win"/><rect x="42" y="${12 + r * 22}" width="18" height="12" class="kn-win"/>`).join('')}<rect x="24" y="${h - 26}" width="22" height="26" class="kn-door"/><g class="kn-shut"><rect y="${h - 34}" width="70" height="34"/><text x="35" y="${h - 13}">休業中</text></g><g class="kn-tag"><rect x="18" y="-40" width="44" height="20" rx="4"/><text x="40" y="-26"></text></g></g>`).join('')}
+        ${SHOPS.map(([x, h], i) => `<g class="kn-shop" data-s="${i}" transform="translate(${x} ${250 - h})"><rect width="70" height="${h}" class="kn-wall" style="--h:${(i * 37) % 360}"/><rect x="-4" y="-8" width="78" height="12" rx="3" class="kn-awn" style="--h:${(i * 37) % 360}"/>${Array.from({ length: Math.floor((h - 30) / 22) }, (_, r) => `<rect x="10" y="${12 + r * 22}" width="18" height="12" class="kn-win"/><rect x="42" y="${12 + r * 22}" width="18" height="12" class="kn-win"/>`).join('')}<rect x="24" y="${h - 26}" width="22" height="26" class="kn-door"/><g class="kn-shut"><rect y="${h - 38}" width="70" height="38"/><text x="35" y="${h - 11}">${N ? '休業' : '休業中'}</text></g><g class="kn-tag"><rect x="18" y="-40" width="44" height="20" rx="4"/><text x="40" y="-26"></text></g></g>`).join('')}
         <rect class="kn-road" y="250" width="640" height="50"/>
         <path d="M0 275 H640" class="kn-lane"/>
         <g class="kn-people"></g>
@@ -60,7 +62,7 @@
         <p class="kn-turn"><b data-k="turn">1</b> / ${TURNS} 回目の会議（3 か月ごと）</p>
       </div>
     </div>
-    <div class="kn-hist"><svg class="kn-chart" viewBox="0 0 640 170" role="img" aria-label="物価・景気・金利の移りかわり"></svg><p class="kn-legend"><i class="is-pi"></i>物価の上がり方 <i class="is-band"></i>目標の帯 <i class="is-r"></i>政策金利 <i class="is-g"></i>景気</p></div>
+    <div class="kn-hist"><svg class="kn-chart" viewBox="${N ? '0 0 360 210' : '0 0 640 170'}" role="img" aria-label="物価・景気・金利の移りかわり"></svg><p class="kn-legend"><i class="is-pi"></i>物価の上がり方 <i class="is-band"></i>目標の帯 <i class="is-r"></i>政策金利 <i class="is-g"></i>景気</p></div>
     <div class="kn-result" hidden></div>
     <div class="kn-learn">
       <p><b>金利を上げると</b>お金を借りにくくなり、家や機械を買う人が減って、景気は冷えます。物価の上がり方もおだやかに。下げると、その逆です。くわしくは<a href="glossary.html#monetary-policy">金融政策</a>・<a href="glossary.html#policy-rate">政策金利</a>へ。</p>
@@ -133,13 +135,13 @@
   };
 
   const drawChart = () => {
-    const W = 640, H = 170, L = 36, R = 12, T = 12, B = 24, lo = -2, hi = 6;
+    const W = N ? 360 : 640, H = N ? 210 : 170, L = N ? 46 : 36, R = 12, T = 12, B = N ? 36 : 24, lo = -2, hi = 6, BW = N ? 9 : 12;
     const X = i => L + i / TURNS * (W - L - R), Y = v => T + (1 - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo)) * (H - T - B);
     let s = `<rect class="kn-c-band" x="${L}" y="${Y(3)}" width="${W - L - R}" height="${Y(1) - Y(3)}"/>`;
-    for (let v = lo; v <= hi; v += 2) s += `<line class="kn-c-grid${v === 0 ? ' is-zero' : ''}" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="kn-c-ax" x="${L - 6}" y="${Y(v) + 3.5}">${v}%</text>`;
-    for (let i = 0; i <= TURNS; i += 4) s += `<text class="kn-c-ax is-x" x="${X(i)}" y="${H - 6}">${i / 4} 年</text>`;
+    for (let v = lo; v <= hi; v += 2) s += `<line class="kn-c-grid${v === 0 ? ' is-zero' : ''}" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="kn-c-ax" x="${L - 6}" y="${Y(v) + (N ? 5 : 3.5)}">${v}%</text>`;
+    for (let i = 0; i <= TURNS; i += 4) s += `<text class="kn-c-ax is-x" x="${X(i)}" y="${H - (N ? 8 : 6)}">${i / 4} 年</text>`;
     const h = st.hist;
-    h.forEach((p, i) => { const y0 = Y(0), y1 = Y(p.g); s += `<rect class="kn-c-g ${p.g >= 0 ? 'is-up' : 'is-dn'}" x="${X(i) - 6}" y="${Math.min(y0, y1)}" width="12" height="${Math.abs(y1 - y0)}" rx="2"/>`; });
+    h.forEach((p, i) => { const y0 = Y(0), y1 = Y(p.g); s += `<rect class="kn-c-g ${p.g >= 0 ? 'is-up' : 'is-dn'}" x="${X(i) - BW / 2}" y="${Math.min(y0, y1)}" width="${BW}" height="${Math.abs(y1 - y0)}" rx="2"/>`; });
     s += `<polyline class="kn-c-r" points="${h.map((p, i) => `${X(i)},${Y(p.rate)}` + (i < h.length - 1 ? ` ${X(i + 1)},${Y(p.rate)}` : '')).join(' ')}"/>`;
     s += `<polyline class="kn-c-pi" points="${h.map((p, i) => `${X(i)},${Y(p.pi)}`).join(' ')}"/>`;
     h.forEach((p, i) => { s += `<circle class="kn-c-pt${p.pi >= 1 && p.pi <= 3 ? '' : ' is-off'}" cx="${X(i)}" cy="${Y(p.pi)}" r="${i === h.length - 1 ? 5 : 3.2}"/>`; });

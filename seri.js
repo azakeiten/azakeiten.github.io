@@ -21,26 +21,29 @@
   ];
   const WHO = [['12', 'すし屋さん', '#3b5a78'], ['27', '料理屋さん', '#5f7f4e'], ['35', 'スーパー', '#8a5a2b'], ['48', '仲買人', '#7a4a6b']];
   const XS = [76, 198, 320, 442, 564];   // 0〜3 が仲買人、4 があなた
+  /* スマホ（幅 560 まで）は、名前を短くして、札・ふきだし・封筒と文字を大きくする（はじめに 1 回だけ決める） */
+  const N = matchMedia('(max-width: 560px)').matches;
+  const SHORT = ['すし屋', '料理屋', 'スーパー', '仲買人'];
 
   const figure = (i, col, num, you) => `<g class="sr-b${you ? ' is-you' : ''}" data-b="${i}" transform="translate(${XS[i]} 300)">
       <ellipse cx="0" cy="4" rx="34" ry="6" class="sr-shadow"/>
       <path d="M-26 0 Q-26 -44 0 -46 Q26 -44 26 0 Z" fill="${col}"/>
       <circle cx="0" cy="-60" r="17" class="sr-head"/>
       <path d="M-8 -60 h3 M5 -60 h3" class="sr-eye"/><path d="M-5 -52 Q0 -48 5 -52" class="sr-eye"/>
-      <g class="sr-pad"><path d="M16 -34 L30 -70" class="sr-arm"/><rect x="18" y="-108" width="30" height="34" rx="6" class="sr-paddle"/><text x="33" y="-85" class="sr-num">${num}</text></g>
-      <text y="22" class="sr-name">${you ? 'あなた' : WHO[i][1]}</text>
-      <g class="sr-say" transform="translate(-34 -120)"><rect x="-36" y="-16" width="72" height="24" rx="12"/><text y="1">はい</text></g>
-      <g class="sr-env" transform="translate(0 -150)"><rect x="-38" y="-18" width="76" height="34" rx="4"/><path d="M-38 -18 L0 4 L38 -18" class="sr-flap"/><text y="9" class="sr-env-t"></text></g>
+      <g class="sr-pad"><path d="M16 -34 L30 -70" class="sr-arm"/>${N ? '<rect x="12" y="-118" width="44" height="44" rx="7" class="sr-paddle"/><text x="34" y="-88" class="sr-num">' : '<rect x="18" y="-108" width="30" height="34" rx="6" class="sr-paddle"/><text x="33" y="-85" class="sr-num">'}${num}</text></g>
+      <text y="${N ? 30 : 22}" class="sr-name">${you ? 'あなた' : (N ? SHORT[i] : WHO[i][1])}</text>
+      <g class="sr-say" transform="translate(-34 -120)">${N ? '<rect x="-48" y="-22" width="96" height="34" rx="17"/><text y="3">はい</text>' : '<rect x="-36" y="-16" width="72" height="24" rx="12"/><text y="1">はい</text>'}</g>
+      <g class="sr-env" transform="translate(0 -150)">${N ? '<rect x="-58" y="-26" width="116" height="46" rx="5"/><path d="M-58 -26 L0 2 L58 -26" class="sr-flap"/><text y="13" class="sr-env-t"></text>' : '<rect x="-38" y="-18" width="76" height="34" rx="4"/><path d="M-38 -18 L0 4 L38 -18" class="sr-flap"/><text y="9" class="sr-env-t"></text>'}</g>
     </g>`;
 
   box.innerHTML = `
     <div class="sr-stage">
-      <svg class="sr-hall" viewBox="0 0 640 340" role="img" aria-label="せりの会場。まん中に値段の板、下に 5 人が札を持って並ぶ">
+      <svg class="sr-hall${N ? ' is-n' : ''}" viewBox="0 0 640 340" role="img" aria-label="せりの会場。まん中に値段の板、下に 5 人が札を持って並ぶ">
         <defs><radialGradient id="sr-lamp"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>
         <rect width="640" height="340" class="sr-bg"/>
         ${[120, 320, 520].map(x => `<g class="sr-lampg"><line x1="${x}" y1="0" x2="${x}" y2="22" class="sr-cord"/><circle cx="${x}" cy="60" r="90" fill="url(#sr-lamp)"/><path d="M${x - 16} 34 Q${x} 18 ${x + 16} 34 Z" class="sr-shade"/></g>`).join('')}
         <rect x="0" y="300" width="640" height="40" class="sr-floor"/>
-        <g class="sr-board"><rect x="180" y="18" width="280" height="92" rx="12"/><text x="320" y="44" class="sr-board-l">いまの値段</text><text x="320" y="92" class="sr-price">—</text></g>
+        <g class="sr-board"><rect x="180" y="18" width="280" height="92" rx="12"/><text x="320" y="${N ? 42 : 44}" class="sr-board-l">いまの値段</text><text x="320" y="${N ? 101 : 92}" class="sr-price">—</text></g>
         <g class="sr-gavel" transform="translate(498 64)"><g class="sr-gavel-h"><rect x="-6" y="-2" width="44" height="8" rx="3"/><rect x="30" y="-14" width="22" height="32" rx="5"/></g><rect x="20" y="22" width="44" height="10" rx="4" class="sr-block"/></g>
         <g class="sr-lot" transform="translate(320 160)"></g>
         ${WHO.map((w, i) => figure(i, w[2], w[0], false)).join('')}${figure(4, '#b5432f', '50', true)}

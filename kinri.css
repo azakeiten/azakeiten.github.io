@@ -113,5 +113,8 @@
 @media (max-width: 860px) { .kn[data-kinri] { grid-template-columns: 1fr; } .kn[data-kinri] .kn-learn { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .kn[data-kinri] .kn-news-h { font-size: 17px; } .kn[data-kinri] .kn-result { flex-direction: column; gap: 10px; } .kn[data-kinri] .kn-dial output { font-size: 32px; } }
 @media (prefers-reduced-motion: reduce) { .kn[data-kinri] *, .kn[data-kinri] *::before { animation: none !important; transition: none !important; } .kn-tag.is-up, .kn-tag.is-down { opacity: 1; } .kn-pw { transform: translateX(var(--x)); } }
-/* スマホで絵の中の文字を読みやすく（文字どうしが重ならない大きさを測って決めた） */
-@media (max-width: 560px) { .kn-chart text.kn-c-ax { font-size: 11.5px; } .kn-town text.kn-fac-t { font-size: 20px; } .kn-town .kn-shut text { font-size: 16px; } }
+/* スマホ用（kinri.js の N）：グラフはたて長、町は文字を大きく短く */
+@media (max-width: 560px) { .kn-chart text.kn-c-ax { font-size: 14px; } }
+.kn-town.is-n text.kn-fac-t { font-size: 22px; }
+.kn-town.is-n .kn-shut text { font-size: 24px; }
+.kn-town.is-n .kn-tag text { font-size: 17px; }

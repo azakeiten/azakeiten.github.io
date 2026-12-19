@@ -24,7 +24,7 @@
       <p class="sh-stamp" data-o="stamp" aria-live="polite"></p>
     </div>
     <div class="sh-chart-wrap">
-      <svg class="sh-chart" viewBox="0 0 340 240" role="img" aria-label="売上と費用のグラフ"></svg>
+      <svg class="sh-chart" viewBox="0 0 340 248" role="img" aria-label="売上と費用のグラフ"></svg>
       <p class="sh-legend"><span class="is-sales">売上</span><span class="is-cost">費用</span><span class="is-bep">損益分岐点</span></p>
     </div>
     <p class="sh-note" data-o="note"></p>
@@ -60,7 +60,7 @@
     // 黒字・赤字のすき間を塗る（いまの売れる数のところ）
     const gap = `<path class="sh-gap ${profit >= 0 ? 'is-plus' : 'is-minus'}" d="M${X(q)} ${Y(p * q)} L${X(q)} ${Y(f + c * q)}"/>`;
     const bepMark = bep <= MAXQ ? `<line x1="${X(bep)}" x2="${X(bep)}" y1="${T}" y2="${B}" class="sh-bep"/><circle cx="${X(bep)}" cy="${Y(p * bep)}" r="5" class="sh-bep-dot"/><text x="${X(bep) + 6}" y="${T + 10}" class="sh-bep-t">${bep} 個</text>` : '';
-    svg.innerHTML = `${grid}${xt}<text x="${R}" y="${B + 26}" class="sh-ax" text-anchor="end">売れた数（個）</text>
+    svg.innerHTML = `${grid}${xt}<text x="${R}" y="${B + 33}" class="sh-ax" text-anchor="end">売れた数（個）</text>
       <line x1="${X(0)}" y1="${Y(f)}" x2="${X(MAXQ)}" y2="${Y(f + c * MAXQ)}" class="sh-cost"/>
       <line x1="${X(0)}" y1="${Y(0)}" x2="${X(MAXQ)}" y2="${Y(p * MAXQ)}" class="sh-sales"/>
       ${bepMark}
@@ -102,7 +102,7 @@
 (function () {
   const box = document.querySelector('[data-shop]');
   if (!box) return;
-  if (!document.querySelector('link[href^="shgame.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'shgame.css?v=20261219g'; document.head.appendChild(l); }
+  if (!document.querySelector('link[href^="shgame.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'shgame.css?v=20261219h'; document.head.appendChild(l); }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const KEY = 'azakei_shop_best';
   const getB = () => { try { return +localStorage.getItem(KEY) || 0; } catch (e) { return 0; } };

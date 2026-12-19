@@ -20,6 +20,13 @@
     { k: 'A', nm: '窓ぎわの前', x: 140, y: 150 }, { k: 'B', nm: 'まん中の前', x: 300, y: 150 }, { k: 'C', nm: '廊下がわの前', x: 460, y: 150 },
     { k: 'D', nm: '窓ぎわの後ろ', x: 140, y: 290 }, { k: 'E', nm: 'まん中の後ろ', x: 300, y: 290 }, { k: 'F', nm: '廊下がわの後ろ', x: 460, y: 290 }
   ];
+  /* スマホ（幅 560 まで）は、たて長の教室にする（文字を大きく読めるように） */
+  const MQ = matchMedia('(max-width: 560px)');
+  let narrow = MQ.matches;
+  const WIDE = S.map(s => [s.x, s.y]), NARROW = [[65, 160], [180, 160], [295, 160], [65, 320], [180, 320], [295, 320]];
+  const layout = () => S.forEach((s, i) => { [s.x, s.y] = (narrow ? NARROW : WIDE)[i]; });
+  layout();
+  const SPLIT = nm => nm.replace(/の(前|後ろ)$/, '\n$1').split('\n');
   /* 人：pref はすわりたい順（左ほど上）。くじでは、i 番めの人が i 番めの席 */
   const P = [
     { nm: 'あなた', s: 'あ', c: '#b5432f', pref: 'DAEBFC', why: '窓ぎわの後ろで、外を見ていたい' },
@@ -47,7 +54,7 @@
     const [sx, sy] = shrink(a.x, a.y, cx, cy, 28), [ex, ey] = shrink(b.x, b.y, cx, cy, 30);
     return `M${sx.toFixed(1)} ${sy.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`;
   };
-  const roomSvg = () => `<svg viewBox="0 0 600 370" class="sg-room" role="img" aria-label="教室を上から見た図。前に黒板、左が窓、右が廊下。机が前に 3 つ、後ろに 3 つ">
+  const roomSvg = () => narrow ? roomSvgN() : `<svg viewBox="0 0 600 370" class="sg-room" role="img" aria-label="教室を上から見た図。前に黒板、左が窓、右が廊下。机が前に 3 つ、後ろに 3 つ">
     <defs><marker id="sg-ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
     <rect x="6" y="6" width="588" height="358" rx="16" class="sg-floor"/>
     <rect x="160" y="18" width="280" height="22" rx="4" class="sg-board"/><text x="300" y="34" class="sg-bt">黒板</text>
@@ -56,6 +63,17 @@
     ${S.map((s, i) => `<g class="sg-desk" data-s="${i}"><rect x="${s.x - 58}" y="${s.y + 8}" width="116" height="40" rx="8"/><text x="${s.x}" y="${s.y + 34}">${s.nm}</text></g>`).join('')}
     <g class="sg-arrows"></g>
     ${P.map((p, i) => `<g class="sg-tk" data-p="${i}" style="transform:translate(${S[i].x}px,${S[i].y - 6}px)"><circle r="23" fill="${p.c}"/><text y="7">${p.s}</text><g class="sg-rk"><circle cx="18" cy="-18" r="11"/><text x="18" y="-14"></text></g></g>`).join('')}
+  </svg>`;
+
+  const roomSvgN = () => `<svg viewBox="0 0 360 440" class="sg-room is-n" role="img" aria-label="教室を上から見た図。前に黒板、左が窓、右が廊下。机が前に 3 つ、後ろに 3 つ">
+    <defs><marker id="sg-ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+    <rect x="6" y="6" width="348" height="428" rx="16" class="sg-floor"/>
+    <rect x="90" y="16" width="180" height="28" rx="4" class="sg-board"/><text x="180" y="36" class="sg-bt">黒板</text>
+    ${[80, 180, 280].map(y => `<rect x="8" y="${y}" width="10" height="80" rx="3" class="sg-win"/>`).join('')}<text x="26" y="426" class="sg-side">窓</text>
+    <rect x="342" y="300" width="10" height="90" rx="3" class="sg-door"/><text x="334" y="426" class="sg-side" text-anchor="end">廊下</text>
+    ${S.map((s, i) => { const [a, b] = SPLIT(s.nm); return `<g class="sg-desk" data-s="${i}"><rect x="${s.x - 53}" y="${s.y + 14}" width="106" height="58" rx="8"/><text x="${s.x}" y="${s.y + 38}">${a}</text><text x="${s.x}" y="${s.y + 62}">${b}</text></g>`; }).join('')}
+    <g class="sg-arrows"></g>
+    ${P.map((p, i) => `<g class="sg-tk" data-p="${i}" style="transform:translate(${S[i].x}px,${S[i].y - 6}px)"><circle r="23" fill="${p.c}"/><text y="7">${p.s}</text><g class="sg-rk"><circle cx="19" cy="-19" r="13"/><text x="19" y="-14"></text></g></g>`).join('')}
   </svg>`;
 
   /* ---------- 画面 ---------- */
@@ -167,6 +185,14 @@
     box.querySelectorAll('.sg-seg button, .sg-go button').forEach(b => { b.disabled = false; }); busy = false;
   };
 
+  const relayout = () => {
+    if (MQ.matches === narrow) return;
+    if (busy) { setTimeout(relayout, 400); return; }
+    narrow = MQ.matches; layout();
+    const old = $('.sg-room'); old.insertAdjacentHTML('afterend', roomSvg()); old.remove();
+    arrows([]); place();
+  };
+  if (MQ.addEventListener) MQ.addEventListener('change', relayout);
   box.addEventListener('click', e => {
     if (busy) return;
     const m = e.target.closest('[data-m]');

@@ -101,3 +101,4 @@
   .wr-pay { font-size: 23px; }
 }
 @media (prefers-reduced-motion: reduce) { .wr *, .wr *::before { animation: none !important; transition: none !important; } }
+@media (max-width: 560px) { .wr-p text { font-size: 23px; } }
