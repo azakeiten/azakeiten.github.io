@@ -8,7 +8,7 @@
 (function () {
   const box = document.querySelector('[data-trophy]');
   if (!box) return;
-  if (!document.querySelector('link[href^="trophy.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'trophy.css?v=20261220a'; document.head.appendChild(l); }
+  if (!document.querySelector('link[href^="trophy.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'trophy.css?v=20261220b'; document.head.appendChild(l); }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* [棚, id, 一字, 名前, 記録のキー, 単位, 配列の長さで数える] */
   const T = [
@@ -119,7 +119,8 @@
     ['lab','touban','番','いやな当番、どう分ける？','azakei_touban','/ 3',0],
     ['lab','sekigae','席','席がえ、交換したら全員得する？','azakei_sekigae','/ 3',0],
     ['lab','warikan','勘','打ち上げの割り勘、頼みすぎる？','azakei_warikan','/ 3',0],
-    ['lab','bokin','寄','募金、「同じ額を足します」は効く？','azakei_bokin','/ 3',0]
+    ['lab','bokin','寄','募金、「同じ額を足します」は効く？','azakei_bokin','/ 3',0],
+    ['lab','shimekiri','締','文化祭の準備、締め切りはいつにする？','azakei_shimekiri','/ 3',0]
   ];
   const raw = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const arr = k => { try { const v = JSON.parse(raw(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };

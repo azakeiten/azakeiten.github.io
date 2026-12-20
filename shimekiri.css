@@ -1,0 +1,74 @@
+/* shimekiri.css — 経済ラボ「文化祭の準備、締め切りはいつにする？」（shimekiri.js がつくる部品の見た目） */
+.dl { --dl-ink: #2a2118; --dl-sub: #6b5a44; --dl-paper: #fffaf1; --dl-line: #ecdcc0; --dl-shu: #b5432f;
+  display: grid; gap: 16px; color: var(--dl-ink); }
+.dl-mis { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.dl-mis li { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #f6ecdc; font-size: 13px; font-weight: 700; border: 1.5px dashed #d2b98f; color: var(--dl-ink); }
+.dl-mis li.is-done { background: #e3f1e6; border-style: solid; border-color: #7ab48a; }
+.dl-chk { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #b89a6a; flex: none; }
+.dl-mis li.is-done .dl-chk { background: #2f7a52; border-color: #2f7a52; box-shadow: inset 0 0 0 3px #e3f1e6; }
+.dl-step { display: grid; gap: 14px; padding: 18px; border-radius: 22px; background: var(--dl-paper); box-shadow: inset 0 0 0 1px var(--dl-line), 0 10px 28px rgba(60, 30, 15, .12); }
+.dl-seg { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 14px; background: #f1e4cc; }
+.dl-seg button { flex: 1 1 auto; min-height: 44px; padding: 8px 14px; border: 0; border-radius: 11px; background: transparent; color: var(--dl-sub); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.dl-seg button[aria-pressed="true"] { background: #3a2a1c; color: #fff3d6; box-shadow: 0 3px 8px rgba(40, 20, 5, .25); }
+.dl-hint { margin: 0; font-size: 13.5px; line-height: 1.75; color: var(--dl-sub); }
+.dl-pick { display: grid; gap: 8px; }
+.dl-pick[hidden] { display: none; }
+.dl-pick label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+.dl-pick select { min-height: 44px; padding: 6px 10px; border-radius: 10px; border: 1.5px solid #d2b98f; background: #fff; color: var(--dl-ink); font: inherit; font-size: 14px; }
+.dl-seal { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; color: #fff; font-size: 14px; font-weight: 800; font-family: 'Shippori Mincho', serif; flex: none; }
+.dl-team { display: flex; flex-wrap: wrap; gap: 6px; }
+.dl-team span { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--dl-line); font-size: 13px; font-weight: 800; }
+.dl-team i { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #3a2a1c; color: #fff3d6; font-style: normal; font-size: 12px; }
+.dl-team small { font-size: 12px; font-weight: 600; color: var(--dl-sub); }
+.dl-cal { display: grid; gap: 6px; }
+.dl-wk { display: grid; grid-template-columns: 3.4em repeat(7, minmax(0, 1fr)); gap: 4px; align-items: stretch; }
+.dl-wl { display: grid; place-items: center; font-size: 12px; font-weight: 800; color: var(--dl-sub); }
+.dl-day { position: relative; display: flex; flex-direction: column; gap: 3px; min-height: 92px; padding: 5px 4px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px var(--dl-line); transition: background .3s; }
+.dl-day > b { font-family: 'DM Sans', sans-serif; font-size: 12px; color: #9a8466; line-height: 1; }
+.dl-day.is-due { box-shadow: inset 0 0 0 2px var(--dl-shu); }
+.dl-day.is-busy { background: #fbe7dc; }
+.dl-flag { position: absolute; top: 3px; right: 3px; display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 3px; border-radius: 5px; background: var(--c); color: #fff; font-size: 12px; font-weight: 800; }
+.dl-flag + .dl-flag { right: 25px; } .dl-flag + .dl-flag + .dl-flag { right: 47px; }
+.dl-work { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 14px; }
+.dl-work i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--c); color: #fff; font-style: normal; font-size: 12px; font-weight: 800; animation: dl-pop .35s cubic-bezier(.3, 1.6, .5, 1); }
+.dl-work i.is-hurry { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #e0412b; }
+.dl-done { margin-top: auto; padding: 2px 4px; border-radius: 5px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--c); color: var(--c); font-size: 11.5px; font-weight: 800; text-align: center; line-height: 1.3; }
+@keyframes dl-pop { from { transform: scale(.2); opacity: 0; } }
+.dl-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; font-size: 12.5px; color: var(--dl-sub); }
+.dl-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.dl-legend i { width: 14px; height: 14px; border-radius: 4px; }
+.dl-legend i.is-hurry { background: #fff; box-shadow: inset 0 0 0 2px #e0412b; }
+.dl-cap { margin: 0; padding: 10px 14px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--dl-line); font-size: 14px; font-weight: 700; min-height: 1.6em; }
+.dl-go { display: grid; }
+.dl-run { min-height: 52px; border: 0; border-radius: 14px; background: var(--dl-shu); color: #fff; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: 0 5px 0 #7d2a1c; }
+.dl-run:disabled, .dl-seg button:disabled, .dl-pick select:disabled { opacity: .55; cursor: default; }
+.dl-out { display: grid; gap: 10px; }
+.dl-out:empty { display: none; }
+.dl-sum { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.dl-sum span { display: grid; gap: 2px; padding: 10px 12px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px #f1e6d2; font-size: 12.5px; color: var(--dl-sub); font-weight: 700; }
+.dl-sum b { font-family: 'DM Sans', sans-serif; font-size: 22px; color: var(--dl-ink); line-height: 1.2; }
+.dl-sum b.is-bad { color: #c0392b; }
+.dl-sum small { font-size: 12px; color: var(--dl-sub); }
+.dl-why { margin: 0; font-size: 14px; line-height: 1.85; }
+.dl-win { display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 14px; border-radius: 12px; background: #e3f1e6; color: #1f5a3a; font-size: 14px; font-weight: 800; }
+.dl-win span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #2f7a52; color: #fff; font-size: 13px; flex: none; }
+.dl-ph { margin: 0 0 6px; font-size: 14px; font-weight: 800; }
+.dl-cmp[hidden] { display: none; }
+.dl-tw { overflow-x: auto; }
+.dl-cmp table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: #fff; border-radius: 12px; overflow: hidden; }
+.dl-cmp th, .dl-cmp td { padding: 9px 10px; border-bottom: 1px solid #f1e6d2; text-align: left; }
+.dl-cmp thead th { background: #f6ecdc; font-size: 12.5px; }
+@media (max-width: 560px) {
+  .dl-step { padding: 12px; }
+  .dl-wk { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+  .dl-wl { grid-column: 1 / -1; justify-items: start; padding: 2px 2px 0; }
+  .dl-day { min-height: 86px; padding: 4px 2px; }
+  .dl-work { gap: 2px; justify-content: center; }
+  .dl-work i { width: 18px; height: 18px; font-size: 11px; border-radius: 5px; }
+  .dl-flag { min-width: 18px; height: 18px; font-size: 11px; }
+  .dl-flag + .dl-flag { right: 3px; top: 23px; } .dl-flag + .dl-flag + .dl-flag { right: 3px; top: 43px; }
+  .dl-done { font-size: 11px; padding: 1px 2px; }
+  .dl-sum { gap: 6px; } .dl-sum span { padding: 8px; font-size: 11.5px; } .dl-sum b { font-size: 18px; }
+  .dl-cmp th, .dl-cmp td { padding: 7px 6px; font-size: 12.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .dl-work i { animation: none; } }

@@ -1040,7 +1040,7 @@ try {
     if (np) items.push(`<a href="#newplay">前に来たときから、新しく遊べるものが <b>${np}</b> こふえています</a>`);
     // トロフィー棚：ためした遊びの数（あそび場と経済ラボ）
     const tried = new Set([].concat(get('azakei_play_tried', []) || [], get('azakei_lab_tried', []) || []).map(String)).size;
-    if (tried) items.push(`<a href="mypage.html#trophy">トロフィー棚：108の遊びと実験のうち <b>${Math.min(108, tried)}</b> をためしました</a>`);
+    if (tried) items.push(`<a href="mypage.html#trophy">トロフィー棚：109の遊びと実験のうち <b>${Math.min(109, tried)}</b> をためしました</a>`);
     // すき間ノート：実験で見つけた仕組みのすき間の数
     const sn = (get('azakei_sukima_note', []) || []).length;
     if (sn) items.push(`<a href="mypage.html#sukimanote">すき間ノート：見つけたすき間 <b>${sn}</b> 個</a>`);
@@ -1418,7 +1418,7 @@ try {
 /* 「1 分でわかる麻経」スライド：[data-deck] を押したとき・#deck で来たときだけ deck.js を読みこむ */
 (function() {
   let loading = null;
-  const V = '20261220a';
+  const V = '20261220b';
   const css = () => new Promise(ok => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'deck.css?v=' + V; l.onload = l.onerror = ok; document.head.appendChild(l); });
   const js = () => new Promise((ok, ng) => { const s = document.createElement('script'); s.src = 'deck.js?v=' + V; s.onload = ok; s.onerror = ng; document.body.appendChild(s); });
   const load = () => loading || (loading = Promise.all([css(), js()]).catch(e => { loading = null; throw e; }));
@@ -1444,7 +1444,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-tour]'); if (!b) return;
   e.preventDefault();
   if (window.AZAKEI_TOUR) { window.AZAKEI_TOUR.start(); return; }
-  const s = document.createElement('script'); s.src = 'tour.js?v=20261220a'; s.onload = () => window.AZAKEI_TOUR && window.AZAKEI_TOUR.start(); document.body.appendChild(s);
+  const s = document.createElement('script'); s.src = 'tour.js?v=20261220b'; s.onload = () => window.AZAKEI_TOUR && window.AZAKEI_TOUR.start(); document.body.appendChild(s);
 });
 
 /* [data-until="YYYY-MM-DD"]：その日まで「あと ○ 日」を出す（過ぎたら出さない） */

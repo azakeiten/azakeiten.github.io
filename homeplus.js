@@ -77,6 +77,7 @@
       ['席', 'sekigae', '席がえ、交換したら全員得する？', '交換は、2 人ずつで十分？'],
       ['勘', 'warikan', '打ち上げの割り勘、頼みすぎる？', '割り勘だと、なぜ頼みすぎる？'],
       ['寄', 'bokin', '募金、「同じ額を足します」は効く？', '「2 倍足します」なら、もっと集まる？'],
+      ['締', 'shimekiri', '文化祭の準備、締め切りはいつにする？', '締め切りを全部「最後の日」にすると、どうなる？'],
       ['委', 'iinkai', '委員会決め、正直に書くと損をする？', '決め方しだいで、正直者が損をする？'],
       ['池', 'ike', 'みんなの池', '自分だけ多めにとったら、池はどうなる？'],
       ['渋', 'jutai', '朝の道路、どうすいてもらう？', '道路に料金をかけると、みんな早く着く？'],
@@ -111,7 +112,7 @@
     const course = ['azakei_sukima', 'azakei_sekkei', 'azakei_kasa', 'azakei_village'].filter(k => { try { return localStorage.getItem(k) !== null; } catch (e) { return false; } }).length;
     if (triedN || sn) {
       const tile = (n, of, t, href) => `<li><a href="${href}"><b>${n}<small>/ ${of}</small></b><span>${t}</span><i style="--v:${Math.min(1, n / of)}" aria-hidden="true"></i></a></li>`;
-      me.innerHTML = `<p class="fin-me-h">あなたの仕組みづくり</p><ul>${tile(Math.min(108, triedN), 108, 'ためした遊びと実験', 'mypage.html#trophy')}${tile(Math.min(66, sn), 66, '見つけたすき間', 'mypage.html#sukimanote')}${tile(course, 4, '仕組みづくりの 4 ステップ', '#rule')}</ul><p class="fin-me-next">すき間を見つけたら、次はあなたのしかけを。<a href="azakei.html#ideabox">しかけのアイデア箱へ<span aria-hidden="true">→</span></a></p>`;
+      me.innerHTML = `<p class="fin-me-h">あなたの仕組みづくり</p><ul>${tile(Math.min(109, triedN), 109, 'ためした遊びと実験', 'mypage.html#trophy')}${tile(Math.min(69, sn), 69, '見つけたすき間', 'mypage.html#sukimanote')}${tile(course, 4, '仕組みづくりの 4 ステップ', '#rule')}</ul><p class="fin-me-next">すき間を見つけたら、次はあなたのしかけを。<a href="azakei.html#ideabox">しかけのアイデア箱へ<span aria-hidden="true">→</span></a></p>`;
       me.hidden = false;
     }
   }
