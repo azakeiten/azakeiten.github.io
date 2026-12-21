@@ -1,0 +1,38 @@
+/* bpfile.css — マイページ「設計図ファイル」（bpfile.js がつくる部品の見た目） */
+.bf { display: grid; gap: 18px; }
+.bf-head { display: grid; gap: 10px; }
+.bf-eye { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: #3f86c9; }
+.bf-eye span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: #24598f; color: #fff; font-family: 'Shippori Mincho', serif; transform: rotate(-8deg); }
+.bf-title { margin: 0; font-family: 'Shippori Mincho', serif; font-size: clamp(22px, 3.4vw, 32px); font-weight: 800; line-height: 1.5; color: inherit; }
+.bf-lead { margin: 0; max-width: 46em; font-size: 14.5px; line-height: 1.85; color: inherit; opacity: .9; }
+.bf-meter { margin: 0; display: flex; align-items: baseline; gap: 4px; }
+.bf-meter b { font-family: 'DM Sans', sans-serif; font-size: 40px; line-height: 1; color: #3f86c9; }
+.bf-meter span { font-size: 15px; font-weight: 800; color: inherit; opacity: .85; }
+.bf-bar { height: 10px; border-radius: 999px; background: rgba(63, 134, 201, .2); overflow: hidden; max-width: 420px; }
+.bf-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #24598f, #3f86c9); }
+.bf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.bf-c a { position: relative; display: grid; align-content: start; gap: 6px; min-height: 150px; height: 100%; padding: 14px 14px 12px; border-radius: 8px; text-decoration: none; color: #6b5a44; background: #fbf6ec; border: 2px dashed #d9c7a6; transition: transform .2s, box-shadow .2s; }
+.bf-c a:hover, .bf-c a:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(40, 30, 10, .14); }
+.bf-c b { font-family: 'Shippori Mincho', serif; font-size: 15px; line-height: 1.5; color: inherit; padding-right: 44px; }
+.bf-c small { margin-top: auto; font-size: 12px; font-weight: 700; }
+.bf-st { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; border: 2px dashed #cdb68f; font-family: 'Shippori Mincho', serif; font-size: 21px; font-weight: 800; color: #cdb68f; }
+.bf-c.is-on a { color: #eaf3ff; border: 0;
+  background: linear-gradient(rgba(255, 255, 255, .09) 1px, transparent 1px) 0 0 / 14px 14px, linear-gradient(90deg, rgba(255, 255, 255, .09) 1px, transparent 1px) 0 0 / 14px 14px, linear-gradient(160deg, #24598f, #163f6b);
+  box-shadow: inset 0 0 0 1.5px rgba(234, 243, 255, .35), inset 0 0 0 6px #1b4a7c, 0 6px 16px rgba(22, 63, 107, .25); }
+.bf-c.is-on b { color: #fff; }
+.bf-c.is-on small { color: #ffd88a; }
+.bf-c.is-on .bf-st { border: 3px solid #e0412b; background: rgba(255, 245, 240, .94); color: #e0412b; transform: rotate(-10deg); box-shadow: inset 0 0 0 2px rgba(255, 245, 240, .94), inset 0 0 0 3.5px #e0412b; }
+.is-wait .bf-c.is-on .bf-st { opacity: 0; transform: rotate(-28deg) scale(2.4); }
+.is-go .bf-c.is-on .bf-st { animation: bf-stamp .34s cubic-bezier(.5, 0, .7, 1) backwards; }
+.is-go .bf-c.is-on:nth-child(2) .bf-st { animation-delay: .12s; } .is-go .bf-c.is-on:nth-child(3) .bf-st { animation-delay: .24s; }
+.is-go .bf-c.is-on:nth-child(4) .bf-st { animation-delay: .36s; } .is-go .bf-c.is-on:nth-child(n+5) .bf-st { animation-delay: .48s; }
+@keyframes bf-stamp { from { opacity: 0; transform: rotate(-28deg) scale(2.4); } }
+.bf-note { margin: 0; font-size: 12.5px; color: inherit; opacity: .75; }
+@media (max-width: 560px) {
+  .bf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .bf-c a { min-height: 136px; padding: 12px 10px 10px; }
+  .bf-c b { font-size: 14px; padding-right: 0; padding-top: 40px; }
+  .bf-st { width: 36px; height: 36px; font-size: 19px; left: 10px; right: auto; }
+  .bf-meter b { font-size: 34px; }
+}
+@media (prefers-reduced-motion: reduce) { .bf-c a { transition: none; } .is-go .bf-c.is-on .bf-st { animation: none; } }

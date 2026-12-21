@@ -558,9 +558,47 @@
   };
   const ver = (document.currentScript && document.currentScript.src.split('v=')[1]) || '1';
   const VO = () => window.AZAKEI_VOICE ? Promise.resolve(window.AZAKEI_VOICE) : new Promise(r => { const s = document.createElement('script'); s.src = 'voice.js?v=' + ver; s.onload = () => r(window.AZAKEI_VOICE || null); s.onerror = () => r(null); document.head.appendChild(s); });
+  /* ---------- 設計図の完成（目標を全部達成したとき：'top' の文字で呼ばれたとき） ----------
+     青い方眼の「仕組みの設計図」に、その実験の一文字のはんこが押される。1 回押すと azakei_blueprints に記録
+     ・Esc・背景・「とじる」で閉じる。7 秒たつと自動で閉じる（ボタンにさわっていれば閉じない）。動きを減らす設定では、はんこは動かない */
+  const blueprint = key => {
+    const a = document.querySelector(`.am a[href="#${key}"]`); if (!a || document.querySelector('.bp-wrap')) return;
+    const seal = (a.querySelector('.am-s') || {}).textContent || '';
+    const title = (a.querySelector('b') || {}).textContent || '';
+    if (!seal || !title) return;
+    const sec = document.getElementById(key), no = sec && sec.querySelector('.lab-no') ? sec.querySelector('.lab-no').textContent.trim() : '';
+    let list = []; try { list = JSON.parse(localStorage.getItem('azakei_blueprints') || '[]'); } catch (e) {}
+    if (!list.includes(key)) { list.push(key); try { localStorage.setItem('azakei_blueprints', JSON.stringify(list)); } catch (e) {} }
+    const n = list.indexOf(key) + 1, d = new Date(), day = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+    const back = document.activeElement;
+    const w = document.createElement('div');
+    w.className = 'bp-wrap';
+    w.innerHTML = `<div class="bp" role="dialog" aria-modal="true" aria-labelledby="bp-t">
+      <div class="bp-sheet">
+        <p class="bp-k"><span>仕組みの設計図</span><span>${day}</span></p>
+        <svg class="bp-draw" viewBox="0 0 300 70" aria-hidden="true"><path d="M10 50 H110 M110 50 V20 H190 V50 H290" /><circle cx="110" cy="50" r="5" /><circle cx="190" cy="50" r="5" /><path d="M150 20 V8 M140 8 H160" /></svg>
+        ${no ? `<p class="bp-no">${no}</p>` : ''}
+        <h2 class="bp-t" id="bp-t">${title}</h2>
+        <p class="bp-m">3 つの目標を、ぜんぶ達成。<br>この仕組みの<b>すき間</b>まで見つけました。</p>
+        <p class="bp-n">あなたの設計図　<b>${n}</b> 枚め</p>
+        <div class="bp-stamp" aria-hidden="true"><span>${seal}</span></div>
+      </div>
+      <div class="bp-act"><a class="bp-go" href="mypage.html#bpfile">設計図ファイルを見る</a><button type="button" class="bp-x">とじる</button></div>
+    </div>`;
+    document.body.appendChild(w);
+    const close = () => { if (!w.isConnected) return; w.classList.add('is-out'); setTimeout(() => w.remove(), reduceM ? 0 : 260); document.removeEventListener('keydown', onKey); if (back && back.focus) back.focus({ preventScroll: true }); };
+    const onKey = e => { if (e.key === 'Escape') close(); if (e.key === 'Tab') { const f = [...w.querySelectorAll('a, button')], i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } } };
+    document.addEventListener('keydown', onKey);
+    w.addEventListener('click', e => { if (e.target === w || e.target.closest('.bp-x')) close(); });
+    let touched = false; w.addEventListener('pointerdown', () => { touched = true; }); w.addEventListener('focusin', e => { if (e.target.closest('.bp-go')) touched = true; });
+    setTimeout(() => { if (!touched) close(); }, 7000);
+    requestAnimationFrame(() => { w.classList.add('is-in'); w.querySelector('.bp-x').focus({ preventScroll: true }); });
+  };
+  const reduceM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.AZAKEI_TALK = (box, key, idx, n) => {
     const set = LINES[key]; if (!box || !set) return;
     const tier = typeof idx === 'string' ? idx : idx <= 0 ? 'top' : idx >= n - 1 ? 'low' : 'mid', text = set[tier];
+    if (idx === 'top') setTimeout(() => blueprint(key), 900);
     // 聞いたひとことを記録（マイページの「お札マンのことば帳」で見られる）
     try { const o = JSON.parse(localStorage.getItem('azakei_talk_seen') || '{}'); o[key] = o[key] || []; if (!o[key].includes(tier)) { o[key].push(tier); localStorage.setItem('azakei_talk_seen', JSON.stringify(o)); } } catch (e) {}
     const el = document.createElement('div');

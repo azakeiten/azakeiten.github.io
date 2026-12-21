@@ -49,5 +49,9 @@ for my $cls (qw(asb-kin asb-end mk-steps)) {
   my $has = $css =~ /\.\Q$cls\E\b/ || grep { rd($_) =~ /\.\Q$cls\E\b/ } glob '*.css';
   push @bad, "見た目：.$cls の CSS がどこにもない" unless $has;
 }
+# 「決め方」の実験の数（ページの上の数字）が、本当の数（data-cat に rule がある実験）と合っているか
+{ my $rn = () = $sim =~ /<li data-cat="[^"]*\brule\b[^"]*"[^>]*><a href="#/g; my ($shown) = $sim =~ /<b data-count>(\d+)<\/b>こは「決め方」の実験/; push @bad, "数：「決め方」の実験 $shown → 本当は $rn" if !defined $shown || $shown != $rn; }
+# 設計図ファイル（bpfile.js）に、目標をぜんぶ達成すると設計図が出る実験（AZAKEI_TALK(…, 'キー', 'top')）が、全部入っているか
+{ my $bp = rd('bpfile.js'); for my $js (glob '*.js') { next if $js eq 'labtalk.js'; my $t = rd($js); while ($t =~ /AZAKEI_TALK\([^;]*?'([a-z]+)', 'top'\)/g) { my $k = $1; next if $k eq 'himitsu'; push @bad, "設計図ファイル：$k（$js）が bpfile.js にない" unless $bp =~ /\['$k', /; } } }
 if (@bad) { print "$_\n" for @bad; print "実験の点検：", scalar(@bad), " 件を直してください\n"; exit 1 }
 print "実験の点検：問題なし（経済ラボ ", scalar(@ids), " の実験）\n";
