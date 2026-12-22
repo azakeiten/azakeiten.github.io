@@ -8,7 +8,7 @@
 (function () {
   const box = document.querySelector('[data-trophy]');
   if (!box) return;
-  if (!document.querySelector('link[href^="trophy.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'trophy.css?v=20261222b'; document.head.appendChild(l); }
+  if (!document.querySelector('link[href^="trophy.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'trophy.css?v=20261222c'; document.head.appendChild(l); }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* [棚, id, 一字, 名前, 記録のキー, 単位, 配列の長さで数える] */
   const T = [
@@ -121,7 +121,8 @@
     ['lab','warikan','勘','打ち上げの割り勘、頼みすぎる？','azakei_warikan','/ 3',0],
     ['lab','bokin','寄','募金、「同じ額を足します」は効く？','azakei_bokin','/ 3',0],
     ['lab','shimekiri','締','文化祭の準備、締め切りはいつにする？','azakei_shimekiri','/ 3',0],
-    ['lab','shoki','初','申しこみ用紙、はじめから○がついていたら？','azakei_shoki','/ 3',0]
+    ['lab','shoki','初','申しこみ用紙、はじめから○がついていたら？','azakei_shoki','/ 3',0],
+    ['lab','norikae','乗','連絡アプリ、みんなで乗りかえられる？','azakei_norikae','/ 3',0]
   ];
   const raw = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const arr = k => { try { const v = JSON.parse(raw(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };

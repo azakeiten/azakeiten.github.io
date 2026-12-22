@@ -18,7 +18,7 @@
     'sim#bokin': '募金、「同じ額を足します」は効く？', 'sim#jitensha': 'シェアサイクル、なぜ坂の上に自転車がない？', 'sim#kasa': '貸し傘、なぜ消える？',
     'sim#hyouka': 'フリマの★評価、信じていい？', 'sim#gurafu': 'グラフのうそを見破れ', 'sim#receipt': 'レシートの中の税金', 'quiz#lemon': 'フリマのなぞ',
     'sim#tsuuka': 'お祭りの券の工房', 'sim#chiiki': 'めぐる町のお金', 'sim#crypto': '暗号資産とブロックチェーン',
-    'sim#shoki': '申しこみ用紙、はじめから○がついていたら？', 'sim#shimekiri': '文化祭の準備、締め切りはいつにする？'
+    'sim#shoki': '申しこみ用紙、はじめから○がついていたら？', 'sim#shimekiri': '文化祭の準備、締め切りはいつにする？', 'sim#norikae': '連絡アプリ、みんなで乗りかえられる？'
   };
   /* 世界の仕組み：[名前, リンク]。1 冊め＝azakei.html#zukan、2 冊め＝このページのカード */
   const Z1 = 'azakei.html#zukan';
@@ -32,7 +32,7 @@
     { s: '足', nm: '足す・ごほうび', c: '#b5432f', labs: ['sim#bokin', 'sim#jitensha', 'sim#kasa', 'sim#cf'], world: [['空き容器のデポジット', Z1], ['ふるさと納税', Z1]] },
     { s: '見', nm: '見える化と評判', c: '#6b5a44', labs: ['sim#hyouka', 'sim#gurafu', 'sim#receipt', 'quiz#lemon'], world: [['便器の中のハエの絵', Z1], ['信号の待ち時間の表示', Z1]] },
     { s: '券', nm: '券やポイントを回す', c: '#a77b16', labs: ['sim#tsuuka', 'sim#chiiki', 'sim#crypto'], world: [] },
-    { s: '形', nm: '選ぶ場面の形を変える', c: '#3a6f5c', labs: ['sim#shoki', 'sim#shimekiri'], world: [['年金の自動加入', Z1], ['IC カードの乗車', Z1]] }
+    { s: '形', nm: '選ぶ場面の形を変える', c: '#3a6f5c', labs: ['sim#shoki', 'sim#shimekiri', 'sim#norikae'], world: [['年金の自動加入', Z1], ['IC カードの乗車', Z1]] }
   ];
   /* 外の輪の点：部品の順に、はじめて出てきたところへ置く（近い部品の近くにならぶ） */
   const DOTS = [], at = {};
