@@ -164,5 +164,6 @@
   };
   bs.forEach(b => b.addEventListener('click', () => { choice = b.dataset.pick; try { localStorage.setItem(KEY, choice); } catch (e) {} show(); kick(); }));
   show();
+  window.AZAKEI_200 = { P, SEAT };   // 決まりの設計台（chougou.js）でも、同じ 200 人をつかう
   root.classList.add('is-ready');
 })();

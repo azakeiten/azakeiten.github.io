@@ -28,8 +28,8 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="p-monogatari.min.css?v=20261223a" />
-  <link rel="stylesheet" href="monogatari.css?v=20261223a" />
+  <link rel="stylesheet" href="p-monogatari.min.css?v=20261223b" />
+  <link rel="stylesheet" href="monogatari.css?v=20261223b" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S1YQ2P951D"></script>
   <script>
@@ -98,21 +98,32 @@
       <article class="mg-s" id="mg-owari" data-s="owari"><div class="mg-card">
         <h2>決まりは、だれかがつくった。<span class="keep-phrase">だから、つくり直せる。</span></h2>
         <p>麻経は、経済を手がかりに、新しい仕組みを自分たちでつくる同好会です。</p>
-        <p class="mg-ends"><a class="mg-link" href="sim.html#koubou">工房で、仕組みをつくる</a><a class="mg-link is-sub" href="sekai.html">世界の決め方を見る</a><a class="mg-link is-sub" href="about.html">麻経を知る</a></p>
+        <p class="mg-ends"><a class="mg-link" href="#dai">自分で、決まりをつくる</a><a class="mg-link is-sub" href="sekai.html">世界の決め方を見る</a><a class="mg-link is-sub" href="about.html">麻経を知る</a></p>
       </div></article>
     </div>
   </main>
+
+  <!-- 決まりの設計台（chougou.js）：物語と同じ 200 人に、自分で組み合わせた決まりを当てはめる -->
+  <section class="cg-sec" id="dai">
+    <div class="container">
+      <div class="cg-head"><h2><span class="keep-phrase">こんどは、あなたが</span><span class="keep-phrase">決まりをつくる</span></h2><p>4 つから選ぶだけが、決め方ではありません。同じ 60 席でも、ここは来た順、ここはくじ、と分けられます。札をはりかえると、同じ 200 人がすぐに動きます。</p></div>
+      <div data-chougou></div>
+      <noscript><p>決まりの設計台は、JavaScript をオンにすると使えます。</p></noscript>
+      <p class="cg-note">値段の席は前売りで先に決まり、のこりの人でくじを引き、それでも入れない人が当日の朝にならぶ、という順で計算しています。待った時間は、ならんだ人の分だけを数えます。図の点線は、ぜんぶ「来た順」にしたときです。名前と決まりは、この端末の中にだけのこります。</p>
+    </div>
+  </section>
   <p class="mg-foot">200 人の見たい気もち・来た時刻・財布のお金は、すべてたとえです（決まった乱数でつくり、4 つの決まりとも同じ 200 人で計算）。来た時刻には、見たい気もちが少しだけ影響するようにしました。入れかえ制の順番は、くじで決めています。</p>
 
   <footer id="site-footer"></footer>
 
-  <script src="curtain.js?v=20261223a"></script>
-  <script src="content.js?v=20261223a"></script>
-  <script src="layout.js?v=20261223a"></script>
-  <script src="brand.js?v=20261223a"></script>
-  <script src="nav.js?v=20261223a"></script>
-  <script src="reveal.js?v=20261223a"></script>
-  <script src="monogatari.js?v=20261223a"></script>
-  <script src="site.js?v=20261223a"></script>
+  <script src="curtain.js?v=20261223b"></script>
+  <script src="content.js?v=20261223b"></script>
+  <script src="layout.js?v=20261223b"></script>
+  <script src="brand.js?v=20261223b"></script>
+  <script src="nav.js?v=20261223b"></script>
+  <script src="reveal.js?v=20261223b"></script>
+  <script src="monogatari.js?v=20261223b"></script>
+  <script src="chougou.js?v=20261223b"></script>
+  <script src="site.js?v=20261223b"></script>
 </body>
 </html>
