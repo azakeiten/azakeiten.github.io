@@ -64,8 +64,9 @@
     { group: '参加する', en: 'Join', pages: [
       { ico: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.6M12 16.8v.2', href: 'diagnosis.html',  ja: 'エコノミスト診断',  en: 'Type Test', desc: 'YES か NO で、あなたの投資家タイプがわかる。', img: 'photos/room-diagnosis.jpg', badge: 'NEW' },
       { ico: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9 9h6M9 12h6M12 6v12', href: 'quiz.html',       ja: '経済のあそび場',    en: 'Play',      desc: '億万長者クイズなど、遊んで学ぶ。', img: 'photos/board-special.jpg', badge: 'NEW' },
-      { ico: 'M4 19h16M7 16v-5M12 16V7M17 16v-8', href: 'sim.html',        ja: '経済ラボ', en: 'Lab', desc: 'シミュレーターとゲームで、経済を手で動かす。', img: 'photos/board-special.jpg', badge: 'NEW' },
+      { ico: 'M4 19h16M7 16v-5M12 16V7M17 16v-8', href: 'sim.html',        ja: '経済ラボ', en: 'Lab', desc: '決まりを 1 つ変えると、人の動きはどう変わる？', img: 'photos/board-special.jpg', badge: 'NEW' },
       { ico: 'M4 7h16M4 12h16M4 17h16M8 5v4M15 10v4M11 15v4', href: 'rosen.html',      ja: '経済の路線図', en: 'Map', desc: '体験を 5 つの路線の駅に。ためした駅には「済」。', img: 'photos/board-special.jpg', badge: 'NEW' },
+      { ico: 'M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z', href: 'sekai.html',      ja: '決め方の図鑑', en: 'Rules', desc: '世界で動く「決め方」を 8 つ。答えてから、めくる。', img: 'photos/board-special.jpg', badge: 'NEW' },
       { ico: 'M5 11h14v9H5zM9 15l2 2 4-4M8 11V6h8v5', href: 'vote.html',       ja: '文化祭投票',        en: 'Vote',     desc: '次はどんな展示が見たい？ あなたの 1 票を参考に。',   img: 'photos/hallway-game.jpg', badge: '受付中' },
       { ico: 'M3 12l4-4 3 2 4-3 7 6M7 13l3 3 2-1 2 2 3-3', href: 'sponsor.html',    ja: '協賛のご案内',      en: 'Partner',  desc: '企業・団体の皆さまへ。募集項目と流れ。',       img: 'photos/star-bills.jpg' },
       { ico: 'M4 5h13v14H4zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 12h7M7 15h4', href: 'press.html', ja: '取材・報道のみなさまへ', en: 'Press', desc: '紹介文・数字・写真とロゴ・取材の窓口を 1 ページに。', img: 'photos/board-millionaire.jpg' },
@@ -95,7 +96,7 @@
     { ja: 'AZAKEIについて', en: 'About', lead: '私たちが何者で、何を大切にしているか。', pages: ['about.html', 'report.html', 'azakei.html', 'activities.html', 'glossary.html'] },
     { ja: '文化祭', en: 'Festival', lead: '体験型展示「麻布経済展」と、その日程。', pages: ['festival.html', 'events.html', 'vote.html'] },
     { ja: 'コンテスト', en: 'Contests', href: 'contests.html' },
-    { ja: '体験する', en: 'Play', lead: '登録なし・スマホで、すぐに遊べます。', pages: ['quiz.html', 'sim.html', 'rosen.html', 'diagnosis.html'] },
+    { ja: '体験する', en: 'Play', lead: '登録なし・スマホで、すぐに遊べます。', pages: ['quiz.html', 'sim.html', 'rosen.html', 'sekai.html', 'diagnosis.html'] },
     { ja: '協賛・取材', en: 'Partners', lead: '企業・団体のみなさま、取材・報道のみなさまへ。', pages: ['sponsor.html', 'press.html', 'contact.html'] }
   ];
   const navLinks = MENU.map((m, i) => {
@@ -204,7 +205,7 @@
   // フッターのリンクは「知る」「遊ぶ・学ぶ」「つながる」の 3 つに分ける
   const FOOT_GROUPS = [
     { en: 'Explore', ja: '知る', links: [['about.html', '麻経とは'], ['report.html', '2026 年の活動報告'], ['azakei.html', 'AZAKEI として'], ['contests.html', '各種コンテスト'], ['festival.html', '文化祭'], ['activities.html', '活動風景・日常'], ['events.html', '日程・イベント']] },
-    { en: 'Play', ja: '遊ぶ・学ぶ', links: [['quiz.html', '経済のあそび場'], ['diagnosis.html', 'エコノミスト診断'], ['sim.html', '経済ラボ'], ['rosen.html', '経済の路線図'], ['glossary.html', '経済用語ミニ辞典'], ['vote.html', '文化祭投票']] },
+    { en: 'Play', ja: '遊ぶ・学ぶ', links: [['quiz.html', '経済のあそび場'], ['diagnosis.html', 'エコノミスト診断'], ['sim.html', '経済ラボ'], ['rosen.html', '経済の路線図'], ['sekai.html', '決め方の図鑑'], ['glossary.html', '経済用語ミニ辞典'], ['vote.html', '文化祭投票']] },
     { en: 'Connect', ja: 'つながる', links: [['contact.html', 'お問い合わせ'], ['sponsor.html', '協賛のご案内'], ['press.html', '取材・報道のみなさまへ'], ...sns.map(s => [s.url, s.name, s.handle])] }
   ];
   // このページを送る（スマホは共有の画面、パソコンはリンクをコピー）
