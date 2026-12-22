@@ -9,7 +9,7 @@ use strict; use warnings;
 use Digest::SHA qw(sha256_hex);
 chdir((__FILE__ =~ m{^(.*)/})[0] // '.');
 my $SITE = 'https://azakeiten.github.io/';
-my @FILES = qw(index.html about.html sim.html events.html activities.html azakei.html contact.html admin.html privacy.html sekai.html
+my @FILES = qw(index.html about.html sim.html events.html activities.html azakei.html contact.html admin.html privacy.html sekai.html monogatari.html
   layout.js render.js content.js admin.js sw.js ideabox.js vote.js ranking.js namevote.js);
 my %ALLOW = map { $_ => 1 } qw(www.googletagmanager.com cdnjs.cloudflare.com);
 my (@bad, @diff);
