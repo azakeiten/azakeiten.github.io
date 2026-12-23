@@ -108,3 +108,7 @@
 .mg-gate:focus-visible { outline: 3px solid #b5432f; outline-offset: 4px; }
 @media (max-width: 760px) { .mg-gate { grid-template-columns: 1fr; } .mg-gate-go { justify-self: start; margin-top: 10px; } }
 @media (prefers-reduced-motion: reduce) { .mg-gate::after { animation: none; } }
+/* 絵巻「1 枚のお札の、長い一日」への入口（夕暮れの町） */
+.mg-gate.is-em { margin-top: -12px; padding-bottom: 104px; background: linear-gradient(#26316f, #8a5572 58%, #e79a6a); box-shadow: 0 22px 50px rgba(60, 26, 40, .3); }
+.mg-gate.is-em::before { inset: auto 0 0; height: 92px; opacity: 1; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='92'%3E%3Cpath d='M0 92V46l34-22 34 22v46zM84 92V34h60v58zM160 92V52l40-28 40 28v40zM256 92V40h52v52zM322 92V50l36-24 36 24v42zM412 92V30h20V8h9v22h31v62zM486 92V56h34v36z' fill='%23231b3f'/%3E%3Cpath d='M22 58h10v12H22zM40 58h10v12H40zM98 46h11v13H98zM120 46h11v13h-11zM98 68h11v13H98zM182 60h13v13h-13zM205 60h13v13h-13zM268 54h10v12h-10zM288 54h10v12h-10zM341 60h12v13h-12zM363 60h12v13h-12zM424 44h11v13h-11zM446 44h11v13h-11zM446 68h11v13h-11z' fill='%23ffd36e'/%3E%3C/svg%3E") repeat-x left bottom / 520px 92px; }
+.mg-gate.is-em::after { inset: auto 0 0; height: 60px; background: radial-gradient(ellipse at 50% 100%, rgba(255, 211, 110, .55), transparent 70%); }

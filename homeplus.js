@@ -44,11 +44,12 @@
       const fits = W > 700 && by1 > 0 && cx + rr + 64 < limit && cy - rr > y1 + 10;
       const node = (i) => { const a = -Math.PI / 2 + i * Math.PI / 2, x = cx + rr * Math.cos(a), y = cy + rr * Math.sin(a); return `<g class="bp-nd" style="--i:${i}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13"/><text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}">${LOOP[i][0]}</text></g>`; };
       const lab = (i) => { const a = -Math.PI / 2 + i * Math.PI / 2, x = cx + (rr + 22) * Math.cos(a), y = cy + (rr + 22) * Math.sin(a); const anc = i === 1 ? 'start' : i === 3 ? 'end' : 'middle'; return `<text class="bp-lb" style="--i:${i}" x="${(x + (i === 1 ? -4 : i === 3 ? 4 : 0)).toFixed(1)}" y="${(y + (i === 0 ? -2 : i === 2 ? 10 : 4)).toFixed(1)}" text-anchor="${anc}">${LOOP[i][1]}</text>`; };
+      const vt = document.querySelector('.hero-vote'), vr = vt && vt.getBoundingClientRect(), clash = vr && vr.width && vr.right > R.left + x1 - 190 && vr.top < R.top + y0 && vr.bottom > R.top + y0 - 40;   // 投票の札とかさなるときは、日付の文字を出さない
       bp.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
         <path class="bp-g" d="M0 ${y0}H${W}M0 ${y1}H${W}M${x0} 0V${H}"/>
         ${mark(x0, y0, 1, 1)}${mark(x1, y0, -1, 1)}${mark(x0, y1, 1, -1)}${mark(x1, y1, -1, -1)}
         <path class="bp-dim" d="M${x0} ${y0 - 14}H${x1}M${x0} ${y0 - 19}V${y0 - 9}M${x1} ${y0 - 19}V${y0 - 9}"/>
-        <text class="bp-t" x="${x1 - 4}" y="${y0 - 22}" text-anchor="end">麻経の設計図　${ymd}</text>
+        ${clash ? '' : `<text class="bp-t" x="${x1 - 4}" y="${y0 - 22}" text-anchor="end">麻経の設計図　${ymd}</text>`}
         ${fits ? `<g class="bp-ring"><circle class="bp-c" cx="${cx}" cy="${cy}" r="${rr}"/><path class="bp-ar" d="M${cx + 9} ${cy - rr - 4}l6 4-6 4"/>${[0, 1, 2, 3].map(node).join('')}${[0, 1, 2, 3].map(lab).join('')}<circle class="bp-dot" r="4" cx="${cx}" cy="${cy - rr}"/></g>` : ''}
       </svg>`;
       ring = bp.querySelector('.bp-ring');

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-DdQ+G746Z39yzSbD18Pl+Y3fcwuE0jZ44zIqJ8XNjgE=' 'sha256-Ltj5Mr+mAwjNqdWh/ABe2KQ0u+7BqJgpFVPfPH0gudA=' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' 'unsafe-hashes' 'unsafe-inline' https://www.googletagmanager.com https://www.gstatic.com https://apis.google.com https://cdnjs.cloudflare.com; default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://www.gstatic.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://abacus.jasoncameron.dev https://formsubmit.co; frame-src 'self' https://azakei.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1 枚のお札の、長い一日 | 麻経 AZAKEI</title>
+  <meta name="description" content="朝のパン屋から、夜の銭湯まで。1 枚のお札が町をめぐると、何が起きる？ 下へ進むと、空の色が変わり、店に灯りがつく絵巻です。" />
+  <meta name="theme-color" content="#f8f9fa" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f0e0c" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="icon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="icon-180.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="麻経" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AZAKEI" />
+  <meta property="og:title" content="1 枚のお札の、長い一日 | 麻経 AZAKEI" />
+  <meta property="og:description" content="朝のパン屋から、夜の銭湯まで。1 枚のお札が町をめぐると、何が起きる？ 下へ進むと、空の色が変わり、店に灯りがつく絵巻です。" />
+  <meta property="og:url" content="https://azakeiten.github.io/satsu.html" />
+  <link rel="canonical" href="https://azakeiten.github.io/satsu.html" />
+  <meta property="og:image" content="https://azakeiten.github.io/og-azakei.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>/* テーマを描画前に決めてチラつきを防ぐ */(function(){var t;try{t=localStorage.getItem('azakei-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');try{var fs=localStorage.getItem('azakei-fs');if(fs)document.documentElement.dataset.fs=fs}catch(e){}try{var cs=sessionStorage.getItem('azakei-curtain'),de=document.documentElement;if(cs){de.classList.add('curtain-pending');if(/^[\u3040-\u30ff\u3400-\u9fff]$/.test(cs)){de.classList.add('cseal');de.style.setProperty('--cseal','"'+cs+'"')}}}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- 書体は、ページの表示を止めないように後から読みこむ（通信が遅いときも、先に文字が出る） -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="p-satsu.min.css?v=20261223d" />
+  <link rel="stylesheet" href="monogatari.css?v=20261223d" />
+  <link rel="stylesheet" href="satsu.css?v=20261223d" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-S1YQ2P951D"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-S1YQ2P951D');
+  </script>
+</head>
+<body class="mg-page">
+
+  <!-- 絵巻「1 枚のお札の、長い一日」（satsu.js・satsu.css・場面の骨組みは monogatari.css） -->
+  <main class="mg em" data-satsu>
+    <div class="mg-stage em-stage">
+      <div class="mg-nav" role="navigation" aria-label="絵巻の場面"><a href="#em-title"><span>はじまり</span></a><a href="#em-asa"><span>パン屋</span></a><a href="#em-hana"><span>花屋</span></a><a href="#em-yao"><span>八百屋</span></a><a href="#em-shoku"><span>食堂</span></a><a href="#em-hon"><span>本屋</span></a><a href="#em-yu"><span>銭湯</span></a><a href="#em-yoru"><span>夜</span></a><a href="#em-moshi"><span>もし</span></a><a href="#em-owari"><span>おわり</span></a></div>
+    </div>
+    <div class="mg-steps">
+      <div class="mg-s is-title" id="em-title">
+        <div class="mg-open">
+          <h1><span class="keep-phrase">1 枚のお札の、</span><span class="keep-phrase">長い一日</span></h1>
+          <p>お札マンが、朝の町へ出かけます。下へ進むと、いっしょに歩けます。</p>
+          <a class="mg-down" href="#em-asa">歩きはじめる</a>
+        </div>
+      </div>
+      <article class="mg-s" id="em-asa"><div class="mg-card">
+        <p class="mg-time"><span class="mg-seal">パ</span>朝 7 時</p><h2>パン屋</h2>
+        <p>朝いちばんのお客さんが、1,000 円札 1 枚で、パンをたくさん買いました。</p><p>お札マンは、パン屋のレジへ。パン屋の売上は 1,000 円です。</p>
+      </div></article>
+      <article class="mg-s" id="em-hana"><div class="mg-card">
+        <p class="mg-time"><span class="mg-seal">花</span>朝 9 時</p><h2>花屋</h2>
+        <p>パン屋の人が、店にかざる花を買いに来ました。はらったのは、さっきのお札です。</p><p>パン屋には花がのこり、お札マンは花屋へうつりました。</p>
+      </div></article>
+      <article class="mg-s" id="em-yao"><div class="mg-card">
+        <p class="mg-time"><span class="mg-seal">菜</span>昼前の 11 時</p><h2>八百屋</h2>
+        <p>花屋の人は、晩ごはんの野菜を買いました。</p><p>お札は、へっていません。持ち主が変わっただけです。</p>
+      </div></article>
+      <article class="mg-s" id="em-shoku"><div class="mg-card">
+        <p class="mg-time"><span class="mg-seal">食</span>昼の 1 時</p><h2>食堂</h2>
+        <p>八百屋の人が、いとこを連れて、おそい昼ごはん。</p><p>1 枚のお札で、もう 4 軒の店が売上を受けとりました。</p>
+      </div></article>
+      <article class="mg-s" id="em-hon"><div class="mg-card">
+        <p class="mg-time"><span class="mg-seal">本</span>夕方 4 時</p><h2>本屋</h2>
+        <p>食堂の人は、新しい料理の本を買いました。</p><p>次の新しいごはんは、このお札が運んできた本から生まれるかもしれません。</p>
+      </div></article>
+      <article class="mg-s" id="em-yu"><div class="mg-card">
+        <p class="mg-time"><span class="mg-seal">湯</span>夕方 6 時</p><h2>銭湯</h2>
+        <p>本屋の人が、家族とひと風呂。タオルと牛乳もつけて、ちょうど 1,000 円。</p><p>お札マンの長い一日は、ここで終わります。</p>
+      </div></article>
+      <article class="mg-s is-far" id="em-yoru"><div class="mg-card">
+        <p class="mg-time">夜 9 時</p><h2>お札は 1 枚。<span class="keep-phrase">売上は 6,000 円。</span></h2>
+        <p>お札は、ふえていません。でも、パン・花・野菜・ごはん・本・お風呂が、町の人にとどきました。お札が 6 回、手から手へわたったからです。</p>
+      </div></article>
+      <article class="mg-s is-far" id="em-moshi"><div class="mg-card">
+        <p class="mg-time">もしも</p><h2>だれかが、しまいこんだら？</h2>
+        <p>どの店で、お札がタンスに入るかをえらんでください。</p>
+        <div class="em-stops" data-stop role="group" aria-label="お札が止まる店"></div>
+        <p data-stopres aria-live="polite">えらぶと、その先の店の灯りが消えます。</p>
+      </div></article>
+      <article class="mg-s is-far" id="em-owari"><div class="mg-card">
+        <h2>お金は、量だけでなく、<span class="keep-phrase">回り方で町を動かす</span></h2>
+        <p>お金がある期間に何回使われるかを、経済では「流通速度」と呼びます（<a href="https://fred.stlouisfed.org/series/M2V" target="_blank" rel="noopener">セントルイス連邦準備銀行の説明</a>）。</p>
+        <p class="mg-ends"><a class="mg-link" href="#nanoka">お金が回るしかけをつくる</a><a class="mg-link is-sub" href="monogatari.html">もう 1 つの物語</a></p>
+      </div></article>
+    </div>
+  </main>
+
+  <!-- 7 日間の町（satsu.js）：しかけをえらんで、お札 4 枚を 7 日間めぐらせる -->
+  <section class="nn-sec" id="nanoka">
+    <div class="container">
+      <div class="cg-head"><h2><span class="keep-phrase">町の灯りを、</span><span class="keep-phrase">7 日間つけよう</span></h2><p>こんどは 12 軒の町に、お札が 4 枚。お金が止まるわけは、「あとで使おう」と「買いたい物が見つからない」の 2 つです。しかけをえらんで、お札をめぐらせてください。</p></div>
+      <div data-nanoka></div>
+      <noscript><p>この場面は、JavaScript をオンにすると動きます。</p></noscript>
+      <p class="cg-note">店・人・お札の動きと、しかけの効き目は、すべてたとえです（決まった乱数でつくり、どのしかけも同じ条件で計算）。売上は、もうけと同じではありません。パン屋は、小麦粉の代金もはらいます。貯金も、将来の買い物や、だれかへの貸し出しにつながる大事な使い道です。売上が大きいほどよい町、とは言いきれません。経済の統計では、完成した品物やサービスだけを数えるなど、この町とは数え方がちがいます。</p>
+    </div>
+  </section>
+
+  <footer id="site-footer"></footer>
+
+  <script src="curtain.js?v=20261223d"></script>
+  <script src="content.js?v=20261223d"></script>
+  <script src="layout.js?v=20261223d"></script>
+  <script src="brand.js?v=20261223d"></script>
+  <script src="nav.js?v=20261223d"></script>
+  <script src="reveal.js?v=20261223d"></script>
+  <script src="osatsu.js?v=20261223d"></script>
+  <script src="satsu.js?v=20261223d"></script>
+  <script src="site.js?v=20261223d"></script>
+</body>
+</html>
