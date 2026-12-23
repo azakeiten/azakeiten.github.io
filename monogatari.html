@@ -28,8 +28,8 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="p-monogatari.min.css?v=20261223b" />
-  <link rel="stylesheet" href="monogatari.css?v=20261223b" />
+  <link rel="stylesheet" href="p-monogatari.min.css?v=20261223c" />
+  <link rel="stylesheet" href="monogatari.css?v=20261223c" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S1YQ2P951D"></script>
   <script>
@@ -109,21 +109,33 @@
       <div class="cg-head"><h2><span class="keep-phrase">こんどは、あなたが</span><span class="keep-phrase">決まりをつくる</span></h2><p>4 つから選ぶだけが、決め方ではありません。同じ 60 席でも、ここは来た順、ここはくじ、と分けられます。札をはりかえると、同じ 200 人がすぐに動きます。</p></div>
       <div data-chougou></div>
       <noscript><p>決まりの設計台は、JavaScript をオンにすると使えます。</p></noscript>
-      <p class="cg-note">値段の席は前売りで先に決まり、のこりの人でくじを引き、それでも入れない人が当日の朝にならぶ、という順で計算しています。待った時間は、ならんだ人の分だけを数えます。図の点線は、ぜんぶ「来た順」にしたときです。名前と決まりは、この端末の中にだけのこります。</p>
+      <p class="cg-note">値段の席は前売りで先に決まり、のこりの人でくじを引き、それでも入れない人が当日の朝にならぶ、という順で計算しています。待った時間は、ならんだ人の分だけを数えます。図の点線は、ぜんぶ「来た順」にしたとき（リンクでとどいた決まりがあれば、その決まり）です。名前と決まりは、この端末の中にだけのこります。</p>
+    </div>
+  </section>
+
+  <!-- 幕のむこうの、だれか（dareka.js）：つくった決まりのまま、200 人のうちのだれかになる -->
+  <section class="vl-sec" id="dareka">
+    <div class="container">
+      <div class="cg-head"><h2><span class="keep-phrase">幕があいたら、</span><span class="keep-phrase">あなたはだれ？</span></h2></div>
+    </div>
+    <div class="container"><div data-dareka></div>
+      <noscript><p>この場面は、JavaScript をオンにすると動きます。</p></noscript>
+      <p class="cg-note">自分の立場やお金、才能を知らないつもりで、みんなの決まりを考える。哲学者のジョン・ロールズが『正義論』で示した「無知のヴェール」という考え方です（<a href="https://plato.stanford.edu/entries/original-position/" target="_blank" rel="noopener">スタンフォード哲学百科事典</a>）。この場面は、それをヒントに麻経がつくった遊びで、ロールズの議論そのものではありません。「立場」は重なることがあり、200 人はすべてたとえです。</p>
     </div>
   </section>
   <p class="mg-foot">200 人の見たい気もち・来た時刻・財布のお金は、すべてたとえです（決まった乱数でつくり、4 つの決まりとも同じ 200 人で計算）。来た時刻には、見たい気もちが少しだけ影響するようにしました。入れかえ制の順番は、くじで決めています。</p>
 
   <footer id="site-footer"></footer>
 
-  <script src="curtain.js?v=20261223b"></script>
-  <script src="content.js?v=20261223b"></script>
-  <script src="layout.js?v=20261223b"></script>
-  <script src="brand.js?v=20261223b"></script>
-  <script src="nav.js?v=20261223b"></script>
-  <script src="reveal.js?v=20261223b"></script>
-  <script src="monogatari.js?v=20261223b"></script>
-  <script src="chougou.js?v=20261223b"></script>
-  <script src="site.js?v=20261223b"></script>
+  <script src="curtain.js?v=20261223c"></script>
+  <script src="content.js?v=20261223c"></script>
+  <script src="layout.js?v=20261223c"></script>
+  <script src="brand.js?v=20261223c"></script>
+  <script src="nav.js?v=20261223c"></script>
+  <script src="reveal.js?v=20261223c"></script>
+  <script src="monogatari.js?v=20261223c"></script>
+  <script src="chougou.js?v=20261223c"></script>
+  <script src="dareka.js?v=20261223c"></script>
+  <script src="site.js?v=20261223c"></script>
 </body>
 </html>

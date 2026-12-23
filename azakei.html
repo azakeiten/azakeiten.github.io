@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-DdQ+G746Z39yzSbD18Pl+Y3fcwuE0jZ44zIqJ8XNjgE=' 'sha256-Ltj5Mr+mAwjNqdWh/ABe2KQ0u+7BqJgpFVPfPH0gudA=' 'sha256-5PAfkQfRABJ6jK4T2nxYlT/LzZADOdLRZfHk8fF+iq0=' 'sha256-Mym8ENlJVG9QichZky5hzbhVg4gGNXqz6GxEOtePxnM=' 'sha256-WrWiOotx5cgGJvXE8ZuNmGKG8ApNElZxtG4JHykrei8=' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' 'unsafe-hashes' 'unsafe-inline' https://www.googletagmanager.com https://www.gstatic.com https://apis.google.com https://cdnjs.cloudflare.com; default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://www.gstatic.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://abacus.jasoncameron.dev https://formsubmit.co; frame-src 'self' https://azakei.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-DdQ+G746Z39yzSbD18Pl+Y3fcwuE0jZ44zIqJ8XNjgE=' 'sha256-Ltj5Mr+mAwjNqdWh/ABe2KQ0u+7BqJgpFVPfPH0gudA=' 'sha256-bowDI3yM009BY7v7fBoGw4EH895WPiVxDmDnoknn/YU=' 'sha256-gMrEmhSijtMwIjzbxpkI3qukOicUWUb9eTZCAzJngrY=' 'sha256-WrWiOotx5cgGJvXE8ZuNmGKG8ApNElZxtG4JHykrei8=' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' 'unsafe-hashes' 'unsafe-inline' https://www.googletagmanager.com https://www.gstatic.com https://apis.google.com https://cdnjs.cloudflare.com; default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://www.gstatic.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://abacus.jasoncameron.dev https://formsubmit.co; frame-src 'self' https://azakei.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AZAKEI として | 麻経 AZAKEI</title>
@@ -28,7 +28,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="p-azakei.min.css?v=20261223b" />
+  <link rel="stylesheet" href="p-azakei.min.css?v=20261223c" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S1YQ2P951D"></script>
   <script>
@@ -103,7 +103,7 @@
   </section>
 
   <!-- 世の中の仕組み図鑑（zukan.js・zukan.css） -->
-  <link rel="stylesheet" href="zukan.css?v=20261223b" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="zukan.css?v=20261223c" media="print" onload="this.media='all'" />
   <section class="about tight" id="zukan" data-toc="仕組み図鑑">
     <div class="container">
       <div class="section-head reveal">
@@ -167,7 +167,7 @@
       <div class="reveal" data-buhin></div>
     </div>
   </section>
-  <script>/* 仕組みの部品箱（buhin.js）は、近づいてから読みこむ */(function(){var el=document.querySelector("[data-buhin]");if(!el)return;var go=function(){var s=document.createElement("script");s.src="buhin.js?v=20261223b";document.body.appendChild(s);};if(!("IntersectionObserver" in window)||location.hash==="#buhin")return go();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"600px 0px"});io.observe(el);})();</script>
+  <script>/* 仕組みの部品箱（buhin.js）は、近づいてから読みこむ */(function(){var el=document.querySelector("[data-buhin]");if(!el)return;var go=function(){var s=document.createElement("script");s.src="buhin.js?v=20261223c";document.body.appendChild(s);};if(!("IntersectionObserver" in window)||location.hash==="#buhin")return go();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"600px 0px"});io.observe(el);})();</script>
 
   <!-- しかけのアイデア箱（ideabox.js・ideabox.css。近づいてから読みこむ。守りは firestore.rules の ideas） -->
   <section class="services tight" id="ideabox" data-toc="しかけのアイデア箱">
@@ -180,7 +180,7 @@
       <div class="ib reveal" data-ideabox></div>
     </div>
   </section>
-  <script>/* しかけのアイデア箱（ideabox.js）は、近づいてから読みこむ */(function(){var el=document.querySelector("[data-ideabox]");if(!el)return;var go=function(){var s=document.createElement("script");s.src="ideabox.js?v=20261223b";document.body.appendChild(s);};if(!("IntersectionObserver" in window)||location.hash==="#ideabox"||location.hash==="#buhin")return go();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"600px 0px"});io.observe(el);})();</script>
+  <script>/* しかけのアイデア箱（ideabox.js）は、近づいてから読みこむ */(function(){var el=document.querySelector("[data-ideabox]");if(!el)return;var go=function(){var s=document.createElement("script");s.src="ideabox.js?v=20261223c";document.body.appendChild(s);};if(!("IntersectionObserver" in window)||location.hash==="#ideabox"||location.hash==="#buhin")return go();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"600px 0px"});io.observe(el);})();</script>
 
   <!-- 大切にしていること -->
   <section class="services tight" id="values">
@@ -417,7 +417,7 @@
   </section>
 
   <!-- 仲間募集（新しく入る人へ。join.css・下の小さなスクリプトが役割えらびを動かす） -->
-  <link rel="stylesheet" href="join.css?v=20261223b" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="join.css?v=20261223c" media="print" onload="this.media='all'" />
   <section class="jn" id="join" aria-labelledby="jn-h" data-toc="仲間になろう">
     <div class="container">
       <div class="reveal">
@@ -540,20 +540,20 @@
 
   <footer id="site-footer"></footer>
 
-  <script src="curtain.js?v=20261223b"></script>
-  <script src="content.js?v=20261223b"></script>
-  <script src="layout.js?v=20261223b"></script>
-  <script src="brand.js?v=20261223b"></script>
-  <script src="live.js?v=20261223b"></script>
-  <script src="render.js?v=20261223b"></script>
-  <script src="nav.js?v=20261223b"></script>
-  <script src="reveal.js?v=20261223b"></script>
-  <script src="osatsu.js?v=20261223b"></script>
-  <script src="kisekae.js?v=20261223b"></script>
-  <script src="sekkei.js?v=20261223b"></script>
-  <script src="zukan.js?v=20261223b"></script>
-  <script src="pagetoc.js?v=20261223b"></script>
-  <script src="site.js?v=20261223b"></script>
-  <script src="sty.js?v=20261223b"></script>
+  <script src="curtain.js?v=20261223c"></script>
+  <script src="content.js?v=20261223c"></script>
+  <script src="layout.js?v=20261223c"></script>
+  <script src="brand.js?v=20261223c"></script>
+  <script src="live.js?v=20261223c"></script>
+  <script src="render.js?v=20261223c"></script>
+  <script src="nav.js?v=20261223c"></script>
+  <script src="reveal.js?v=20261223c"></script>
+  <script src="osatsu.js?v=20261223c"></script>
+  <script src="kisekae.js?v=20261223c"></script>
+  <script src="sekkei.js?v=20261223c"></script>
+  <script src="zukan.js?v=20261223c"></script>
+  <script src="pagetoc.js?v=20261223c"></script>
+  <script src="site.js?v=20261223c"></script>
+  <script src="sty.js?v=20261223c"></script>
 </body>
 </html>

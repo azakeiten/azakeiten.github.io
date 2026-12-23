@@ -27,6 +27,7 @@
   };
   const all = t => Array(12).fill(t);
   const BASE = calc({ tiles: all('j'), k: 1, half: false });
+  let base = BASE;   // 図の点線（ふだんは、ぜんぶ来た順。リンクでとどいた決まりがあれば、それ）
   const axes = r => [r.n / 200, r.g / 60, r.m / 60, 1 - r.wait / BASE.wait, r.t / 60];
   const AX = ['多くの人が入れる', 'いちばん見たい人に届く', '財布が小さくても入れる', '待たせない', 'ゆっくり見られる'];
   const AXS = ['人数', '見たい人', '財布', '待ち時間', '見る時間'];
@@ -36,7 +37,7 @@
     ['二', '朝の門番から', '朝の行列はもうなくしたい。見たい人にも、財布の小さい人にも、ちゃんと届けて。', [['待つ人はなし', r => !r.wait], ['見る時間は 30 分以上', r => r.t >= 30], ['いちばん見たい人が 50 人以上', r => r.g >= 50], ['財布の小さい 60 人から 30 人以上', r => r.m >= 30]]],
     ['三', '早起きの部員から', '早く来た人も報われてほしい。でも、待つ時間は半分くらいにへらしたい。', [['来た順の席が 15 席以上', r => r.j >= 15], ['待った時間は、あわせて 80 時間まで', r => Math.round(r.wait) <= 80], ['見る時間は 30 分以上', r => r.t >= 30], ['いちばん見たい人が 48 人以上', r => r.g >= 48]]]
   ];
-  D.calc = calc; D.REQ = REQ;   // 点検用
+  D.calc = calc; D.REQ = REQ; D.poor = poor;   // dareka.js と点検でもつかう
 
   let o = { tiles: [...'jjjjkkkknnnn'], k: 1, half: false }, brush = 'k', name = '';
   let st = { done: [], saved: [] };
@@ -44,6 +45,7 @@
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
 
   box.innerHTML = `<div class="cg">
+    <p class="cg-got" role="status" hidden></p>
     <div class="cg-work"><div class="cg-view"><canvas aria-hidden="true"></canvas></div>
     <div class="cg-ctl">
       <div><p class="cg-l">1. 札をえらんで、席にはる<small>1 枚 5 席</small></p>
@@ -58,7 +60,7 @@
       <div><dl class="cg-nums"></dl><p class="cg-say" aria-live="polite"></p></div>
     </div>
     <div class="cg-reqs"></div>
-    <div class="cg-save"><label for="cg-name">この決まりに、名前をつける</label><div><input id="cg-name" type="text" maxlength="14" autocomplete="off" placeholder="例：ゆずりあい方式" /><button type="button" data-a="save">のこす</button><button type="button" class="is-sub" data-a="img">画像にする</button></div><p class="cg-msg" role="status"></p><ul class="cg-list"></ul></div>
+    <div class="cg-save"><label for="cg-name">この決まりに、名前をつける</label><div><input id="cg-name" type="text" maxlength="14" autocomplete="off" placeholder="例：ゆずりあい方式" /><button type="button" data-a="save">のこす</button><button type="button" class="is-sub" data-a="img">画像にする</button><button type="button" class="is-sub" data-a="link">友だちにおくる</button></div><p class="cg-msg" role="status"></p><ul class="cg-list"></ul></div>
   </div>`;
   const $ = q => box.querySelector(q), $$ = q => [...box.querySelectorAll(q)];
 
@@ -97,10 +99,10 @@
   /* ---- レーダー ---- */
   const pt = (i, v) => { const a = -Math.PI / 2 + i * Math.PI * .4; return [150 + Math.cos(a) * 92 * v, 138 + Math.sin(a) * 92 * v]; };
   const poly = v => v.map((x, i) => pt(i, Math.max(.02, x)).map(n => n.toFixed(1)).join(',')).join(' ');
-  const radar = v => { $('.cg-radar').innerHTML = [.25, .5, .75, 1].map(k => `<polygon class="cg-w" points="${poly(Array(5).fill(k))}"/>`).join('') + `<polygon class="cg-base" points="${poly(axes(BASE))}"/><polygon class="cg-me" points="${poly(v)}"/>` + AXS.map((t, i) => { const [x, y] = pt(i, 1.2); return `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${i === 0 ? 'middle' : i < 3 ? (i === 1 ? 'start' : 'middle') : (i === 4 ? 'end' : 'middle')}">${t}</text>`; }).join(''); };
+  const radar = v => { $('.cg-radar').innerHTML = [.25, .5, .75, 1].map(k => `<polygon class="cg-w" points="${poly(Array(5).fill(k))}"/>`).join('') + `<polygon class="cg-base" points="${poly(axes(base))}"/><polygon class="cg-me" points="${poly(v)}"/>` + AXS.map((t, i) => { const [x, y] = pt(i, 1.2); return `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${i === 0 ? 'middle' : i < 3 ? (i === 1 ? 'start' : 'middle') : (i === 4 ? 'end' : 'middle')}">${t}</text>`; }).join(''); };
 
   const paint = () => {
-    res = calc(o); place(); kick();
+    res = calc(o); place(); kick(); D.now = { o: { tiles: o.tiles.slice(), k: o.k, half: o.half }, res };
     $$('[data-b]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.b === brush)));
     $$('[data-t]').forEach((b, i) => { const x = TY[o.tiles[i]]; b.style.setProperty('--c', x[2]); b.textContent = x[0]; b.setAttribute('aria-label', `${i * 5 + 1}〜${i * 5 + 5} 番の席：${x[1]}`); });
     $('[data-a="all"]').textContent = `ぜんぶ「${TY[brush][1]}」にする`;
@@ -114,6 +116,7 @@
     $('.cg-reqs small').textContent = `${st.done.length} / ${REQ.length}`;
     if (fresh >= 0) { const e = $$('.cg-reqs ol > li')[fresh]; e.classList.add('is-new'); $('.cg-msg').textContent = `依頼${REQ[fresh][0]}に、こたえられました。${st.done.length === REQ.length ? '3 つともできました。同じ依頼でも、答えの決まりは 1 つではありません。' : ''}`; }
     $('.cg-list').innerHTML = st.saved.map((x, i) => `<li><button type="button" data-l="${i}"><span aria-hidden="true">${x.tiles.map(t => `<i style="--c:${TY[t][2]}"></i>`).join('')}</span>${esc(x.name)}</button><button type="button" class="cg-x" data-x="${i}" aria-label="${esc(x.name)}を消す">消す</button></li>`).join('');
+    document.dispatchEvent(new Event('azakei-kimari'));
   };
   const nm = () => $('#cg-name').value.trim().slice(0, 14) || '名なしの決まり';
   const recipe = () => ['j', 'k', 'n'].map(t => [TY[t][1], o.tiles.filter(x => x === t).length * 5]).filter(x => x[1]).map(x => `${x[0]} ${x[1]} 席`).join('・');
@@ -123,13 +126,26 @@
     else if (d.l) { const x = st.saved[+d.l]; o = { tiles: x.tiles.slice(), k: x.k, half: !!x.half }; $('#cg-name').value = x.name; }
     else if (d.x) { st.saved.splice(+d.x, 1); keep(); }
     else if (d.a === 'save') { const x = { name: nm(), tiles: o.tiles.slice(), k: o.k, half: o.half }; st.saved = [x, ...st.saved.filter(y => y.name !== x.name)].slice(0, 6); keep(); paint(); $('.cg-msg').textContent = `「${x.name}」を、この端末にのこしました。`; return; }
+    else if (d.a === 'link') {
+      const url = location.origin + location.pathname + `#dai-${o.tiles.join('')}-${o.k}${o.half ? 1 : 0}`, say = t => { $('.cg-msg').textContent = t; };
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) navigator.share({ text: 'こんな決まりをつくりました。あなたなら、どこを変える？', url }).catch(() => {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => say('リンクをコピーしました。ひらいた人の席に、この札がはられます（名前は入りません）。'), () => say(url)); else say(url);
+      return;
+    }
     else if (d.a === 'img') {
-      const go = () => window.AZAKEI_SHARE_IMG({ kicker: '決まりの設計台', big: String(res.g), bigUnit: '人 / 60', title: nm(), subtitle: 'いちばん見たい人に届いた数', lines: [recipe() + (o.k > 1 ? `・${o.k} 回入れかえ` : ''), `入れた人 ${res.n} 人　見る時間 ${res.t} 分`, res.wait ? `待った時間 約 ${Math.round(res.wait)} 時間` : '待った時間 なし'], cta: 'あなたなら、どう決める？', url: 'azakeiten.github.io', filename: 'azakei-kimari.png', text: `決まり「${nm()}」をつくりました。` });
+      const go = () => window.AZAKEI_SHARE_IMG({ kicker: '決まりの設計台', big: String(res.g), bigUnit: '人 / 60', title: nm(), subtitle: 'いちばん見たい人に届いた数', lines: [recipe() + (o.half && o.tiles.includes('n') ? '・半額あり' : '') + (o.k > 1 ? `・${o.k} 回入れかえ` : ''), `入れた人 ${res.n} 人　見る時間 ${res.t} 分`, res.wait ? `待った時間 約 ${Math.round(res.wait)} 時間` : '待った時間 なし'], cta: 'あなたなら、どう決める？', url: 'azakeiten.github.io', filename: 'azakei-kimari.png', text: `決まり「${nm()}」をつくりました。` });
       if (window.AZAKEI_SHARE_IMG) go(); else { const s = document.createElement('script'); s.src = 'shareimg.js'; s.onload = go; document.body.appendChild(s); } return;
     } else return;
     paint();
   });
   $('[data-half]').addEventListener('change', e => { o.half = e.target.checked; $('.cg-msg').textContent = ''; paint(); });
-  paint(); size(); addEventListener('resize', size);
+  /* リンクでとどいた決まり（#dai-札12文字-回数と半額）。形が合うものだけを読む */
+  const recv = () => {
+    const m = /^#dai-([jkn]{12})-([123])([01])$/.exec(location.hash); if (!m) return;
+    o = { tiles: [...m[1]], k: +m[2], half: m[3] === '1' }; base = calc(o); $('.cg-msg').textContent = ''; paint();
+    const g = $('.cg-got'); g.hidden = false; g.textContent = 'とどいた決まりを、席にはりました。図の点線が、とどいた決まりです。あなたなら、どこを変える？';
+    document.getElementById('dai').scrollIntoView();
+  };
+  paint(); size(); recv(); addEventListener('resize', size); addEventListener('hashchange', recv);
   if ('IntersectionObserver' in window) new IntersectionObserver(e => { on = e[0].isIntersecting; if (on) kick(); }).observe(cv); else on = true;
 })();
