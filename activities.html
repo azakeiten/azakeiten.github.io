@@ -28,7 +28,8 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="p-activities.min.css?v=20261224d" />
+  <link rel="stylesheet" href="p-activities.min.css?v=20261224e" />
+  <link rel="stylesheet" href="anshitsu.css?v=20261224e" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S1YQ2P951D"></script>
   <script>
@@ -40,12 +41,15 @@
 </head>
 <body>
 
-  <header class="page-hero" data-bg="景">
-    <div class="container">
+  <!-- 麻経の暗室（anshitsu.js・anshitsu.css） -->
+  <header class="an" data-anshitsu>
+    <span class="an-lamp" aria-hidden="true"></span>
+    <div class="an-in">
       <p class="breadcrumb"><a href="index.html">AZAKEI</a> / 活動風景</p>
-      <p class="section-label"><span class="ph-seal" aria-hidden="true">景</span></p>
-      <h1 class="section-title"><span class="keep-phrase">活動</span><span class="keep-phrase"><em>風景</em></span></h1>
-      <p class="page-hero-lead">展示づくり、コンテストの準備、放課後のミーティング。AZAKEI のふだんの姿をのぞいてみてください。</p>
+      <h1>麻経の、暗室</h1>
+      <p class="an-lead">写真を、自分の手で浮かびあがらせる部屋です。<br>1 枚ごとに、仕組みが 1 つ写っています。</p>
+      <div class="an-desk"></div>
+      <p class="an-note">写真は、2026 年の文化祭「麻布経済展」の会場です。困りごと・しかけ・すき間は、いまの麻経が写真を見て考えたものです。</p>
     </div>
   </header>
 
@@ -55,7 +59,6 @@
         <p class="section-label"><span class="sl-seal" aria-hidden="true">写</span></p>
         <h2 class="section-title"><span class="keep-phrase">写真で見る</span><span class="keep-phrase"><em>AZAKEI</em></span></h2>
       </div>
-      <div class="ring3d reveal" data-ring3d aria-label="写真の回転木馬"></div>
       <div class="gallery reveal" data-render="gallery"></div>
     </div>
   </section>
@@ -94,16 +97,16 @@
 
   <footer id="site-footer"></footer>
 
-  <script src="curtain.js?v=20261224d"></script>
-  <script src="content.js?v=20261224d"></script>
-  <script src="layout.js?v=20261224d"></script>
-  <script src="brand.js?v=20261224d"></script>
-  <script src="render.js?v=20261224d"></script>
-  <script src="nav.js?v=20261224d"></script>
-  <script src="reveal.js?v=20261224d"></script>
-  <script src="ring3d.js?v=20261224d"></script>
-  <script src="filmpin.js?v=20261224d"></script>
-  <script src="pagetoc.js?v=20261224d"></script>
-  <script src="site.js?v=20261224d"></script>
+  <script src="curtain.js?v=20261224e"></script>
+  <script src="content.js?v=20261224e"></script>
+  <script src="layout.js?v=20261224e"></script>
+  <script src="brand.js?v=20261224e"></script>
+  <script src="render.js?v=20261224e"></script>
+  <script src="nav.js?v=20261224e"></script>
+  <script src="reveal.js?v=20261224e"></script>
+  <script src="anshitsu.js?v=20261224e"></script>
+  <script src="filmpin.js?v=20261224e"></script>
+  <script src="pagetoc.js?v=20261224e"></script>
+  <script src="site.js?v=20261224e"></script>
 </body>
 </html>
