@@ -28,7 +28,8 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="p-events.min.css?v=20261224e" />
+  <link rel="stylesheet" href="p-events.min.css?v=20261225a" />
+  <link rel="stylesheet" href="hatsusha.css?v=20261225a" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S1YQ2P951D"></script>
   <script>
@@ -40,13 +41,14 @@
 </head>
 <body>
 
-  <header class="page-hero" data-bg="予">
-    <div class="container">
+  <!-- 麻経駅の発車標（hatsusha.js・hatsusha.css）。予定は yearplan.js と管理ページから -->
+  <header class="hs" data-hatsusha>
+    <div class="hs-inn">
       <p class="breadcrumb"><a href="index.html">AZAKEI</a> / 日程・イベント</p>
-      <p class="section-label"><span class="ph-seal" aria-hidden="true">予</span></p>
-      <h1 class="section-title"><span class="keep-phrase">日程と</span><span class="keep-phrase"><em>イベント</em></span></h1>
-      <p class="page-hero-lead">文化祭やコンテストなど、AZAKEI のこれからの予定とこれまでの歩みです。最新情報は SNS でもお知らせします。</p>
+      <div class="hs-sign"><p><small>前の駅</small><span data-prev></span></p><h1>日程とイベント</h1><p><small>次の駅</small><span data-next></span></p><span class="hs-band" aria-hidden="true"></span></div>
+      <div class="hs-app"></div>
     </div>
+    <p class="hs-foot">行を押すと、その電車がホームに入ってきます。日程は、変わることがあります。ひとことは、麻経が考えた進めかたのこつです。</p>
   </header>
 
   <section class="about tight">
@@ -98,16 +100,17 @@
   </section>
   <footer id="site-footer"></footer>
 
-  <script src="curtain.js?v=20261224e"></script>
-  <script src="content.js?v=20261224e"></script>
-  <script src="layout.js?v=20261224e"></script>
-  <script src="brand.js?v=20261224e"></script>
-  <script src="yearplan.js?v=20261224e"></script>
-  <script src="render.js?v=20261224e"></script>
-  <script src="nav.js?v=20261224e"></script>
-  <script src="reveal.js?v=20261224e"></script>
-  <script src="pagetoc.js?v=20261224e"></script>
-  <script src="site.js?v=20261224e"></script>
-  <script src="econcal.js?v=20261224e"></script>
+  <script src="curtain.js?v=20261225a"></script>
+  <script src="content.js?v=20261225a"></script>
+  <script src="layout.js?v=20261225a"></script>
+  <script src="brand.js?v=20261225a"></script>
+  <script src="yearplan.js?v=20261225a"></script>
+  <script src="render.js?v=20261225a"></script>
+  <script src="nav.js?v=20261225a"></script>
+  <script src="reveal.js?v=20261225a"></script>
+  <script src="pagetoc.js?v=20261225a"></script>
+  <script src="site.js?v=20261225a"></script>
+  <script src="econcal.js?v=20261225a"></script>
+  <script src="hatsusha.js?v=20261225a"></script>
 </body>
 </html>

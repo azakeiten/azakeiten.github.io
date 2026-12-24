@@ -32,6 +32,7 @@
     ] }
   ];
   // 帯の色のクラス（CSS を分けるときに見つけられるよう）：is-bpg is-nsl is-fes
+  window.AZAKEI_PLAN = PLAN;   // 発車標（hatsusha.js）でも使う
   const FROM = [2026, 6], MONTHS = 12; // 2026 年 6 月〜2027 年 5 月
   const jst = new Date(Date.now() + 9 * 3600e3);
   const today = new Date(Date.UTC(jst.getUTCFullYear(), jst.getUTCMonth(), jst.getUTCDate()));
