@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-DdQ+G746Z39yzSbD18Pl+Y3fcwuE0jZ44zIqJ8XNjgE=' 'sha256-Ltj5Mr+mAwjNqdWh/ABe2KQ0u+7BqJgpFVPfPH0gudA=' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' 'unsafe-hashes' 'unsafe-inline' https://www.googletagmanager.com https://www.gstatic.com https://apis.google.com https://cdnjs.cloudflare.com; default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://www.gstatic.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://abacus.jasoncameron.dev https://formsubmit.co; frame-src 'self' https://azakei.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>夜の、仕組み博物館 | 麻経 AZAKEI</title>
+  <meta name="description" content="昔の人や、遠い町の人がつくった 6 つの仕組みを、灯りを持って見て回る夜の博物館。最後の空のケースには、あなたの仕組みを飾れます。" />
+  <meta name="theme-color" content="#f8f9fa" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f0e0c" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="icon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="icon-180.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="麻経" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AZAKEI" />
+  <meta property="og:title" content="夜の、仕組み博物館 | 麻経 AZAKEI" />
+  <meta property="og:description" content="昔の人や、遠い町の人がつくった 6 つの仕組みを、灯りを持って見て回る夜の博物館。最後の空のケースには、あなたの仕組みを飾れます。" />
+  <meta property="og:url" content="https://azakeiten.github.io/hakubutsu.html" />
+  <link rel="canonical" href="https://azakeiten.github.io/hakubutsu.html" />
+  <meta property="og:image" content="https://azakeiten.github.io/og-azakei.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>/* テーマを描画前に決めてチラつきを防ぐ */(function(){var t;try{t=localStorage.getItem('azakei-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');try{var fs=localStorage.getItem('azakei-fs');if(fs)document.documentElement.dataset.fs=fs}catch(e){}try{var cs=sessionStorage.getItem('azakei-curtain'),de=document.documentElement;if(cs){de.classList.add('curtain-pending');if(/^[\u3040-\u30ff\u3400-\u9fff]$/.test(cs)){de.classList.add('cseal');de.style.setProperty('--cseal','"'+cs+'"')}}}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- 書体は、ページの表示を止めないように後から読みこむ（通信が遅いときも、先に文字が出る） -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="p-hakubutsu.min.css?v=20261224a" />
+  <link rel="stylesheet" href="monogatari.css?v=20261224a" />
+  <link rel="stylesheet" href="hakubutsu.css?v=20261224a" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-S1YQ2P951D"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-S1YQ2P951D');
+  </script>
+</head>
+<body class="mg-page hk-page">
+
+  <!-- 「夜の、仕組み博物館」（hakubutsu.js・hakubutsu.css・場面の骨組みは monogatari.css） -->
+  <main class="mg hk" data-haku>
+    <div class="mg-stage hk-stage">
+      <div class="mg-nav" role="navigation" aria-label="博物館の展示"><a href="#hk-title"><span>入口</span></a><a href="#hk-oki"><span>置き薬</span></a><a href="#hk-kou"><span>頼母子講</span></a><a href="#hk-iriai"><span>入会の山</span></a><a href="#hk-wa"><span>ラウンドアバウト</span></a><a href="#hk-kuji"><span>守った人のくじ</span></a><a href="#hk-kiru"><span>切る人、えらぶ人</span></a><a href="#hk-kara"><span>空のケース</span></a></div>
+    </div>
+    <div class="mg-steps">
+      <div class="mg-s is-title" id="hk-title">
+        <div class="mg-open">
+          <h1><span class="keep-phrase">夜の、</span><span class="keep-phrase">仕組み博物館</span></h1>
+          <p><span class="keep-phrase">だれかの困りごとから生まれた、</span><span class="keep-phrase">6 つの仕組み。</span><br><span class="keep-phrase">灯りを持って、</span><span class="keep-phrase">見て回りましょう。</span></p>
+          <a class="mg-down" href="#hk-oki">中へ入る</a>
+        </div>
+      </div>
+      <article class="mg-s" id="hk-oki"><div class="mg-card">
+        <p class="mg-time"><span class="mg-seal">一</span>江戸時代・富山</p><h2>置き薬</h2>
+        <p class="hk-no">お金がないときほど、薬がいる。でも旅の薬売りは、次にいつ来られるかわかりません。</p>
+        <div class="hk-yes"><p>薬の箱を、先に家に置いていきます。次に来たとき、使った分だけのお金を受けとり、へった薬を足します。「先に使ってもらい、利益はあと」という意味で「先用後利」と呼ばれます。</p><p class="hk-gap"><b>すき間</b>なくなった分は、本当に使ったのか。家ごとの記録を細かくつけた帳面と、長いつき合いが支えでした。</p><p class="hk-src">出典：<a href="https://online.bunka.go.jp/heritages/detail/243518" target="_blank" rel="noopener">文化遺産オンライン（高岡市立博物館の薬箱）</a>、<a href="https://tabi-mag.jp/ty0107/" target="_blank" rel="noopener">富山市の売薬資料館の紹介</a></p></div>
+        <button type="button" class="hk-lit" data-lit="0" aria-pressed="false">しかけに、灯りをつける</button>
+      </div></article>
+      <article class="mg-s" id="hk-kou"><div class="mg-card">
+        <p class="mg-time"><span class="mg-seal">二</span>鎌倉時代にはあったとされる</p><h2>頼母子講</h2>
+        <p class="hk-no">屋根がこわれても、直すお金を 1 人でためるには何年もかかります。</p>
+        <div class="hk-yes"><p>仲間が決まった日に少しずつ出し合い、集まったお金を、くじや入札で決めた 1 人が受けとります。全員に順番がくるまで続けます。「無尽」とも呼ばれます。</p><p class="hk-gap"><b>すき間</b>先に受けとった人が、そのあと出さなくなるかもしれません。</p><p class="hk-src">出典：<a href="https://ja.wikipedia.org/wiki/%E7%84%A1%E5%B0%BD" target="_blank" rel="noopener">ウィキペディア「無尽」</a>（始まりの時期には、いくつかの説明があります）</p></div>
+        <button type="button" class="hk-lit" data-lit="1" aria-pressed="false">しかけに、灯りをつける</button>
+      </div></article>
+      <article class="mg-s" id="hk-iriai"><div class="mg-card">
+        <p class="mg-time"><span class="mg-seal">三</span>江戸時代の村</p><h2>入会の山</h2>
+        <p class="hk-no">山の木や草は、みんなの物。早い者勝ちにすると、はげ山になってしまいます。</p>
+        <div class="hk-yes"><p>入れる日を 2〜3 日だけにし、1 つの家から大人 1 人。使える道具や、運び出せる袋の大きさまで、村の人たちが自分で決めました。木の入山札を使った所もあります。</p><p class="hk-gap"><b>すき間</b>村の外から来た人は、決まりづくりに入れません。</p><p class="hk-src">出典：<a href="https://www.fao.org/4/x5316e/x5316e0t.htm" target="_blank" rel="noopener">国連食糧農業機関の資料</a>。こうした共有の物の守り方の研究で、オストロムは <a href="https://www.nobelprize.org/prizes/economic-sciences/2009/press-release/" target="_blank" rel="noopener">2009 年のノーベル経済学賞</a>を受けました</p></div>
+        <button type="button" class="hk-lit" data-lit="2" aria-pressed="false">しかけに、灯りをつける</button>
+      </div></article>
+      <article class="mg-s" id="hk-wa"><div class="mg-card">
+        <p class="mg-time"><span class="mg-seal">四</span>1966 年・イギリス</p><h2>ラウンドアバウト</h2>
+        <p class="hk-no">どの車も先に入ろうとすると、交差点の中でつまって、動けなくなります。</p>
+        <div class="hk-yes"><p>「入る車は、もう回っている車にゆずる」。決めたのは、だれが先かの 1 つだけです。日本でも 2014 年 9 月から、同じ考えの決まりが始まりました。</p><p class="hk-gap"><b>すき間</b>車がとても多い交差点には、向いていません。日本の目安は 1 日 1 万台未満です。</p><p class="hk-src">出典：<a href="https://api.parliament.uk/historic-hansard/written-answers/1966/nov/02/roundabouts-give-way-rule" target="_blank" rel="noopener">イギリス議会の記録</a>、<a href="https://www8.cao.go.jp/koutu/taisaku/h27kou_haku/zenbun/genkyo/topics/topic_01.html" target="_blank" rel="noopener">内閣府の交通安全白書</a></p></div>
+        <button type="button" class="hk-lit" data-lit="3" aria-pressed="false">しかけに、灯りをつける</button>
+      </div></article>
+      <article class="mg-s" id="hk-kuji"><div class="mg-card">
+        <p class="mg-time"><span class="mg-seal">五</span>2010 年・ストックホルム</p><h2>守った人のくじ</h2>
+        <p class="hk-no">速すぎる車には罰金。でも、守っている人には、何も起きません。</p>
+        <div class="hk-yes"><p>速さを守った車の人にも、くじが当たるようにした 3 日間の実験です。平均は時速 32 km から 25 km に下がったと、実験を紹介する動画で説明されています。</p><p class="hk-gap"><b>すき間</b>自動車会社が費用を出した短い実験で、役所が確かめた数字ではありません。長く続けたときの効き目は、わかっていません。</p><p class="hk-src">出典：<a href="https://www.aap.com.au/swedens-speed-camera-lottery-hit-a-red-light-years-ago/" target="_blank" rel="noopener">オーストラリアの通信社 AAP の事実確認</a></p></div>
+        <button type="button" class="hk-lit" data-lit="4" aria-pressed="false">しかけに、灯りをつける</button>
+      </div></article>
+      <article class="mg-s" id="hk-kiru"><div class="mg-card">
+        <p class="mg-time"><span class="mg-seal">六</span>旧約聖書にも、似た話がある</p><h2>切る人、えらぶ人</h2>
+        <p class="hk-no">ケーキを切った人が、大きいほうを取ってしまう。口で「公平にね」と言っても、うまくいきません。</p>
+        <div class="hk-yes"><p>1 人が切り、もう 1 人が先にえらびます。切る人は、どちらが残ってもよいように切るのが得。見張りがいなくても、公平に近づきます。海の底の資源の決まりにも、似た考えがあると紹介されています。</p><p class="hk-gap"><b>すき間</b>そのままで使えるのは、2 人のときだけ。3 人以上には、別の手順がいります。</p><p class="hk-src">出典：<a href="https://en.wikipedia.org/wiki/Divide_and_choose" target="_blank" rel="noopener">ウィキペディア英語版「Divide and choose」</a></p></div>
+        <button type="button" class="hk-lit" data-lit="5" aria-pressed="false">しかけに、灯りをつける</button>
+      </div></article>
+      <article class="mg-s" id="hk-kara"><div class="mg-card">
+        <p class="mg-time"><span class="mg-seal">七</span>これから</p><h2>空のケース</h2>
+        <p>6 つの仕組みは、どれも、困っただれかが考えたものでした。</p><p data-all>最後のケースは、まだ空です。</p>
+        <p class="mg-ends"><a class="mg-link" href="#kazaru">自分の仕組みを飾る</a></p>
+      </div></article>
+    </div>
+  </main>
+
+  <!-- 空のケース（hakubutsu.js）：困りごと × 借りるしかけで、自分の展示をつくる -->
+  <section class="kz-sec" id="kazaru">
+    <div class="container">
+      <div class="cg-head"><h2><span class="keep-phrase">7 つめの展示は、</span><span class="keep-phrase">あなたの仕組み</span></h2><p>新しい仕組みは、昔のしかけを別の場所へ持ってくることからも生まれます。学校の困りごとに、博物館のしかけを 1 つ借りてきてください。合わない組み合わせにも、ヒントがあります。</p></div>
+      <div data-kazaru></div>
+      <noscript><p>この場面は、JavaScript をオンにすると動きます。</p></noscript>
+      <p class="cg-note">展示の絵は、わかりやすくするための想像図です。人・服・町なみ・枚数は、当時のとおりではありません。学校の困りごとと 24 の組み合わせは、麻経が考えた例です。名前とくふうは、この端末の中だけに残ります。ほかの物語：<a href="monogatari.html">200 人と、1 つの教室</a>、<a href="satsu.html">1 枚のお札の、長い一日</a>、<a href="quiz.html#hatsumei">昔の困りごと、どう解いた？</a></p>
+    </div>
+  </section>
+
+  <footer id="site-footer"></footer>
+
+  <script src="curtain.js?v=20261224a"></script>
+  <script src="content.js?v=20261224a"></script>
+  <script src="layout.js?v=20261224a"></script>
+  <script src="brand.js?v=20261224a"></script>
+  <script src="nav.js?v=20261224a"></script>
+  <script src="reveal.js?v=20261224a"></script>
+  <script src="osatsu.js?v=20261224a"></script>
+  <script src="hakubutsu.js?v=20261224a"></script>
+  <script src="site.js?v=20261224a"></script>
+</body>
+</html>
