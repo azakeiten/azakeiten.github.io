@@ -4,7 +4,7 @@
    ・4 つ以上あるページだけに出す。トップページには出さない
    ================================================================ */
 (function() {
-  const hero = document.querySelector('.page-hero');
+  const hero = document.querySelector('.page-hero, .kr');
   if (!hero || document.querySelector('[data-lab-board], [data-asobimap]')) return;
   const secs = [...document.querySelectorAll('section[id]')].filter(s => (s.dataset.toc || s.querySelector('h2')) && !s.closest('.page-hero'));
   if (secs.length < 4) return;
