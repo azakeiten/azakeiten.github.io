@@ -28,8 +28,9 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="p-festival.min.css?v=20261225c" />
-  <link rel="stylesheet" href="p-festival-late.min.css?v=20261225c" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="p-festival.min.css?v=20261225d" />
+  <link rel="stylesheet" href="p-festival-late.min.css?v=20261225d" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="hitonami.css?v=20261225d" />
   <style>
     .keep-phrase { display: inline-block; white-space: nowrap; }
     .schedule-container { margin-top: 32px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -54,16 +55,20 @@
 <body class="page-festival">
 
   <!-- PAGE HERO -->
-  <header class="page-hero" data-bg="祭">
-    <p class="tate" aria-hidden="true">世の中を、エンタメに。<span>麻布経済展</span></p>
-    <div class="container">
-      <p class="breadcrumb"><a href="index.html">AZAKEI</a> / 文化祭</p>
-      <img src="caligraphy002.png" alt="麻布経済展" class="festival-logo" />
-      <p class="section-label"><span class="ph-seal" aria-hidden="true">祭</span></p>
-      <h1 class="section-title"><span class="keep-phrase">経済とエンタメが</span><span class="keep-phrase"><em>交差する。</em></span></h1>
-      <p class="page-hero-lead">世の中の仕組みを理解し、自らで仕組みを創り出す。<br>3年前の構想が、今ここに結実する。<br>AZAKEI が毎年の文化祭で開く体験型展示、それが「麻布経済展」です。</p>
-      <p class="ph-stats"><span><b data-count>2,364</b>人が来場</span><span><b data-count>3</b>日間</span><span><b data-count>6</b>つのコーナー</span></p>
-    </div>
+  <!-- 2,364 人の、人波（hitonami.js・hitonami.css） -->
+  <header class="hn" data-hitonami>
+    <div class="hn-top"><p class="breadcrumb"><a href="index.html">AZAKEI</a> / 文化祭「麻布経済展」</p><h1><span>経済とエンタメが</span><span>交差する。</span></h1><p class="hn-lead">世の中の仕組みを理解し、自らで仕組みを創り出す。AZAKEI が毎年の文化祭で開く体験型展示、それが「麻布経済展」です。</p></div>
+    <div class="hn-stage"></div>
+    <div class="hn-nav" role="group" aria-label="人のならび方をえらぶ"></div>
+    <ol class="hn-list" aria-live="polite">
+      <li data-short="全員"><h2><span>2,364 人が、</span><span>来てくれました。</span></h2><p>2026 年の文化祭、3 日間。この絵の 1 人が、ほんとうの来場者 1 人ぶんです。</p></li>
+      <li data-short="1 日目"><h2><span>1 日目は、492 人。</span></h2><p>この数字は、ちょうど 492 人でできています。3 日間の、約 2 割です。</p></li>
+      <li data-short="2 日目"><h2><span>2 日目は、1,152 人。</span></h2><p>1 日目の約 2.3 倍。3 日間の、ほぼ半分の人が、この日に来てくれました。</p></li>
+      <li data-short="3 日目"><h2><span>3 日目は、720 人。</span></h2><p>最後の日。3 日間をあわせて、2,364 人になりました。</p></li>
+      <li data-short="教室なら"><h2><span>40 人のクラスなら、</span><span>約 59 クラスぶん。</span></h2><p>ひとかたまりが 40 人です。会場は、中3-5 の教室。6 つのコーナーで、経済を遊んでもらいました。</p><a href="#activities">6 つのコーナーを見る</a></li>
+      <li data-short="次の 1 人"><h2><span>次の 1 人は、</span><span>あなたかもしれません。</span></h2><p>次の麻布経済展は、2027 年 5 月の予定です。黒い服の 1 人が、あなたの場所です。</p><a href="#guide">はじめての来場ガイドへ</a></li>
+    </ol>
+    <p class="hn-key"><span><i style="--c:#2c7d69"></i>1 日目の人</span><span><i style="--c:#d4452d"></i>2 日目の人</span><span><i style="--c:#e2a11c"></i>3 日目の人</span><span>人波にふれると、ウェーブが起きます。</span></p>
   </header>
 
   <!-- 次の麻布経済展（いつ・どこ・いまできること） -->
@@ -475,20 +480,21 @@
 
   <footer id="site-footer"></footer>
 
-  <script src="curtain.js?v=20261225c"></script>
-  <script src="content.js?v=20261225c"></script>
-  <script src="layout.js?v=20261225c"></script>
-  <script src="brand.js?v=20261225c"></script>
-  <script src="nav.js?v=20261225c"></script>
-  <script src="reveal.js?v=20261225c"></script>
-  <script src="yearplan.js?v=20261225c"></script>
-  <script src="bill3d.js?v=20261225c"></script>
-  <script src="room3d.js?v=20261225c"></script>
-  <script src="rally.js?v=20261225c"></script>
-  <script src="billmaker.js?v=20261225c"></script>
-  <script src="pagetoc.js?v=20261225c"></script>
-  <script src="site.js?v=20261225c"></script>
-  <script src="animation.js?v=20261225c"></script>
+  <script src="curtain.js?v=20261225d"></script>
+  <script src="content.js?v=20261225d"></script>
+  <script src="layout.js?v=20261225d"></script>
+  <script src="brand.js?v=20261225d"></script>
+  <script src="nav.js?v=20261225d"></script>
+  <script src="reveal.js?v=20261225d"></script>
+  <script src="yearplan.js?v=20261225d"></script>
+  <script src="bill3d.js?v=20261225d"></script>
+  <script src="room3d.js?v=20261225d"></script>
+  <script src="rally.js?v=20261225d"></script>
+  <script src="billmaker.js?v=20261225d"></script>
+  <script src="hitonami.js?v=20261225d"></script>
+  <script src="pagetoc.js?v=20261225d"></script>
+  <script src="site.js?v=20261225d"></script>
+  <script src="animation.js?v=20261225d"></script>
   <script>
     (function () {
       var dayIds = ["day1Visitors", "day2Visitors", "day3Visitors"];

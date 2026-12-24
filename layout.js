@@ -153,7 +153,7 @@
     </div>`);
 
   /* ---- 本文へスキップ（キーボード操作用） ---- */
-  const main = document.querySelector('.page-hero, .tj, .hs, .an, .ym, .kr, .hero-sticky-wrap, main, .notfound');
+  const main = document.querySelector('.page-hero, .hn, .tj, .hs, .an, .ym, .kr, .hero-sticky-wrap, main, .notfound');
   if (main) {
     if (!main.id) main.id = 'main';
     main.setAttribute('tabindex', '-1');
