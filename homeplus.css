@@ -94,25 +94,3 @@
   .pp a { grid-template-columns: 42px 1fr; grid-template-rows: auto auto; gap: 1px 14px; align-items: center; padding: 12px 14px; }
   .pp a > span { grid-row: 1 / 3; }
 }
-/* 物語「200 人と、1 つの教室」への入口（夜空と光の粒） */
-.mg-gate { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 8px 30px; align-items: center; margin: 10px 0 30px; padding: clamp(30px, 5vw, 58px) clamp(22px, 5vw, 60px); overflow: hidden; border-radius: 6px 28px 28px 28px; color: #fff6e2 !important; text-decoration: none; background: linear-gradient(170deg, #070b20, #1b2356 62%, #6a3a56); box-shadow: 0 22px 50px rgba(8, 12, 36, .35); }
-.mg-gate::before, .mg-gate::after { content: ''; position: absolute; inset: 0; background-repeat: repeat; pointer-events: none; }
-.mg-gate::before { background-image: radial-gradient(circle, #dfe8fa 0 1.6px, transparent 2.4px), radial-gradient(circle, #dfe8fa 0 1.3px, transparent 2px); background-size: 73px 61px, 109px 87px; background-position: 12px 20px, 40px 6px; opacity: .5; }
-.mg-gate::after { background-image: radial-gradient(circle, #ffc854 0 2.4px, rgba(255, 200, 84, .3) 3px, transparent 9px); background-size: 137px 103px; background-position: 30px 44px; animation: mg-twinkle 4s ease-in-out infinite alternate; }
-@keyframes mg-twinkle { from { opacity: .35; } to { opacity: .95; } }
-.mg-gate > * { position: relative; z-index: 1; }
-.mg-gate b { display: block; font-family: 'Shippori Mincho', serif; font-size: clamp(27px, 4.4vw, 50px); font-weight: 800; line-height: 1.35; text-shadow: 0 0 18px #0b1030, 0 0 8px #0b1030; }
-.mg-gate small { display: block; margin-top: 10px; font-size: 14.5px; line-height: 1.8; text-shadow: 0 0 8px #0b1030, 0 0 4px #0b1030; }
-.mg-gate-go { display: grid; place-items: center; min-height: 50px; padding: 0 28px; border-radius: 99px; background: #f0c35a; color: #2a1c06; font-weight: 800; white-space: nowrap; transition: transform .25s; }
-.mg-gate:hover .mg-gate-go { transform: scale(1.06); }
-.mg-gate:focus-visible { outline: 3px solid #b5432f; outline-offset: 4px; }
-@media (max-width: 760px) { .mg-gate { grid-template-columns: 1fr; } .mg-gate-go { justify-self: start; margin-top: 10px; } }
-@media (prefers-reduced-motion: reduce) { .mg-gate::after { animation: none; } }
-/* 絵巻「1 枚のお札の、長い一日」への入口（夕暮れの町） */
-.mg-gate.is-em { margin-top: -12px; padding-bottom: 104px; background: linear-gradient(#26316f, #8a5572 58%, #e79a6a); box-shadow: 0 22px 50px rgba(60, 26, 40, .3); }
-.mg-gate.is-em::before { inset: auto 0 0; height: 92px; opacity: 1; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='92'%3E%3Cpath d='M0 92V46l34-22 34 22v46zM84 92V34h60v58zM160 92V52l40-28 40 28v40zM256 92V40h52v52zM322 92V50l36-24 36 24v42zM412 92V30h20V8h9v22h31v62zM486 92V56h34v36z' fill='%23231b3f'/%3E%3Cpath d='M22 58h10v12H22zM40 58h10v12H40zM98 46h11v13H98zM120 46h11v13h-11zM98 68h11v13H98zM182 60h13v13h-13zM205 60h13v13h-13zM268 54h10v12h-10zM288 54h10v12h-10zM341 60h12v13h-12zM363 60h12v13h-12zM424 44h11v13h-11zM446 44h11v13h-11zM446 68h11v13h-11z' fill='%23ffd36e'/%3E%3C/svg%3E") repeat-x left bottom / 520px 92px; }
-.mg-gate.is-em::after { inset: auto 0 0; height: 60px; background: radial-gradient(ellipse at 50% 100%, rgba(255, 211, 110, .55), transparent 70%); }
-/* 「夜の、仕組み博物館」への入口：壁の額と、床の灯り */
-.mg-gate.is-hk { margin-top: -12px; padding-bottom: 186px; background: linear-gradient(#0f322f, #1d5650 calc(100% - 78px), #c9a24b calc(100% - 78px) calc(100% - 74px), #4b2f1d calc(100% - 74px)); box-shadow: 0 22px 50px rgba(6, 28, 26, .35); }
-.mg-gate.is-hk::before { opacity: 1; background: radial-gradient(ellipse 34% 120% at 78% 0, rgba(255, 225, 150, .38), transparent 70%), repeating-linear-gradient(90deg, rgba(255, 240, 200, .05) 0 26px, transparent 26px 52px); }
-.mg-gate.is-hk::after { inset: auto 0 92px; height: 60px; opacity: 1; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='60'%3E%3Cg stroke='%23c9a24b' stroke-width='5'%3E%3Cpath d='M20 4h84v50H20z' fill='%23e8c98f'/%3E%3Cpath d='M140 4h84v50h-84z' fill='%2389b0bd'/%3E%3Cpath d='M260 4h84v50h-84z' fill='%236d9a58'/%3E%3Cpath d='M380 4h84v50h-84z' fill='%23071615'/%3E%3C/g%3E%3Cpath d='M44 24h36v22H44z' fill='%23b5432f'/%3E%3Ccircle cx='182' cy='29' r='14' fill='%23e8b33f'/%3E%3Cpath d='M302 14l18 32h-36z' fill='%232f6b45'/%3E%3C/svg%3E") repeat-x left center / 480px 60px; animation: none; }
