@@ -42,6 +42,7 @@ window.AZAKEI_SPOTS = [
     ['events.html#follow', '予定を見逃さないために', '日程', 'カレンダー sns フォロー'],
     ['activities.html#making', '展示ができるまで', '活動風景', '写真 準備 フィナーレ'],
     ['azakei.html#unpack', '合言葉を、ほどくと。', 'AZAKEI として', '合言葉 理解 創造'],
+    ['vote.html', '文化祭投票（まだ、からっぽの教室）', '投票', '投票 展示 想像 教室 ひも 次の文化祭 候補'],
     ['vote.html#after-vote', 'あなたの 1 票の、ゆくえ', '投票', '投票 結果'],
     ['glossary.html', '今日のことば', '用語辞典', '日めくり 用語'],
     ['glossary.html#nenpyo', '経済の歴史の年表', '用語辞典', '年表 歴史 バブル 恐慌 ショック'],
