@@ -101,10 +101,10 @@
   const CATS0 = CFG.cats || [['all', 'すべて'], ['game', 'クイズとゲーム'], ['money', 'お金のしくみ'], ['life', 'くらしと社会'], ['make', 'つくる']];
   // 「新しい」：「新」の印がついた遊びだけ（あれば「すべて」のとなりに出す）
   const isNew = li => li.hasAttribute('data-new');
-  /* 「はじめてなら」：初めての人向けに選んだ 6 つ（短めで、仕組みの考え方が伝わるもの） */
-  const PICKS = CFG.picks || ['#otsuri', '#koukan', '#hatsumei', '#wakeru', '#nefuda', '#sukima'];
+  /* 「おすすめ」：はじめに出す 5 つ。ほかは「すべて見る」で開く */
+  const PICKS = CFG.picks || ['#quiz', '#koukan', '#otsuri', '#wakeru', '#sukima'];
   const isPick = li => PICKS.includes(href(li));
-  const CATS1 = items.some(isPick) ? [CATS0[0], ['pick', 'はじめてなら'], ...CATS0.slice(1)] : CATS0;
+  const CATS1 = items.some(isPick) ? [CATS0[0], ['pick', 'おすすめ'], ...CATS0.slice(1)] : CATS0;
   const CATS = items.some(isNew) ? [CATS1[0], ['new', '新しい'], ...CATS1.slice(1)] : CATS1;
   const inCat = (li, k) => k === 'all' || (k === 'new' ? isNew(li) : k === 'pick' ? isPick(li) : catsOf(li).includes(k));
   const cnt = k => items.filter(li => inCat(li, k)).length;
@@ -155,6 +155,21 @@
     let em = board.parentElement.querySelector('.am-empty');
     if (!n) { if (!em) { em = document.createElement('p'); em.className = 'am-empty'; board.after(em); } em.textContent = `この組み合わせの${T.unit}は、まだありません。時間かなかまを変えてみてね。`; } else if (em) em.remove();
   };
+  /* はじめは「おすすめ」の 5 つだけ。「すべて見る」を押すと、一覧と絞りこみが出る（このタブを閉じるまで覚えておく） */
+  const amWrap = board.closest('.am-wrap'), OPEN = 'azakei_am_open_' + T.unit;
+  const press = k => head.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === k));
+  const openAll = () => {
+    if (!amWrap.classList.contains('is-top')) return;
+    amWrap.classList.remove('is-top'); more.remove(); curCat = 'all'; press('all');
+    try { sessionStorage.setItem(OPEN, '1'); } catch (e) {}
+    apply();
+  };
+  const more = document.createElement('li'); more.className = 'am-all';
+  const rest = items.length - items.filter(isPick).length;
+  more.innerHTML = `<button type="button"><b>すべて見る</b><span>ほかにも ${rest} の${T.unit}があります。なかまや、かかる時間でも選べます。</span></button>`;
+  more.firstChild.addEventListener('click', () => { const f = items.find(li => !isPick(li)); openAll(); const a = f && f.querySelector('a'); if (a) { a.focus({ preventScroll: true }); f.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); } });
+  let opened = false; try { opened = !!sessionStorage.getItem(OPEN); } catch (e) {}
+  if (!opened && items.some(isPick)) { amWrap.classList.add('is-top'); curCat = 'pick'; press('pick'); items.forEach(li => { li.hidden = !isPick(li); }); board.appendChild(more); }
   head.addEventListener('click', e => {
     const c = e.target.closest('[data-c]'), t = e.target.closest('[data-tm]'); if (!c && !t) return;
     if (c) { curCat = c.dataset.c; head.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', b === c)); }
@@ -350,6 +365,7 @@
     secs.forEach(x => x && x.classList.remove('is-playing'));
     document.body.classList.remove('asb-play'); bar.remove(); end.remove();
     const card = cardOf(was);
+    if (card.hidden) openAll();
     requestAnimationFrame(() => { const r = card.getBoundingClientRect(); scrollTo({ top: Math.max(0, scrollY + r.top - innerHeight / 3), behavior: 'auto' }); try { card.querySelector('a').focus({ preventScroll: true }); } catch (e) {} });
   };
   const route = how => {

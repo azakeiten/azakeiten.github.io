@@ -9970,3 +9970,14 @@ html.curtain-pending.cseal::after { content: var(--cseal); font-family: 'Shippor
 .mw-note { max-width: 860px; margin: 46px auto 0; padding-top: 26px; border-top: 1px solid rgba(248, 238, 216, .3); } .mw-note h3 { margin: 0 0 12px; font-size: 18px; font-weight: 800; color: #ffdf96; } .mw-note dl { display: grid; gap: 8px; margin: 0; } .mw-note dl div { display: grid; grid-template-columns: 90px 1fr; gap: 12px; } .mw-note dt { font-weight: 800; font-size: 14.5px; line-height: 1.9; color: #ffdf96; } .mw-note dd { margin: 0; font-size: 14.5px; line-height: 1.9; color: #f1e6cf; } .mw-note a { color: #ffdf96; }
 @media (max-width: 560px) { .mw { padding-top: 48px; } .mw-note dl div { grid-template-columns: 1fr; gap: 0; } }
 #butai h2, #butai .mw-list h3 { font-family: 'Shippori Mincho', serif; font-weight: 800; }
+/* 部員の言葉（ホームの写真の下）と、あそび場・経済ラボの「すべて見る」 */
+.bu-q { margin-top: 44px; margin-bottom: 0; }
+.bu-q blockquote { margin: 0; max-width: 40em; padding-left: 22px; border-left: 3px solid #c0392b; }
+.bu-q p { margin: 0; font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: clamp(17px, 1.7vw, 21px); line-height: 2; color: var(--color-text); }
+.bu-q figcaption { margin: 14px 0 0 25px; font-size: 14px; color: var(--color-text-muted, #8a8f88); }
+.am-wrap.is-top .am-chips, .am-wrap.is-top .am-tchips { display: none; }
+.am-all { display: flex; list-style: none; }
+.am-all button { flex: 1; display: grid; align-content: center; justify-items: center; gap: 12px; min-height: 160px; padding: 28px 24px; border-radius: 16px; border: 2px dashed rgba(217, 189, 132, .65); background: transparent; color: var(--color-text); font: inherit; cursor: pointer; transition: background .2s, border-color .2s; }
+.am-all b { font-family: 'Shippori Mincho', serif; font-size: 24px; font-weight: 800; }
+.am-all span { max-width: 17em; font-size: 14px; line-height: 1.8; }
+.am-all button:hover, .am-all button:focus-visible { background: rgba(217, 189, 132, .12); border-color: #d9bd84; }
