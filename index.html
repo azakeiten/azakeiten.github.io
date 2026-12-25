@@ -2,7 +2,7 @@
 <html lang="ja" class="is-apple">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-DdQ+G746Z39yzSbD18Pl+Y3fcwuE0jZ44zIqJ8XNjgE=' 'sha256-Ltj5Mr+mAwjNqdWh/ABe2KQ0u+7BqJgpFVPfPH0gudA=' 'sha256-AKlPAp3tsl4KBDqremwbOcWVqXL07wdAFKCCwTNubpE=' 'sha256-vFHm7iglgnNsYpURJt5l+FiNWUH7qPUHv5YVFMwgRp8=' 'sha256-eIaOUr3NqclCTfn9LRJ7nQPPoiU0KWFAk3UWCPNz/Dc=' 'sha256-d8w7oFEz/laCP6LVKsW82avVLqpfwtKLQjbWCBnLybY=' 'sha256-ipV5wf0hhZLJr+KRwgO+R1e+Z5K63GWPi2vReCLe55k=' 'sha256-IlFrdxmI4/6c0qmLL3WrpWGO7S7PSGRDOvkunB0uzCk=' 'sha256-qY9hi/+501a8B7dFXXCTOxcO7gjteAOry9RlxCdY+Bc=' 'sha256-qWD0t6IA9M3XATspq0Wh5mtrAXfbigUkKVtwWl/IpCs=' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' 'unsafe-hashes' 'unsafe-inline' https://www.googletagmanager.com https://www.gstatic.com https://apis.google.com https://cdnjs.cloudflare.com; default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://www.gstatic.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://abacus.jasoncameron.dev https://formsubmit.co; frame-src 'self' https://azakei.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-yyM8eQZagy611ofU7yAH5La6r4WHS8JpoDah1tiVUnQ=' 'sha256-Ltj5Mr+mAwjNqdWh/ABe2KQ0u+7BqJgpFVPfPH0gudA=' 'sha256-AKlPAp3tsl4KBDqremwbOcWVqXL07wdAFKCCwTNubpE=' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' 'unsafe-hashes' 'unsafe-inline' https://www.googletagmanager.com https://www.gstatic.com https://apis.google.com https://cdnjs.cloudflare.com; default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://www.gstatic.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://abacus.jasoncameron.dev https://formsubmit.co; frame-src 'self' https://azakei.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AZAKEI | 麻経 — Azabu Economics</title>
@@ -25,15 +25,15 @@
   <link rel="alternate" hreflang="en" href="https://azakeiten.github.io/en.html" />
   <meta property="og:image" content="https://azakeiten.github.io/og.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <script>/* テーマを描画前に決めてチラつきを防ぐ */(function(){var t;try{t=localStorage.getItem('azakei-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');try{var fs=localStorage.getItem('azakei-fs');if(fs)document.documentElement.dataset.fs=fs}catch(e){}try{var cs=sessionStorage.getItem('azakei-curtain'),de=document.documentElement;if(cs){de.classList.add('curtain-pending');if(/^[\u3040-\u30ff\u3400-\u9fff]$/.test(cs)){de.classList.add('cseal');de.style.setProperty('--cseal','"'+cs+'"')}}}catch(e){}})();</script>
+  <script>/* テーマを描画前に決めてチラつきを防ぐ */(function(){var t;try{t=localStorage.getItem('azakei-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');try{var fs=localStorage.getItem('azakei-fs');if(fs)document.documentElement.dataset.fs=fs}catch(e){}try{sessionStorage.removeItem('azakei-curtain')}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <!-- 書体は、ページの表示を止めないように後から読みこむ（通信が遅いときも、先に文字が出る） -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="p-index.min.css?v=20261225g" />
-  <link rel="stylesheet" href="p-index-late.min.css?v=20261225g" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="p-index.min.css?v=20261225i" />
+  <link rel="stylesheet" href="top.css?v=20261225i" />
   <style>.keep-phrase { display: inline-block; white-space: nowrap; }</style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S1YQ2P951D"></script>
@@ -73,364 +73,78 @@
 </head>
 <body>
 
-  <!-- HERO -->
-  <div class="hero-sticky-wrap">
-    <div class="hero-progress-bar"><div class="hero-progress-fill" id="heroProgressFill"></div></div>
-    <section class="hero">
-      <div class="hero-bg" id="heroBg"></div>
-      <div class="hero-tod" aria-hidden="true"></div>
-      <div class="hero-emblem" data-emblem aria-hidden="true"></div>
-      <div class="hero-counter">
-        <div class="hero-counter-num-wrap" id="counterWrap"><span class="hero-counter-unit">日</span></div>
-        <div class="hero-counter-label" id="counterLabel">次の文化祭まで<small>（予定）</small></div>
-      </div>
-      <div class="scroll-cue" id="scrollCue">下へ</div>
-      <div class="hero-content has-card">
-        <a href="vote.html" class="hero-vote"><span class="dot"></span><span><b>文化祭投票</b> 受付中<span class="hv-sub"> — 次はどんな展示が見たい？</span></span><span class="arrow">→</span></a>
-        <h1>
-          <span class="line-wrap"><span class="line-inner" id="heroLine0">
-            <span class="hero-wordmark">AZA<span>KEI</span></span><span class="hero-seal" lang="ja">麻経</span>
-          </span></span>
-          <span class="line-wrap"><span class="line-inner hero-tagline" id="heroLine1">
-            <span class="keep-phrase">新しい仕組みを、</span><span class="keep-phrase"><em>自分たちの手で。</em></span>
-          </span></span>
-        </h1>
-        <p class="hero-sub" id="heroSub">世の中の仕組みを理解し、<br>自らで仕組みを創り出す。</p>
-        <div class="hero-actions hero-links" id="heroActions">
-          <div class="hl-row">
-            <a href="quiz.html" class="hl-chip is-main"><span aria-hidden="true">遊</span><b>遊ぶ</b><small>50の遊び</small></a>
-            <a href="sim.html" class="hl-chip"><span aria-hidden="true">学</span><b>学ぶ</b><small>61の実験</small></a>
-            <a href="about.html" class="hl-chip"><span aria-hidden="true">知</span><b>麻経を知る</b><small>活動と文化祭</small></a>
-          </div>
-          <p class="hl-sub"><a href="#first">はじめての方へ</a><a href="press.html">取材・報道の方へ</a></p>
-        </div>
-        <aside class="hc-card" id="weekly" aria-label="今週の 1 問">
-          <div class="hc-host"><div data-osatsu="今週の 1 問だよ。わかるかな？"></div></div>
-          <div class="daily-q is-hero" data-daily-q>
-            <p class="dq-skel">今週の 1 問を、用意しています…</p>
-            <noscript><p>今週の 1 問は、JavaScript をオンにすると表示されます。</p></noscript>
-          </div>
-          <div class="hc-foot">
-            <a class="hero-today" href="events.html#koyomi" data-hero-today hidden></a>
-            <p class="hero-days" id="heroDays" hidden></p>
-          </div>
-          <a class="hc-skip" href="#welcome">クイズはあとで。サイトを見る<span aria-hidden="true"> ↓</span></a>
-        </aside>
+  <!-- トップは 5 つだけ：写真・文化祭・遊び・いま・連絡先。足したくなったら、かわりに 1 つ外す（動く展示は taiken.html へ） -->
+  <main class="tp">
+    <section class="tp-hero">
+      <div class="tp-in">
+        <h1>AZAKEI</h1>
+        <p>麻経。麻布中学校・高等学校の、経済系同好会です。<br>新しい仕組みを、自分たちでつくっています。</p>
+        <a class="tp-btn" href="quiz.html">遊んでみる</a>
       </div>
     </section>
-  </div>
-<script>/* 2 回目以降に来た人は、最初の画面をクイズから（今週の 1 問がまだなら今週の、答えずみなら今日の 1 問。両方答えたら、その日はふだんの最初の画面） */(function(){try{var ls=localStorage,de=document.documentElement;if(!ls.getItem('azakei-last-visit'))return;var j=new Date(Date.now()+9*3600e3),d=Math.floor(Date.UTC(j.getUTCFullYear(),j.getUTCMonth(),j.getUTCDate())/864e5),w=Math.floor((d-4)/7),s=JSON.parse(ls.getItem('azakei_weekly')||'{}'),t=JSON.parse(ls.getItem('azakei_daily')||'{}'),done=s.week===w;if(done&&t.day===d){var p=document.querySelector('#weekly [data-osatsu]');if(p)p.setAttribute('data-osatsu','今週の 1 問も今日の 1 問も、答えてくれたね');return;}de.dataset.ret=done?'day':'week';var o=document.querySelector('#weekly [data-osatsu]');if(o)o.setAttribute('data-osatsu',done?'おかえりなさい。今日の 1 問だよ':'おかえりなさい。今週の 1 問、まだだよ');}catch(e){}})();</script>
-<script>/* 時間帯で、最初の画面の空の色を変える（日本時間の朝・昼・夕方・夜） */(function(){var h=new Date(Date.now()+9*3600e3).getUTCHours();document.documentElement.dataset.tod=h>=5&&h<10?'morning':h>=10&&h<16?'day':h>=16&&h<19?'evening':'night';})();</script>
-<script>/* 最初の画面の文字は、ほかのスクリプトを待たずに、すぐ順番に出す（開くのを速く） */(function(){var ids=['heroLine0','heroLine1','heroSub','heroActions'],r=matchMedia('(prefers-reduced-motion: reduce)').matches;ids.forEach(function(id,i){setTimeout(function(){var e=document.getElementById(id);if(e)e.classList.add('in')},r?0:60+i*110)})})();</script>
 
-  <!-- 実績の帯（数字と、学校の外での挑戦。いつ時点の数字かも出す） -->
-  <section class="pf" aria-label="数字で見る麻経">
-    <div class="container">
-      <ul class="pf-nums">
-        <li><b><span data-count>2,364</span><small>人</small></b><span>2026 年の文化祭、3 日間の来場者</span></li>
-        <li><b><span data-count>50</span><small>の遊び</small></b><span>経済のあそび場</span></li>
-        <li><b><span data-count>61</span><small>の実験</small></b><span>経済ラボ</span></li>
-        <li><b><span data-count>317</span><small>語</small></b><span>経済用語ミニ辞典</span></li>
-      </ul>
-      <div class="pf-foot">
-        <p class="pf-feat"><span class="pf-seal" aria-hidden="true">挑</span><a href="contests.html#business">高校生ビジネスプラン・グランプリ<b>一次選考通過（ベスト 100 候補プラン）</b></a><a href="contests.html#stockleague">日経ストックリーグ<b>挑戦中</b></a></p>
-        <p class="pf-asof"><span data-asof>2026 年 12 月 6 日</span>時点<a href="press.html">取材・報道の方へ</a></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2 回目以降に来た人へ（おかえりなさい） -->
-  <div class="welcome-back" id="welcome" data-welcome hidden></div>
-
-  <!-- ひとことで（Apple のような、大きな一文） -->
-  <section class="ap-intro" id="first">
-    <div class="container reveal">
-      <div class="chip3d" data-chip3d aria-hidden="true"></div>
-      <p class="ap-eyebrow">はじめての方へ</p>
-      <h2 class="ap-title">経済を、<br class="sp-only">勉強から体験へ。</h2>
-      <p class="ap-lead"><span class="keep-phrase">文化祭の体験型展示と、</span><span class="keep-phrase">学校の外のコンテスト。</span><br><span class="keep-phrase">遊びながら、</span><span class="keep-phrase">世の中の仕組みを</span><span class="keep-phrase">動かしています。</span></p>
-      <div class="deck-btns"><button type="button" class="deck-btn" data-deck><span class="deck-btn-play" aria-hidden="true">▶</span><span class="deck-btn-t">1 分でわかる麻経<small>親しむ・知る・つくる。13 枚のスライドで</small></span></button><button type="button" class="deck-btn is-os" data-deck="chara"><span class="deck-btn-play" aria-hidden="true">札</span><span class="deck-btn-t">お札マンの発表で見る<small>キャラクターが横で説明します</small></span></button><button type="button" class="deck-btn is-op" data-deck="open"><span class="deck-btn-play" aria-hidden="true">幕</span><span class="deck-btn-t">開演の案内から見る<small>声の案内とカウントダウンのあと、ナレーションと字幕で発表</small></span></button></div>
-      <div class="pp" role="group" aria-labelledby="pp-h"><p class="pp-h" id="pp-h">来た目的から選ぶ</p><ul><li><a href="#picks"><span aria-hidden="true">遊</span><b>まず遊んでみたい</b><small>登録なし・無料。最初の 3 つ</small></a></li><li><a href="#rule"><span aria-hidden="true">創</span><b>仕組みをつくってみたい</b><small>見つける・描く・ためす・つくる</small></a></li><li><a href="glossary.html#jugyou"><span aria-hidden="true">授</span><b>授業で使いたい</b><small>先生向け。50 分の流れが 6 つ</small></a></li><li><a href="press.html"><span aria-hidden="true">取</span><b>取材・協賛の方へ</b><small>数字・写真・連絡先を 1 ページに</small></a></li></ul></div>
-      <p class="tour-go"><button type="button" data-tour>お札マンと、このページを回る<span aria-hidden="true">→</span></button></p>
-    </div>
-  </section>
-
-  <!-- 仕組みの回り舞台：3 つの物語と、設計台（mawari.js・mawari.css。近づいてから動きだす） -->
-  <section class="mw" id="butai" data-mawari aria-labelledby="mw-h">
-    <div class="container mw-head"><h2 id="mw-h"><span class="keep-phrase">仕組みの、</span><span class="keep-phrase">回り舞台</span></h2><p><span class="keep-phrase">床がくるりと回ると、</span><span class="keep-phrase">次の物語。</span><span class="keep-phrase">絵を押すと、中へ入れます。</span></p></div>
-    <div class="mw-stage"></div>
-    <div class="container">
-      <ol class="mw-list">
-        <li data-short="200 人と教室"><h3>200 人と、<span class="keep-phrase">1 つの教室</span></h3><p>席は 60。だれを入れる？ 200 の光の粒が、決まりを変えるたびに並びかわります。</p><a class="mw-go" href="monogatari.html">物語をはじめる</a></li>
-        <li data-short="夜の博物館"><h3>夜の、<span class="keep-phrase">仕組み博物館</span></h3><p>灯りを持って、だれかの困りごとから生まれた 6 つの仕組みを見て回ります。</p><a class="mw-go" href="hakubutsu.html">中へ入る</a></li>
-        <li data-short="お札の一日"><h3>1 枚のお札の、<span class="keep-phrase">長い一日</span></h3><p>お札マンと、朝から夜の町へ。1 枚のお札が 6 軒の店をめぐると、何が起きる？</p><a class="mw-go" href="satsu.html">町を歩く</a></li>
-        <li data-short="設計台"><h3>こんどは、<span class="keep-phrase">あなたがつくる番</span></h3><p>12 枚の札から決まりを組み立てて、200 人の教室でためします。</p><a class="mw-go" href="monogatari.html#dai">設計台へ</a></li>
-      </ol>
-      <div class="mw-note"><h3>回り舞台も、だれかがつくった仕組みです</h3><dl><div><dt>困りごと</dt><dd>場面を替えるあいだ、お客さんを待たせてしまう。</dd></div><div><dt>しかけ</dt><dd>床を丸く切って、次の場面を裏に用意し、床ごと回す。大きな劇場で初めて使われたのは 1758 年の大坂で、芝居の作者、並木正三の仕事とされています（<a href="https://japanknowledge.com/contents/kabuki/sousetsu/06gekijo.html" target="_blank" rel="noopener">ジャパンナレッジ</a>）。</dd></div><div><dt>すき間</dt><dd>重い床を回す力と、大がかりな工事がいる。麻経が考えたすき間です。ほかにも、見つかりますか？</dd></div></dl></div>
-    </div>
-  </section>
-
-  <!-- 親しむ → 知る → つくる（麻経のめざすこと。steps3.js で「あなたの進み具合」） -->
-  <section class="st3" aria-labelledby="st3-h">
-    <div class="container">
-      <div class="st3-head reveal">
-        <p class="st3-k">麻経のめざすこと</p>
-        <h2 class="st3-title" id="st3-h"><span class="keep-phrase">親しんで、</span><span class="keep-phrase">知って、</span><span class="keep-phrase">つくる。</span></h2>
-        <p class="st3-lead">遊んで経済を身近に感じ、その仕組みを知り、こんどは自分たちで仕組みをつくる。このサイトも、その 3 つの段でできています。</p>
-      </div>
-      <ol class="st3-list reveal" data-steps3>
-        <li data-s="0"><span class="st3-seal" aria-hidden="true">親</span><p class="st3-no">一</p><h3>親しむ</h3><p>まず遊んで、経済を身近に。チップが増える・減るを体で感じる。</p>
-          <ul><li><a href="quiz.html">億万長者クイズ・カード勝負</a></li><li><a href="glossary.html#shiritori">経済しりとり</a></li><li><a href="festival.html#athome">家で回る麻布経済展</a></li></ul><p class="st3-me" hidden></p></li>
-        <li data-s="1"><span class="st3-seal" aria-hidden="true">知</span><p class="st3-no">二</p><h3>知る</h3><p>遊んだあとに、なぜそうなるのかを知る。お金の流れと、言葉の意味。</p>
-          <ul><li><a href="sim.html#meguri">お金のめぐりの図</a></li><li><a href="glossary.html">用語辞典 317 語</a></li><li><a href="sim.html">経済ラボの 61の実験</a></li></ul><p class="st3-me" hidden></p></li>
-        <li data-s="2"><span class="st3-seal" aria-hidden="true">創</span><p class="st3-no">三</p><h3>つくる</h3><p>知ったことを使って、自分たちで仕組みをつくる。遊ぶ側から、つくる側へ。</p>
-          <ul><li><a href="azakei.html#sekkei">仕組みの設計室</a></li><li><a href="quiz.html#sukima">きまりのすき間を点検する</a></li><li><a href="sim.html#koubou">村の税の仕組みをつくる</a></li><li><a href="sim.html#tsuuka">お祭りの券のルールを決める</a></li><li><a href="contests.html#plan-seed">ビジネスプランのたね</a></li><li><a href="quiz.html#make">クイズの問題をつくる</a></li><li><a href="festival.html#bill">麻経券をデザインする</a></li></ul><p class="st3-me" hidden></p></li>
-      </ol>
-      <p class="st3-loop reveal"><span class="st3-loop-s" aria-hidden="true">環</span>つくった仕組みで、また次の人が経済に親しむ。</p>
-      <div class="ask-wrap reveal" id="ask"><div class="ask" data-ask></div></div>
-      <p class="tour-go"><a href="mypage.html#shuryo" class="st3-cert">3 つの段の判を集めて、修了証を<span aria-hidden="true">→</span></a></p>
-    </div>
-  </section>
-
-  <!-- 今日の問い（経済ラボの仕組みの問いが、日ごとに入れかわる。homeplus.js） -->
-  <section class="toi-wrap" id="toi" data-toi aria-labelledby="toi-h" hidden></section>
-
-  <!-- 第一章：麻経を知る -->
-  <div class="chp" id="ch-know" data-chp="知">
-    <div class="container reveal">
-      <p class="chp-no"><span class="chp-seal" aria-hidden="true">知</span><span>第一章</span></p>
-      <h2 class="chp-title">麻経を知る</h2>
-      <p class="chp-lead">どんな同好会で、文化祭で何をしたのか。場面・数字・写真で。</p>
-    </div>
-  </div>
-
-  <!-- 文化祭の物語（下へ進むと、左の図が場面ごとに動く。story は home.js） -->
-  <section class="sx band" id="story" aria-labelledby="sx-h">
-    <div class="container">
-      <div class="ap-head reveal">
-        <p class="ap-eyebrow">2026 年 5 月の麻布経済展</p>
-        <h2 class="ap-title sm" id="sx-h">教室が、<br class="sp-only">3 日間だけの経済の町に。</h2>
-      </div>
-      <div class="sx-grid" data-story>
-        <div class="sx-stage" aria-hidden="true">
-          <div class="sx-room"><span class="sx-tag">中3-5</span><div class="sx-people"></div></div>
-          <div class="sx-chips"><span class="sx-tower"></span><p><b class="sx-count">0</b><small>枚</small></p></div>
-          <div class="sx-odds"><b>×2</b><b>×3</b><b class="is-hot">×6</b></div>
-          <div class="sx-bars"><span style="--h:43%"><i>492</i><em>1 日目</em></span><span style="--h:100%" class="is-top"><i>1,152</i><em>2 日目</em></span><span style="--h:62%"><i>720</i><em>3 日目</em></span></div>
+    <section class="tp-sec" id="bunkasai">
+      <div class="tp-in">
+        <h2>2026 年の文化祭</h2>
+        <p>中3-5 の教室で、チップを賭けて遊ぶ「麻布経済展」を開きました。受付で全員に同じ枚数のチップを渡し、クイズやカードゲームで増やしてもらいます。3 日間で 2,364 人が来てくれました。</p>
+        <figure class="tp-big"><img src="photos/hallway-wave.jpg" width="1280" height="960" alt="廊下の壁に貼った、青い波の飾りと「麻経」の文字" loading="lazy" decoding="async"><figcaption>教室の前の廊下。飾りつけも、部員の手づくりです。</figcaption></figure>
+        <div class="tp-ph">
+          <figure><img src="photos/board-millionaire.jpg" width="960" height="1280" alt="黒板に書いた「本日の億万長者」の順位" loading="lazy" decoding="async"><figcaption>黒板の「本日の億万長者」</figcaption></figure>
+          <figure><img src="photos/room-paper.jpg" width="1280" height="960" alt="机を並べた展示の教室" loading="lazy" decoding="async"><figcaption>カードゲームの卓</figcaption></figure>
+          <figure><img src="photos/setup.jpg" width="1280" height="960" alt="教室でパネルを組み立てているところ" loading="lazy" decoding="async"><figcaption>準備中。パネルを組み立てる</figcaption></figure>
         </div>
-        <ol class="sx-steps">
-          <li data-sx="0"><p class="sx-no">準備</p><h3>教室ひとつを、まるごと展示に</h3><p>中3-5 の教室にパネルを組み立て、飾りつけをして、経済の町をつくりました。展示もポスターも券も、部員の手づくりです。</p></li>
-          <li data-sx="1"><p class="sx-no">受付</p><h3>全員、同じ枚数のチップから</h3><p>来場した人は、受付で同じ枚数のチップを受け取って、スタートします。</p></li>
-          <li data-sx="2"><p class="sx-no">コーナー</p><h3>好きなゲームに賭ける</h3><p>クイズ・カードゲーム・クロスワード。難しいほど、倍率は大きく。チップが増えたり、減ったり。その過程こそが、経済活動そのものです。</p></li>
-          <li data-sx="3"><p class="sx-no">記録</p><h3>最高記録は、120 枚</h3><p>3 日間の最高記録は 120 枚。最初の 24 倍です。40 枚をこえた人には、シャーペンをプレゼントしました。</p></li>
-          <li data-sx="4"><p class="sx-no">3 日間</p><h3>2,364 人が来場</h3><p>いちばん多かったのは、2 日目の 1,152 人でした。</p></li>
-        </ol>
+        <div class="tp-links"><a href="festival.html">文化祭のページ</a><a href="activities.html">写真をもっと見る</a></div>
       </div>
-      <div class="tryout reveal" data-tryout></div>
-      <a class="rp-band reveal" href="report.html"><span class="rp-band-seal" aria-hidden="true">報</span><span class="rp-band-text"><b>2026 年の活動報告</b><small>数字・月ごとの歩み・写真・2027 年に向けて。1 年を 1 ページに（A4 の PDF でも保存できます）</small></span><span class="rp-band-go" aria-hidden="true">読む</span></a>
-      <p class="ap-center reveal"><a href="festival.html#exhibition" class="ap-link">くわしいルールを見る</a></p>
-    </div>
-  </section>
+    </section>
 
-  <!-- ルールを 1 つ変えると、町が変わる。（つくる側の体験・rulemaker.js・rulemaker.css・近づいてから読みこむ） -->
-  <link rel="stylesheet" href="rulemaker.css?v=20261225g" media="print" onload="this.media='all'" />
-  <section class="rm-wrap" id="rule" aria-labelledby="rm-h">
-    <div class="container">
-      <div class="rm-head reveal">
-        <p class="rm-k"><span aria-hidden="true">創</span>こんどは、つくる側へ</p>
-        <h2 class="rm-h" id="rm-h"><span class="keep-phrase">ルールを 1 つ変えると、</span><span class="keep-phrase"><em>町が変わる。</em></span></h2>
-        <p class="rm-lead">麻経がいちばん大事にしているのは、遊ぶ側ではなく、仕組みをつくる側に立つこと。文化祭のチップの町で、ルールを変えてみてください。200 人の来場者の 1 つぶ 1 つぶが、結果の場所へ動きます。</p>
+    <section class="tp-sec" id="weekly">
+      <div class="tp-in tp-play">
+        <div>
+          <h2>今週の 1 問</h2>
+          <p>文化祭のクイズを、サイトでも出しています。問題は毎週月曜に変わります。</p>
+          <div class="tp-links"><a href="quiz.html">ほかの遊び（50）</a><a href="sim.html">経済の実験（61）</a></div>
+        </div>
+        <div class="daily-q" data-daily-q>
+          <p class="dq-skel">今週の 1 問を、用意しています…</p>
+          <noscript><p>今週の 1 問は、JavaScript をオンにすると表示されます。</p></noscript>
+        </div>
       </div>
-      <div class="rm" data-rulemaker></div>
-      <div class="rm-cy reveal" data-cycle>
-        <p class="rm-cy-h">仕組みづくりの 4 ステップ<small data-cy-n></small></p>
-        <ol class="rm-cy-l">
-          <li data-cy="azakei_sukima"><a href="quiz.html#sukima"><span class="rm-cy-s" aria-hidden="true">見</span><small>ステップ 1・見つける</small><b>きまりのすき間を見つける</b><span class="rm-cy-t">8 枚の貼り紙から、思わぬ抜け道を当てる</span></a></li>
-          <li data-cy="azakei_sekkei"><a href="azakei.html#sekkei"><span class="rm-cy-s" aria-hidden="true">描</span><small>ステップ 2・描く</small><b>しかけを設計図にする</b><span class="rm-cy-t">困りごとに、4 種類のしかけを組み合わせる</span></a></li>
-          <li data-cy="azakei_kasa"><a href="sim.html#kasa"><span class="rm-cy-s" aria-hidden="true">試</span><small>ステップ 3・ためす</small><b>数字で動かしてみる</b><span class="rm-cy-t">貸し傘 40 本で、しかけの効き目とすき間を計算</span></a></li>
-          <li data-cy="azakei_village"><a href="sim.html#koubou"><span class="rm-cy-s" aria-hidden="true">創</span><small>ステップ 4・つくる</small><b>村のルールをつくる</b><span class="rm-cy-t">税と配り方を決めて、村の 10 年を動かす</span></a></li>
-        </ol>
-        <p class="rm-cy-loop"><span aria-hidden="true">↻</span>つくったら、またすき間を見つける。仕組みは、くり返すほどよくなる。</p>
-      </div>
-      <div class="rm-foot reveal">
-        <p>ちょうどいいルールは、<em>1 つではない。</em></p>
-        <span class="rm-gos"><a class="rm-go is-ghost" href="mypage.html#course">仕組みをつくるコース（10 の体験）</a><a class="rm-go is-ghost" href="azakei.html#sekkei">仕組みの設計室</a><a class="rm-go" href="sim.html#koubou">仕組みをつくる工房へ<span aria-hidden="true">→</span></a></span>
-      </div>
-    </div>
-  </section>
-  <script>/* ルールの町（rulemaker.js）は、近づいてから読みこむ */(function(){var el=document.querySelector("[data-rulemaker]");if(!el)return;var go=function(){var s=document.createElement("script");s.src="rulemaker.js?v=20261225g";document.body.appendChild(s);};if(!("IntersectionObserver" in window))return go();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"600px 0px"});io.observe(el);})();</script>
+    </section>
 
-  <!-- 活動のようす（写真を横に流して見る） -->
-  <section class="ap-strip-wrap band">
-    <div class="container">
-      <div class="ap-head row reveal">
-        <h2 class="ap-title sm">活動のようす</h2>
-        <a href="activities.html" class="ap-link">写真をもっと見る</a>
+    <section class="tp-sec" id="news">
+      <div class="tp-in">
+        <h2>いまやっていること</h2>
+        <ul class="tp-list">
+          <li><a href="contests.html#business">ビジネスプラン・グランプリ</a><span>高校生ビジネスプラン・グランプリで、一次選考を通過しました（ベスト 100 候補プラン）。</span></li>
+          <li><a href="contests.html#stockleague">日経ストックリーグ</a><span>9 月 4 日に応募しました。</span></li>
+          <li><a href="vote.html">次の文化祭</a><span>見たい展示の投票を受け付けています。</span></li>
+        </ul>
+        <div class="tp-news">
+          <div><h3 class="tp-h3">次の日程</h3><div data-render="events" data-scope="upcoming" data-limit="2"></div><div class="tp-links"><a href="events.html">すべての日程</a></div></div>
+          <div><h3 class="tp-h3">お知らせ</h3><div data-render="news" data-limit="2"></div><div class="tp-links"><a href="activities.html">活動日誌</a></div></div>
+        </div>
       </div>
-    </div>
-    <div class="ap-strip reveal" data-render="strip" data-limit="10"></div>
-  </section>
+    </section>
 
-  <!-- 第二章：家で遊ぶ -->
-  <div class="chp" id="ch-play" data-chp="遊">
-    <div class="container reveal">
-      <p class="chp-no"><span class="chp-seal" aria-hidden="true">遊</span><span>第二章</span></p>
-      <h2 class="chp-title">家で遊ぶ</h2>
-      <p class="chp-lead">登録なし、無料で。展示のコーナーから、毎日・毎週かわる問題まで。</p>
-    </div>
-  </div>
-
-  <!-- まずは、この 3 つ（季節の特集つき。content.js の season・picks、home.js がならべる） -->
-  <section class="pk" id="picks">
-    <div class="container">
-      <div class="ap-head row reveal">
-        <h2 class="ap-title sm">まずは、この 3 つ</h2>
-        <p class="pk-more"><a href="quiz.html" class="ap-link">111の遊びと実験から探す</a><a href="mypage.html#course" class="ap-link">学びのコース</a></p>
+    <section class="tp-sec" id="renraku">
+      <div class="tp-in">
+        <h2>連絡先</h2>
+        <p>見学は、いつでも OK です。協賛や取材のご相談も、こちらからお願いします。</p>
+        <div class="tp-links"><a href="contact.html">お問い合わせ</a><a href="https://www.instagram.com/azakei_vlog/" target="_blank" rel="noopener">Instagram</a><a href="about.html">麻経について</a><a href="press.html">取材・報道の方へ</a></div>
       </div>
-    </div>
-    <ul class="pk-row reveal" data-picks></ul>
-  </section>
-
-  <!-- 展示の 6 コーナーを、家でも -->
-  <section class="cz-wrap" id="corners">
-    <div class="container">
-      <div class="section-head reveal">
-        <h2 class="section-title"><span class="keep-phrase">展示の 6 コーナーを</span><span class="keep-phrase"><em>家でも</em></span></h2>
-        <p class="lead">2026 年の麻布経済展には、6 つのコーナーがありました。そのうち 4 つを Web で遊べます。討論と対談は、会場だけの特別企画でした。</p>
-      </div>
-      <ol class="cz reveal">
-        <li><a href="quiz.html"><span class="cz-n">01</span><span class="cz-seal" aria-hidden="true">億</span><b>クイズ</b><small>億万長者クイズ</small><em>Web 版</em></a></li>
-        <li><a href="quiz.html#cardgame"><span class="cz-n">02</span><span class="cz-seal" aria-hidden="true">札</span><b>カードゲーム</b><small>経済カード勝負（Web 用のルール）</small><em>Web 版</em></a></li>
-        <li><a href="quiz.html#crossword"><span class="cz-n">03</span><span class="cz-seal" aria-hidden="true">字</span><b>クロスワード</b><small>経済クロスワード（Web 用の問題）</small><em>Web 版</em></a></li>
-        <li><a href="diagnosis.html"><span class="cz-n">04</span><span class="cz-seal" aria-hidden="true">診</span><b>エコノミスト診断</b><small>YES と NO で、あなたのタイプ</small><em>Web 版</em></a></li>
-        <li class="is-venue"><div><span class="cz-n">05</span><span class="cz-seal" aria-hidden="true">論</span><b>討論</b><small>特別企画</small><em>会場だけ</em></div></li>
-        <li class="is-venue"><div><span class="cz-n">06</span><span class="cz-seal" aria-hidden="true">談</span><b>対談</b><small>特別企画</small><em>会場だけ</em></div></li>
-      </ol>
-      <a class="cz-rally reveal" href="festival.html#athome" data-rally-mini>
-        <span class="cz-gate">入門</span>
-        <span class="cz-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-        <span class="cz-gate is-end">修了</span>
-        <span class="cz-rally-t"><b>家で回る麻布経済展</b><small data-rally-n>5 つを回ると、修了証がもらえます</small></span>
-        <span class="cz-go">回る</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- 新しく、遊べるもの（content.js の newPlay から） -->
-  <section class="npl-wrap" id="newplay">
-    <div class="container">
-      <div class="ap-head row reveal">
-        <h2 class="ap-title sm">新しく遊べるもの</h2>
-        <a href="about.html#updates" class="ap-link">更新履歴</a>
-      </div>
-    </div>
-    <ul class="npl-row reveal" data-newplay></ul>
-  </section>
-
-  <!-- 毎日かわるもの（経済の暦・おみくじ・今日のミッション） -->
-  <section class="about tight today-pair" id="today">
-    <div class="container today-grid">
-      <div class="today-cal"><div class="ecm reveal" data-ecal-mini hidden></div></div>
-      <div class="today-q"><div class="ok reveal" data-omikuji id="omikuji"></div></div>
-    </div>
-    <div class="container mission-wrap reveal"><div data-mission></div></div>
-  </section>
-
-  <!-- 第三章：これからの予定 -->
-  <div class="chp" id="ch-next" data-chp="予">
-    <div class="container reveal">
-      <p class="chp-no"><span class="chp-seal" aria-hidden="true">予</span><span>第三章</span></p>
-      <h2 class="chp-title">これからの予定</h2>
-      <p class="chp-lead">次の文化祭とコンテストに向けた日程と、新しいお知らせ。</p>
-    </div>
-  </div>
-
-  <!-- 次の日程とお知らせ（左右に） -->
-  <section class="about tight plan-news" id="news">
-    <div class="container pn-grid">
-      <div class="pn-plan">
-      <div class="ap-head row reveal">
-        <h2 class="ap-title sm">次の日程</h2>
-        <a href="events.html" class="ap-link">すべての日程</a>
-      </div>
-      <p class="yp-now-h reveal">いま進んでいること <a href="events.html#yearplan">1 年の流れ →</a></p>
-      <div class="reveal" data-yearplan="now"></div>
-      <div class="reveal" data-render="events" data-scope="upcoming" data-limit="2"></div>
-      </div>
-      <div class="pn-news">
-      <div class="ap-head row reveal">
-        <h2 class="ap-title sm">お知らせ <small class="last-updated" data-last-updated hidden></small></h2>
-        <a href="activities.html" class="ap-link">活動日誌を見る</a>
-      </div>
-      <div class="reveal" data-render="news" data-limit="2"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- しめくくり：仲間・協賛・お問い合わせ -->
-  <section class="ap-end fin" aria-labelledby="fin-h">
-    <div class="fin-ph" aria-hidden="true">
-      <img src="photos/s/balloons.jpg" srcset="photos/s/balloons.jpg 800w, photos/balloons.jpg 1280w" sizes="100vw" width="800" height="600" alt="" loading="lazy" decoding="async">
-      <span class="fin-b" style="--x:12%;--d:0s;--c:#b5432f"></span><span class="fin-b" style="--x:28%;--d:2.2s;--c:#f3e3bd"></span><span class="fin-b" style="--x:46%;--d:1.1s;--c:#2f6b4f"></span><span class="fin-b" style="--x:63%;--d:3.1s;--c:#2d4f80"></span><span class="fin-b" style="--x:79%;--d:.6s;--c:#b08a4a"></span><span class="fin-b" style="--x:91%;--d:2.7s;--c:#b5432f"></span>
-      <p class="fin-cap">2026 年の文化祭のフィナーレ</p>
-    </div>
-    <div class="container reveal">
-      <p class="fin-k">また来年、麻布経済展で。</p>
-      <h2 class="ap-title" id="fin-h">一緒に、<br class="sp-only">仕組みをつくろう。</h2>
-      <p class="ap-lead">経済に詳しくなくても大歓迎。協賛・取材・コラボのご相談もお待ちしています。</p>
-      <div class="fin-me" data-fin-me hidden></div>
-      <ol class="fin-ways">
-        <li><a href="azakei.html#join"><span class="fin-seal" aria-hidden="true">加</span><b>仲間になる</b><small>見学は、いつでも OK。4 つの役割から選べます。</small></a></li>
-        <li><a href="sponsor.html"><span class="fin-seal" aria-hidden="true">援</span><b>応援する</b><small>協賛・取材・コラボのご相談を。</small></a></li>
-        <li><a href="vote.html"><span class="fin-seal" aria-hidden="true">票</span><b>声をとどける</b><small>次の展示で見たいものに、1 票を。</small></a></li>
-      </ol>
-      <div class="ap-end-actions">
-        <a href="contact.html" class="btn-primary">お問い合わせ</a>
-        <a href="https://www.instagram.com/azakei_vlog/" target="_blank" rel="noopener" class="ap-link">Instagram</a>
-      </div>
-    </div>
-  </section>
-
-  <script>/* ホームの演出（設計図の線・今日の問い・あなたの仕組みづくり）は、開き終わってから読みこむ */(function(){var go=function(){var s=document.createElement("script");s.src="homeplus.js?v=20261225g";document.body.appendChild(s);};if(document.readyState==="complete")setTimeout(go,60);else addEventListener("load",function(){setTimeout(go,60)});})();</script>
+    </section>
+  </main>
 
   <footer id="site-footer"></footer>
 
-  <script src="curtain.js?v=20261225g"></script>
-  <script src="content.js?v=20261225g"></script>
-  <script src="layout.js?v=20261225g"></script>
-  <script src="brand.js?v=20261225g"></script>
-  <script src="live.js?v=20261225g"></script>
-  <script src="yearplan.js?v=20261225g"></script>
-  <script src="render.js?v=20261225g"></script>
-  <script src="nav.js?v=20261225g"></script>
-  <script src="hero.js?v=20261225g"></script>
-  <script src="countdown.js?v=20261225g"></script>
-  <script src="reveal.js?v=20261225g"></script>
-  <script src="osatsu.js?v=20261225g"></script>
-  <script src="newplay.js?v=20261225g"></script>
-  <script>/* おみくじ（omikuji.js）と学びのコースの帯（course.js）は、近づいてから読みこむ */(function(){var v="20261225g",L=[["[data-mawari]","mawari.js"],["[data-steps3]","steps3.js"],["[data-chip3d]","chip3d.js"],["[data-omikuji]","omikuji.js"],["[data-course-mini]","course.js"],["[data-ask]","ask.js"]];L.forEach(function(p){var el=document.querySelector(p[0]);if(!el)return;var go=function(){var s=document.createElement("script");s.src=p[1]+"?v="+v;document.body.appendChild(s);};if(!("IntersectionObserver" in window))return go();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"600px 0px"});io.observe(el);});})();</script>
-  <script src="site.js?v=20261225g"></script>
-  <script src="econcal.js?v=20261225g"></script>
-  <script src="chapters.js?v=20261225g"></script>
-  <script src="home.js?v=20261225g"></script>
-  <script>
-    /* クイズの問題（約 12KB）：今週の 1 問が最初の画面にあるので、ページが表示されたらすぐ読みこむ */
-    (function () {
-      var V = '20261225g', done = false;
-      var load = function () {
-        if (done) return; done = true;
-        ['quiz-data.js', 'tryout.js', 'daily.js'].reduce(function (p, f) {
-          return p.then(function () { return new Promise(function (ok) { var s = document.createElement('script'); s.src = f + '?v=' + V; s.onload = s.onerror = ok; document.body.appendChild(s); }); });
-        }, Promise.resolve());
-      };
-      var targets = document.querySelectorAll('[data-tryout], [data-daily-q]');
-      if (!('IntersectionObserver' in window) || !targets.length) return load();
-      var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); } }, { rootMargin: '900px 0px' });
-      targets.forEach(function (t) { io.observe(t); });
-      // 念のため：リンクで途中に着いたときなど、見えたことに気づけなくても読みこむ（ふつうは 3 秒後）
-      load();
-    })();
-  </script>
-  <script src="herofloat.js?v=20261225g"></script>
+  <script src="content.js?v=20261225i"></script>
+  <script src="layout.js?v=20261225i"></script>
+  <script src="brand.js?v=20261225i"></script>
+  <script src="live.js?v=20261225i"></script>
+  <script src="render.js?v=20261225i"></script>
+  <script src="nav.js?v=20261225i"></script>
+  <script src="site.js?v=20261225i"></script>
+  <script src="quiz-data.js?v=20261225i" defer></script>
+  <script src="daily.js?v=20261225i" defer></script>
 </body>
 </html>
