@@ -1037,7 +1037,7 @@ try {
     else if (weekly.lastOk === weekNo && weekly.streak > 1) items.push(`<a href="#weekly">今週の 1 問、<b>${weekly.streak}</b> 週連続正解中！</a>`);
     // 前に来たときから、新しく遊べるものがふえていたら（content.js の newPlay の日付で数える）
     const np = (window.AZAKEI && AZAKEI.newPlay || []).filter(n => Date.parse(n.date + 'T00:00:00+09:00') > prev).length;
-    if (np) items.push(`<a href="#newplay">前に来たときから、新しく遊べるものが <b>${np}</b> こふえています</a>`);
+    if (np) items.push(`<a href="taiken.html#newplay">前に来たときから、新しく遊べるものが <b>${np}</b> こふえています</a>`);
     // トロフィー棚：ためした遊びの数（あそび場と経済ラボ）
     const tried = new Set([].concat(get('azakei_play_tried', []) || [], get('azakei_lab_tried', []) || []).map(String)).size;
     if (tried) items.push(`<a href="mypage.html#trophy">トロフィー棚：111の遊びと実験のうち <b>${Math.min(111, tried)}</b> をためしました</a>`);
@@ -1418,7 +1418,7 @@ try {
 /* 「1 分でわかる麻経」スライド：[data-deck] を押したとき・#deck で来たときだけ deck.js を読みこむ */
 (function() {
   let loading = null;
-  const V = '20261225k';
+  const V = '20261225l';
   const css = () => new Promise(ok => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'deck.css?v=' + V; l.onload = l.onerror = ok; document.head.appendChild(l); });
   const js = () => new Promise((ok, ng) => { const s = document.createElement('script'); s.src = 'deck.js?v=' + V; s.onload = ok; s.onerror = ng; document.body.appendChild(s); });
   const load = () => loading || (loading = Promise.all([css(), js()]).catch(e => { loading = null; throw e; }));
@@ -1444,7 +1444,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-tour]'); if (!b) return;
   e.preventDefault();
   if (window.AZAKEI_TOUR) { window.AZAKEI_TOUR.start(); return; }
-  const s = document.createElement('script'); s.src = 'tour.js?v=20261225k'; s.onload = () => window.AZAKEI_TOUR && window.AZAKEI_TOUR.start(); document.body.appendChild(s);
+  const s = document.createElement('script'); s.src = 'tour.js?v=20261225l'; s.onload = () => window.AZAKEI_TOUR && window.AZAKEI_TOUR.start(); document.body.appendChild(s);
 });
 
 /* [data-until="YYYY-MM-DD"]：その日まで「あと ○ 日」を出す（過ぎたら出さない） */
