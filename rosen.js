@@ -12,7 +12,7 @@
   if (!box) return;
   if (!document.querySelector('link[href^="rosen.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'rosen.css?v=' + ((document.currentScript && document.currentScript.src.split('v=')[1]) || '1'); document.head.appendChild(l); }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const PAGE = { sim: ['sim.html', '経済ラボ'], quiz: ['quiz.html', '経済のあそび場'], con: ['contests.html', 'コンテスト'] };
+  const PAGE = { sim: ['sim.html', '経済ラボ'], quiz: ['quiz.html', '経済のあそび場'], con: ['renshu.html', 'コンテスト練習室'] };
   // 路線：[キー, 名前, 色, 印, 駅の並び（左の 6 駅 → 麻経駅 → 右の 6 駅）]
   // 駅：[id, ページ, 短い名前, 名前, ひとこと]
   const L = [

@@ -40,7 +40,7 @@
     ['為', '円高・円安の両替所', get('azakei_fx_master', null) ? '為替マスター' : '―', '', '為替ニュース速報 40 秒などで、為替マスターに', null, 'sim.html#fx', '挑戦する', !!get('azakei_fx_master', null)],
     ['読', 'チャート予想', get('azakei_chart_reader', null) ? 'チャート読み' : '―', '', '7 回中 5 回以上当てると称号', null, 'sim.html#updown', '挑戦する', !!get('azakei_chart_reader', null)],
     ['歩', '3D の会場ツアー', get('azakei_room_tour', null) ? '完走' : '―', '', '文化祭の教室を、順路どおりに', null, 'festival.html#room', 'ツアーへ', !!get('azakei_room_tour', null)],
-    ['種', 'ビジネスプランのたね', planN, '/ 6 欄', planN === 6 ? 'プランのカードが完成！' : '6 つの欄をうめて、カードを完成させよう', pct(planN, 6), 'contests.html#plan-seed', planN ? '続きを書く' : '書いてみる', planN === 6]
+    ['種', 'ビジネスプランのたね', planN, '/ 6 欄', planN === 6 ? 'プランのカードが完成！' : '6 つの欄をうめて、カードを完成させよう', pct(planN, 6), 'renshu.html#plan-seed', planN ? '続きを書く' : '書いてみる', planN === 6]
   ];
   const done = C.filter(c => c[8]).length;
   const B = window.AZAKEI_BADGES || [];
