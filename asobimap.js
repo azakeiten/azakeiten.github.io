@@ -97,7 +97,7 @@
   });
 
   // ページの上の「◯ の遊び／◯ の実験」の数を、一覧の数に合わせる（site.js のカウントアップより先に動く）
-  document.querySelectorAll('.ph-stats b[data-count]').forEach(b => { if ((b.parentElement.textContent || '').includes('の' + T.unit)) b.textContent = items.length; });
+  document.querySelectorAll('.ph-stats b[data-count]').forEach(b => { if ((b.parentElement.textContent || '').replace(/^[\d,\s]+/, '').startsWith('の' + T.unit)) b.textContent = items.length; });
   const CATS0 = CFG.cats || [['all', 'すべて'], ['game', 'クイズとゲーム'], ['money', 'お金のしくみ'], ['life', 'くらしと社会'], ['make', 'つくる']];
   // 「新しい」：「新」の印がついた遊びだけ（あれば「すべて」のとなりに出す）
   const isNew = li => li.hasAttribute('data-new');

@@ -52,7 +52,7 @@
       { ico: 'M12 3l2.6 4.5H20l-2.7 4.5L20 16.5h-5.4L12 21l-2.6-4.5H4l2.7-4.5L4 7.5h5.4z', href: 'about.html',      ja: '麻経とは',         en: 'About',    desc: '成り立ち・活動の全体説明・今後の展望。',       img: 'members.jpg' },
       { ico: 'M4 4h16v16H4zM8 8h8M8 12h8M8 16h5', href: 'dayori.html', ja: '麻経だより（月刊）', en: 'Newsletter', desc: 'その月に新しくなったことを、新聞のかたちで。印刷して掲示もできる。', img: 'photos/room-paper.jpg' },
       { ico: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5M9 9h3', href: 'report.html',     ja: '2026 年の活動報告', en: 'Report', desc: '1 年を 1 ページに。数字・写真・月ごとの歩み。', img: 'photos/room-diagnosis.jpg' },
-      { ico: 'M5 21V4M5 4h12l-2.5 4 2.5 4H5', href: 'azakei.html',     ja: 'AZAKEI として',    en: 'Identity', desc: '足りない歯車をはめる、からくり・合言葉・大切にしていること・活動の地図。', img: 'photos/board-special.jpg' },
+      { ico: 'M5 21V4M5 4h12l-2.5 4 2.5 4H5', href: 'azakei.html',     ja: 'AZAKEI として',    en: 'Identity', desc: '合言葉・大切にしていること・活動の地図。', img: 'photos/board-special.jpg' },
       { ico: 'M4 8h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM10 8v10', href: 'festival.html',   ja: '文化祭「麻布経済展」', en: 'Festival', desc: '経済とエンタメが交差する、体験型展示。',       img: 'photos/room-diagnosis.jpg' },
       { ico: 'M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z', href: 'activities.html', ja: '活動風景・日常',    en: 'Activity', desc: 'ミーティングから放課後の雑談まで。',           img: 'photos/setup.jpg' },
       { ico: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6', href: 'glossary.html',   ja: '経済用語ミニ辞典', en: 'Glossary', desc: '317 語。GDP から NISA、世界の経済まで、やさしく。', img: 'photos/rules-posters.jpg', badge: 'NEW' },
@@ -154,7 +154,7 @@
     </div>`);
 
   /* ---- 本文へスキップ（キーボード操作用） ---- */
-  const main = document.querySelector('.page-hero, .ys, .hkn, .kp, .hn, .tj, .hs, .an, .ym, .kr, .hero-sticky-wrap, main, .notfound');
+  const main = document.querySelector('.page-hero, .hero-sticky-wrap, main, .notfound');
   if (main) {
     if (!main.id) main.id = 'main';
     main.setAttribute('tabindex', '-1');
