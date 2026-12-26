@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-DdQ+G746Z39yzSbD18Pl+Y3fcwuE0jZ44zIqJ8XNjgE=' 'sha256-Ltj5Mr+mAwjNqdWh/ABe2KQ0u+7BqJgpFVPfPH0gudA=' 'sha256-h9uIwcnEEO3imDX4g5uF04LYXV/zk3IdnhxvR9pDrMA=' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' 'unsafe-hashes' 'unsafe-inline' https://www.googletagmanager.com https://www.gstatic.com https://apis.google.com https://cdnjs.cloudflare.com; default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://www.gstatic.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://abacus.jasoncameron.dev https://formsubmit.co; frame-src 'self' https://azakei.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-uK2Az1NEQEGSfUBfTl9LOwID8pUeKip0bgwKNvgyA6k=' 'sha256-DdQ+G746Z39yzSbD18Pl+Y3fcwuE0jZ44zIqJ8XNjgE=' 'sha256-Ltj5Mr+mAwjNqdWh/ABe2KQ0u+7BqJgpFVPfPH0gudA=' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' 'unsafe-hashes' 'unsafe-inline' https://www.googletagmanager.com https://www.gstatic.com https://apis.google.com https://cdnjs.cloudflare.com; default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://www.gstatic.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://abacus.jasoncameron.dev https://formsubmit.co; frame-src 'self' https://azakei.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>文化祭「麻布経済展」 | 麻経 AZAKEI</title>
@@ -21,6 +21,7 @@
   <link rel="canonical" href="https://azakeiten.github.io/festival.html" />
   <meta property="og:image" content="https://azakeiten.github.io/og-festival.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <script>/* 移した体験への、前のリンクを案内する */(function(){var h=location.hash.slice(1);if(['bill'].indexOf(h)>-1)location.replace('sekkeishitsu.html#'+h)})();</script>
   <script>/* テーマを描画前に決めてチラつきを防ぐ */(function(){var t;try{t=localStorage.getItem('azakei-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');try{var fs=localStorage.getItem('azakei-fs');if(fs)document.documentElement.dataset.fs=fs}catch(e){}try{var cs=sessionStorage.getItem('azakei-curtain'),de=document.documentElement;if(cs){de.classList.add('curtain-pending');if(/^[\u3040-\u30ff\u3400-\u9fff]$/.test(cs)){de.classList.add('cseal');de.style.setProperty('--cseal','"'+cs+'"')}}}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,9 +29,9 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="p-festival.min.css?v=20261227a" />
-  <link rel="stylesheet" href="p-festival-late.min.css?v=20261227a" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="hitonami.css?v=20261227a" />
+  <link rel="stylesheet" href="p-festival.min.css?v=20261227b" />
+  <link rel="stylesheet" href="p-festival-late.min.css?v=20261227b" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="hitonami.css?v=20261227b" />
   <style>
     .keep-phrase { display: inline-block; white-space: nowrap; }
     .schedule-container { margin-top: 32px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -121,14 +122,10 @@
           </h2>
           <p>世の中の仕組みを理解して、自分たちで仕組みを作っていこう。それが私たちの出発点です。経済をエンターテインメントに。誰もが「仕組み」に触れられる体験を。</p>
           <div class="about-stats">
-            <div><div class="stat-num">15分</div><div class="stat-label">所要時間</div></div>
-            <div><div class="stat-num" id="totalVisitors">人</div><div class="stat-label">合計入場者数</div></div>
-            <div><div class="stat-num">120枚</div><div class="stat-label">億万長者総資産</div></div>
-            <div><div class="stat-num" id="day1Visitors">492人</div><div class="stat-label">1日目入場者数</div></div>
-            <div><div class="stat-num" id="day2Visitors">1152人</div><div class="stat-label">2日目入場者数</div></div>
-            <div><div class="stat-num" id="day3Visitors">720人</div><div class="stat-label">3日目入場者数</div></div>
+            <div><div class="stat-num">15分</div><div class="stat-label">1 回の所要時間</div></div>
+            <div><div class="stat-num">5枚</div><div class="stat-label">はじめに受けとるチップ</div></div>
+            <div><div class="stat-num">120枚</div><div class="stat-label">3 日間の最高記録</div></div>
           </div>
-          <div class="visitors reveal" data-visitors></div>
         </div>
       </div>
     </div>
@@ -399,18 +396,7 @@
         <p class="lead">会場の入口には「入門」、出口には「修了」の札がありました。Web でも、会場を歩いて、クイズ・カード・クロスワード・診断の 5 つを回ると、朱印のスタンプがそろいます。そろったら、修了証を画像で保存できます。</p>
       </div>
       <div class="rl reveal" data-rally></div>
-    </div>
-  </section>
-
-  <!-- 麻経券をつくる（billmaker.js） -->
-  <section class="bm-sec" id="bill">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="section-label"><span class="sl-seal" aria-hidden="true">券</span></p>
-        <h2 class="section-title"><span class="keep-phrase">自分だけの</span><span class="keep-phrase"><em>麻経券</em>を。</span></h2>
-        <p class="lead">会場では、入口でオリジナルの券（チップ）を受けとって遊びました。ここでは、金額・色・まん中の絵・名前を選んで、自分だけの「麻経券」を絵にできます。本物のお金に似せないよう、単位は「チップ」で、大きく「見本」と入ります。</p>
-      </div>
-      <div class="bm reveal" data-billmaker></div>
+      <p class="rn-all"><a href="sekkeishitsu.html#bill" class="btn-ghost">麻経券のデザインは、設計室へ →</a></p>
     </div>
   </section>
 
@@ -493,34 +479,19 @@
 
   <footer id="site-footer"></footer>
 
-  <script src="curtain.js?v=20261227a"></script>
-  <script src="content.js?v=20261227a"></script>
-  <script src="layout.js?v=20261227a"></script>
-  <script src="brand.js?v=20261227a"></script>
-  <script src="nav.js?v=20261227a"></script>
-  <script src="reveal.js?v=20261227a"></script>
-  <script src="yearplan.js?v=20261227a"></script>
-  <script src="bill3d.js?v=20261227a"></script>
-  <script src="room3d.js?v=20261227a"></script>
-  <script src="rally.js?v=20261227a"></script>
-  <script src="billmaker.js?v=20261227a"></script>
-  <script src="hitonami.js?v=20261227a"></script>
-  <script src="pagetoc.js?v=20261227a"></script>
-  <script src="site.js?v=20261227a"></script>
-  <script src="animation.js?v=20261227a"></script>
-  <script>
-    (function () {
-      var dayIds = ["day1Visitors", "day2Visitors", "day3Visitors"];
-      var totalEl = document.getElementById("totalVisitors");
-      if (!totalEl) return;
-      var total = dayIds.reduce(function (sum, id) {
-        var el = document.getElementById(id);
-        if (!el) return sum;
-        var value = parseInt(el.textContent.replace(/\D/g, ""), 10);
-        return sum + (Number.isFinite(value) ? value : 0);
-      }, 0);
-      totalEl.textContent = total.toLocaleString() + "人";
-    })();
-  </script>
+  <script src="curtain.js?v=20261227b"></script>
+  <script src="content.js?v=20261227b"></script>
+  <script src="layout.js?v=20261227b"></script>
+  <script src="brand.js?v=20261227b"></script>
+  <script src="nav.js?v=20261227b"></script>
+  <script src="reveal.js?v=20261227b"></script>
+  <script src="yearplan.js?v=20261227b"></script>
+  <script src="bill3d.js?v=20261227b"></script>
+  <script src="room3d.js?v=20261227b"></script>
+  <script src="rally.js?v=20261227b"></script>
+  <script src="hitonami.js?v=20261227b"></script>
+  <script src="pagetoc.js?v=20261227b"></script>
+  <script src="site.js?v=20261227b"></script>
+  <script src="animation.js?v=20261227b"></script>
 </body>
 </html>

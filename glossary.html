@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-DdQ+G746Z39yzSbD18Pl+Y3fcwuE0jZ44zIqJ8XNjgE=' 'sha256-Ltj5Mr+mAwjNqdWh/ABe2KQ0u+7BqJgpFVPfPH0gudA=' 'sha256-O0F05huI/0sLvgdUkiaaDL/2OCDrTcqM0d2CiT3+jfA=' 'sha256-D9/cayDhjhAP59F8oZ1kSYb3H+Po/gfr6IHaUVThurI=' 'sha256-sU0gXxofMTFTm959Z8fwJzi3B8GURCwNk0K67jrr7CE=' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' 'unsafe-hashes' 'unsafe-inline' https://www.googletagmanager.com https://www.gstatic.com https://apis.google.com https://cdnjs.cloudflare.com; default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://www.gstatic.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://abacus.jasoncameron.dev https://formsubmit.co; frame-src 'self' https://azakei.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-DdQ+G746Z39yzSbD18Pl+Y3fcwuE0jZ44zIqJ8XNjgE=' 'sha256-Ltj5Mr+mAwjNqdWh/ABe2KQ0u+7BqJgpFVPfPH0gudA=' 'sha256-piRXSws0flK3W2Mn9JqdbiYKWnlRN6w6Ei8Uu9nE7yA=' 'sha256-N967joLCHlwfWMxb/UZTsZGDH2vgw8YyJZjhtNvEa3c=' 'sha256-Cw3d7hvwhp285yPjCib6Jsj9X1YcfzMqmzP1Z/k4soI=' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' 'unsafe-hashes' 'unsafe-inline' https://www.googletagmanager.com https://www.gstatic.com https://apis.google.com https://cdnjs.cloudflare.com; default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://www.gstatic.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://abacus.jasoncameron.dev https://formsubmit.co; frame-src 'self' https://azakei.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>経済用語ミニ辞典 | 麻経 AZAKEI</title>
@@ -28,8 +28,8 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="p-glossary.min.css?v=20261227a" />
-  <link rel="stylesheet" href="p-glossary-late.min.css?v=20261227a" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="p-glossary.min.css?v=20261227b" />
+  <link rel="stylesheet" href="p-glossary-late.min.css?v=20261227b" media="print" onload="this.media='all'" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S1YQ2P951D"></script>
   <script>
@@ -53,16 +53,7 @@
 
   <section class="about tight">
     <div class="container">
-      <div data-osatsu="わからない言葉があったら、ここで引いてね。単語カードで、ぼくといっしょに覚えよう！"></div>
       <div class="gl-today reveal" id="glToday" hidden></div>
-      <div class="ga reveal" id="gacha"><p class="ga-title"><span aria-hidden="true">運</span>経済ことばガチャ<small>回すと、317 語のどれかに出会える</small></p><div data-gacha></div></div>
-      <div class="ru reveal" id="rush"><p class="ga-title"><span aria-hidden="true">速</span>ことば○×ラッシュ<small>30 秒で、言葉と説明が合っているか</small></p><div data-rush></div></div>
-      <div class="ru nb reveal" id="narabe"><p class="ga-title"><span aria-hidden="true">並</span>ことばならべかえ<small>説明を読んで、ひらがなを正しい順に</small></p><div data-narabe></div></div>
-      <div class="ru sh reveal" id="shiritori"><p class="ga-title"><span aria-hidden="true">尻</span>経済しりとり<small>辞典の言葉だけで、コンピューターと勝負</small></p><div data-shiri></div></div>
-      <div class="ru kt reveal" id="karuta"><p class="ga-title"><span aria-hidden="true">取</span>経済ことばかるた<small>お札マンが読む説明を聞いて、言葉の札をとる</small></p><div data-karuta></div></div>
-      <div class="ru wm reveal" id="wordmap"><p class="ga-title"><span aria-hidden="true">図</span>ことばの地図<small>言葉どうしのつながりを、たどってみよう</small></p><div data-wordmap><button type="button" class="btn-primary wm-open">地図をひらく</button></div></div>
-      <div class="gl-cards reveal" id="glCards" hidden></div>
-      <div class="koma reveal"><p class="km-head"><span aria-hidden="true">解</span>お札マンの 3 コマ解説<small>1 分でわかる</small></p><div data-koma></div></div>
       <div class="gl-tools">
         <label class="gl-search">
           <span class="sr-only">言葉をさがす</span>
@@ -83,6 +74,7 @@
           <a href="#g-env">環境と資源</a>
         </div>
         <p class="gl-count" id="glCount" aria-live="polite"></p>
+        <p class="gl-play"><a href="#asobu">ことばで遊ぶ、8 つの体験 →</a></p>
       </div>
 
       <div class="gl-group" id="g-basic">
@@ -472,6 +464,25 @@
       <p class="dg-note">※ 中高生向けに、細かいところを省いてわかりやすく説明しています。もっと正確に知りたいときは、教科書や公的機関の説明もあわせて読んでみてください。</p>
     </div>
   </section>
+  <!-- ことばで遊ぶ（辞典の言葉を使う遊び。glossary.js ほか） -->
+  <section class="services tight" id="asobu">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-label"><span class="sl-seal" aria-hidden="true">遊</span></p>
+        <h2 class="section-title"><span class="keep-phrase">ことばで</span><span class="keep-phrase"><em>遊ぶ</em></span></h2>
+        <p class="lead">ガチャ、しりとり、かるた、単語カードなど。辞典の 317 語で遊べます。</p>
+      </div>
+      <div class="ga reveal" id="gacha"><p class="ga-title"><span aria-hidden="true">運</span>経済ことばガチャ<small>回すと、317 語のどれかに出会える</small></p><div data-gacha></div></div>
+      <div class="ru reveal" id="rush"><p class="ga-title"><span aria-hidden="true">速</span>ことば○×ラッシュ<small>30 秒で、言葉と説明が合っているか</small></p><div data-rush></div></div>
+      <div class="ru nb reveal" id="narabe"><p class="ga-title"><span aria-hidden="true">並</span>ことばならべかえ<small>説明を読んで、ひらがなを正しい順に</small></p><div data-narabe></div></div>
+      <div class="ru sh reveal" id="shiritori"><p class="ga-title"><span aria-hidden="true">尻</span>経済しりとり<small>辞典の言葉だけで、コンピューターと勝負</small></p><div data-shiri></div></div>
+      <div class="ru kt reveal" id="karuta"><p class="ga-title"><span aria-hidden="true">取</span>経済ことばかるた<small>お札マンが読む説明を聞いて、言葉の札をとる</small></p><div data-karuta></div></div>
+      <div class="ru wm reveal" id="wordmap"><p class="ga-title"><span aria-hidden="true">図</span>ことばの地図<small>言葉どうしのつながりを、たどってみよう</small></p><div data-wordmap><button type="button" class="btn-primary wm-open">地図をひらく</button></div></div>
+      <div class="gl-cards reveal" id="glCards" hidden></div>
+      <div class="koma reveal"><p class="km-head"><span aria-hidden="true">解</span>お札マンの 3 コマ解説<small>1 分でわかる</small></p><div data-koma></div></div>
+    </div>
+  </section>
+
   <!-- 年表で見る、経済の歴史（辞典の言葉へリンク） -->
   <!-- 授業で使えるプリント -->
   <!-- ことばの星座（seiza.js・seiza.css・近づいてから読みこむ） -->
@@ -485,7 +496,7 @@
       <div class="sz reveal" data-seiza></div>
     </div>
   </section>
-  <script>/* ことばの星座（seiza.js）は、近づいてから読みこむ */(function(){var el=document.querySelector("[data-seiza]");if(!el)return;var go=function(){var s=document.createElement("script");s.src="seiza.js?v=20261227a";document.body.appendChild(s);};if(!("IntersectionObserver" in window))return go();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"400px"});io.observe(el);})();</script>
+  <script>/* ことばの星座（seiza.js）は、近づいてから読みこむ */(function(){var el=document.querySelector("[data-seiza]");if(!el)return;var go=function(){var s=document.createElement("script");s.src="seiza.js?v=20261227b";document.body.appendChild(s);};if(!("IntersectionObserver" in window))return go();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"400px"});io.observe(el);})();</script>
 
   <section class="services tight" id="sheet">
     <div class="container">
@@ -681,17 +692,17 @@
 
   <footer id="site-footer"></footer>
 
-  <script src="curtain.js?v=20261227a"></script>
-  <script src="content.js?v=20261227a"></script>
-  <script src="layout.js?v=20261227a"></script>
-  <script src="brand.js?v=20261227a"></script>
-  <script src="nav.js?v=20261227a"></script>
-  <script src="reveal.js?v=20261227a"></script>
-  <script src="glossary.js?v=20261227a"></script>
-  <script src="osatsu.js?v=20261227a"></script>
-  <script>/* 体験のプログラムは、近づいてから読みこむ（はじめに届く重さを軽くする） */(function(){var v="20261227a",L=[["[data-ws]","wordsheet.js"],["[data-sk]","shikumisheet.js"],["[data-npgame]","npgame.js"],["[data-nf]","newsfind.js"],["[data-gacha]","gacha.js"],["[data-rush]","rush.js"],["[data-narabe]","narabe.js"],["[data-shiri]","shiri.js"],["[data-koma]","koma.js"]];L.forEach(function(p){var el=document.querySelector(p[0]);if(!el)return;var go=function(){var s=document.createElement("script");s.src=p[1]+"?v="+v;document.body.appendChild(s);};if(!("IntersectionObserver" in window))return go();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"900px 0px"});io.observe(el);});})();</script>
-  <script src="pagetoc.js?v=20261227a"></script>
-  <script src="site.js?v=20261227a"></script>
-  <script>/* ことばかるた（karuta.js）は、近づいてから読みこむ */(function(){var el=document.querySelector("[data-karuta]");if(!el)return;var go=function(){var s=document.createElement("script");s.src="karuta.js?v=20261227a";document.body.appendChild(s);};if(!("IntersectionObserver" in window))return go();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"400px"});io.observe(el);})();</script>
+  <script src="curtain.js?v=20261227b"></script>
+  <script src="content.js?v=20261227b"></script>
+  <script src="layout.js?v=20261227b"></script>
+  <script src="brand.js?v=20261227b"></script>
+  <script src="nav.js?v=20261227b"></script>
+  <script src="reveal.js?v=20261227b"></script>
+  <script src="glossary.js?v=20261227b"></script>
+  <script src="osatsu.js?v=20261227b"></script>
+  <script>/* 体験のプログラムは、近づいてから読みこむ（はじめに届く重さを軽くする） */(function(){var v="20261227b",L=[["[data-ws]","wordsheet.js"],["[data-sk]","shikumisheet.js"],["[data-npgame]","npgame.js"],["[data-nf]","newsfind.js"],["[data-gacha]","gacha.js"],["[data-rush]","rush.js"],["[data-narabe]","narabe.js"],["[data-shiri]","shiri.js"],["[data-koma]","koma.js"]];L.forEach(function(p){var el=document.querySelector(p[0]);if(!el)return;var go=function(){var s=document.createElement("script");s.src=p[1]+"?v="+v;document.body.appendChild(s);};if(!("IntersectionObserver" in window))return go();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"900px 0px"});io.observe(el);});})();</script>
+  <script src="pagetoc.js?v=20261227b"></script>
+  <script src="site.js?v=20261227b"></script>
+  <script>/* ことばかるた（karuta.js）は、近づいてから読みこむ */(function(){var el=document.querySelector("[data-karuta]");if(!el)return;var go=function(){var s=document.createElement("script");s.src="karuta.js?v=20261227b";document.body.appendChild(s);};if(!("IntersectionObserver" in window))return go();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"400px"});io.observe(el);})();</script>
 </body>
 </html>

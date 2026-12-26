@@ -20,8 +20,8 @@
     'sim#tsuuka': 'お祭りの券の工房', 'sim#chiiki': 'めぐる町のお金', 'sim#crypto': '暗号資産とブロックチェーン',
     'sim#shoki': '申しこみ用紙、はじめから○がついていたら？', 'sim#shimekiri': '文化祭の準備、締め切りはいつにする？', 'sim#norikae': '連絡アプリ、みんなで乗りかえられる？'
   };
-  /* 世界の仕組み：[名前, リンク]。1 冊め＝azakei.html#zukan、2 冊め＝このページのカード */
-  const Z1 = 'azakei.html#zukan';
+  /* 世界の仕組み：[名前, リンク]。1 冊め＝sekkeishitsu.html#zukan、2 冊め＝このページのカード */
+  const Z1 = 'sekkeishitsu.html#zukan';
   const PARTS = [
     { s: '値', nm: '値段をつける', c: '#c0563a', labs: ['sim#jutai', 'sim#waku', 'sim#kisei', 'sim#warikan'], world: [['シンガポールの道路の料金', '#k-erp'], ['ロンドンの混雑料金', Z1], ['レジ袋の有料化', Z1], ['ごみの有料指定袋', Z1]] },
     { s: '順', nm: '順番とくじ', c: '#2b5f8a', labs: ['sim#kobai', 'sim#gyoretsu', 'sim#touban', 'sim#iinkai'], world: [['裁判員をくじで選ぶ', '#k-saibanin'], ['ニューヨークの高校のふり分け', '#k-nyhs']] },

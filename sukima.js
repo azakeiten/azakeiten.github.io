@@ -107,7 +107,7 @@
       <p class="sk2-title">${TITLE[ti][1]}${best ? '<em>自己ベスト更新</em>' : prev ? `<small>自己ベスト ${prev} / 8</small>` : ''}</p>
       <ul class="sk2-sum">${Q.map((q, i) => `<li class="${st.res[i] ? 'is-ok' : 'is-ng'}"><i aria-hidden="true">${q[0]}</i>${esc(q[1])}</li>`).join('')}</ul>
       <div class="sk2-lesson"><p><b>すき間は、なくせない。だから、ためして直す。</b>8 枚のどのきまりも、ねらいはまっとうでした。それでもすき間ができるのは、人が「きまりの文字どおり」に動くからです。新しい仕組みは、1 回で完成させるより、小さくためして、すき間を見つけてふさぐほうがうまくいきます。</p>
-      <p class="sk2-links"><a href="sim.html#kasa">貸し傘のしかけで、すき間をためす</a><a href="azakei.html#sekkei">仕組みの設計室で、自分のしかけを描く</a></p></div>
+      <p class="sk2-links"><a href="sim.html#kasa">貸し傘のしかけで、すき間をためす</a><a href="sekkeishitsu.html#sekkei">仕組みの設計室で、自分のしかけを描く</a></p></div>
       <span class="sk2-acts is-c"><button type="button" class="sk2-go" data-a="start">もう一度、見つける</button><button type="button" class="sk2-go is-ghost" data-a="check">自分のきまりを点検する</button>${window.AZAKEI_SHARE_IMG ? '<button type="button" class="sk2-go is-ghost" data-a="img">画像で保存</button>' : ''}</span></div>`;
     window.AZAKEI_TALK && window.AZAKEI_TALK(box.querySelector('.sk2-end'), 'sukima', ti, TITLE.length);
   }

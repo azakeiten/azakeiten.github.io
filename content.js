@@ -22,7 +22,7 @@ window.AZAKEI = {
 
   /* ---- トップ「新しく、遊べるもの」（新しい順。date はその遊びを公開した日） ---- */
   newPlay: [
-    { date: '2026-12-14', seal: '設', tone: 'dark', href: 'azakei.html#sekkei', eyebrow: '仕組みの設計室', title: '困りごとを、しかけで解く', text: 'ゴミ、本の返却、掃除当番、購買のパン。ごほうび・ばっそく・見える化・手間を減らす、の 4 つのしかけから選ぶと、設計図が描かれます。しかけの“すき間”まで考えよう。' },
+    { date: '2026-12-14', seal: '設', tone: 'dark', href: 'sekkeishitsu.html#sekkei', eyebrow: '仕組みの設計室', title: '困りごとを、しかけで解く', text: 'ゴミ、本の返却、掃除当番、購買のパン。ごほうび・ばっそく・見える化・手間を減らす、の 4 つのしかけから選ぶと、設計図が描かれます。しかけの“すき間”まで考えよう。' },
     { date: '2026-12-22', seal: '決', tone: 'dark', href: 'sekai.html', eyebrow: '新しいページ', title: '決め方の図鑑', text: '1 つしかないものを、だれが受けとる？ 腎臓の交換、電波のせり、裁判員のくじ。世界で本当に動いている決め方を 8 つ。まず自分で答えてから、カードをめくろう。' },
     { date: '2026-12-24', seal: '館', tone: 'green', href: 'hakubutsu.html', eyebrow: '夜の博物館', title: '夜の、仕組み博物館', text: '灯りを持って、暗いろうかを奥へ。置き薬、頼母子講、入会の山。だれかの困りごとから生まれた 6 つの仕組みに灯りをつけよう。最後の空のケースには、あなたの仕組みを。' },
     { date: '2026-12-23', seal: '旅', tone: 'shu', href: 'satsu.html', eyebrow: '歩く絵巻', title: '1 枚のお札の、長い一日', text: '朝のパン屋から、夜の銭湯まで。お札マンといっしょに町を歩くと、空が夜へかわり、店に灯りがつく。最後は、お金が回るしかけをつくろう。' },
@@ -40,7 +40,7 @@ window.AZAKEI = {
     { date: '2026-12-16', seal: '評', tone: 'dark', href: 'sim.html#hyouka', eyebrow: '経済ラボ', title: 'フリマの★評価、信じていい？', text: 'ネットのフリマに 8 つのお店。だれが★を書けるか、★をどう見せるか。評価の仕組みを決めて 6 週間。ずるいお店の★は、どこまで見破れる？' },
     { date: '2026-12-15', seal: '発', tone: 'shu', href: 'quiz.html#hatsumei', eyebrow: 'あそび場', title: '昔の困りごと、どう解いた？', text: '楽市・楽座、株式会社、保険、切手。当時の困りごとだけを見て、本当に使われたしかけを当てよう。答えるたびに、年表に印が灯ります。' },
     { date: '2026-12-15', seal: '委', tone: 'dark', href: 'sim.html#iinkai', eyebrow: '経済ラボ', title: '委員会決め、正直に書くと損をする？', text: '12 人で 4 つの委員会を決める。第一希望から順に決めると、正直に書いた人が損をすることも。コマが部屋へ動くようすを 1 回ずつ見て、3 つの決め方をくらべよう。' },
-    { date: '2026-12-15', seal: '箱', tone: 'paper', href: 'azakei.html#ideabox', eyebrow: '麻経とは', title: 'しかけのアイデア箱', text: '身の回りの困りごとに、あなたならどんなしかけを考える？ 名前は聞かずに案だけを受けつけ、部員が読んでから載せます。' },
+    { date: '2026-12-15', seal: '箱', tone: 'paper', href: 'sekkeishitsu.html#ideabox', eyebrow: '麻経とは', title: 'しかけのアイデア箱', text: '身の回りの困りごとに、あなたならどんなしかけを考える？ 名前は聞かずに案だけを受けつけ、部員が読んでから載せます。' },
     { date: '2026-12-15', seal: '輪', tone: 'dark', href: 'sim.html#jitensha', eyebrow: '経済ラボ', title: 'シェアサイクル、なぜ坂の上に自転車がない？', text: '朝はどの駐輪場にも 8 台ずつ。夕方には坂の上が空っぽで、坂の下は満車。ポイント・追加料金・アプリ・トラックのしかけで、1 日の自転車の流れを変えてみよう。' },
     { date: '2026-12-14', seal: '隙', tone: 'shu', href: 'quiz.html#sukima', eyebrow: 'あそび場', title: 'そのルール、すき間はどこ？', text: '宿題にスタンプ、遅刻に罰金、自習室は先着順。ねらいはまっとうなのに、なぜかうまくいかない。8 枚のきまりの貼り紙から、思わぬ抜け道を見つけよう。' },
     { date: '2026-12-14', seal: '傘', tone: 'green', href: 'sim.html#kasa', eyebrow: '経済ラボ', title: '貸し傘、なぜ消える？', text: '昇降口の貸し傘 40 本が、梅雨のあいだに減っていく。100 円あずかる、返さないと借りられない、残りを見せる、返却箱をふやす。しかけを組み合わせて、どのしかけにもある「すき間」を見つけよう。' },
@@ -160,7 +160,7 @@ window.AZAKEI = {
     { date: '2026-11-16', seal: '競', tone: 'dark', href: 'sim.html#seri', eyebrow: '経済ラボ', title: 'せりの会場', text: 'マグロやメロンを、4 人の仲買人と札を上げて競りあう。せり上げ式と封筒式。値段はだれが決める？' },
     { date: '2026-11-16', seal: '備', tone: 'paper', href: 'sim.html#hoken', eyebrow: '経済ラボ', title: 'みんなで備える箱', text: 'まちのみんなで掛け金を出し合い、こまった家へ箱からお金が届く。10 年間、箱は足りるかな。保険のしくみの実験。' },
     { date: '2026-11-16', seal: '旅', tone: 'dark', href: 'sim.html#asagohan', eyebrow: '経済ラボ', title: '朝ごはんの世界旅行', text: 'お盆に朝ごはんをのせると、材料のおもな輸入先から日本へ、地図の上を船が進む。旅したきょりの合計も。' },
-    { date: '2026-11-16', seal: '装', tone: 'gold', href: 'azakei.html#kisekae', eyebrow: 'AZAKEI', title: 'お札マンの着せかえ', text: '王冠・学生帽・はちまき、にっこり・ウインク、旗・そろばん、紅白の幕・夜空。組み合わせて、画像で保存できる。' },
+    { date: '2026-11-16', seal: '装', tone: 'gold', href: 'sekkeishitsu.html#kisekae', eyebrow: 'AZAKEI', title: 'お札マンの着せかえ', text: '王冠・学生帽・はちまき、にっこり・ウインク、旗・そろばん、紅白の幕・夜空。組み合わせて、画像で保存できる。' },
     { date: '2026-11-16', seal: '演', tone: 'shu', href: 'renshu.html#pitch', eyebrow: 'コンテスト', title: 'ピッチの舞台', text: '幕が上がると、書いたプランが原稿に。60 秒の発表のあと、3 人の審査員から質問。最後に審査員がアドバイスの札をあげる。' },
     { date: '2026-11-16', seal: '巡', tone: 'green', href: 'sim.html#pazuru', eyebrow: '経済ラボ', title: 'お金のめぐりパズル', text: '家計・企業・銀行・政府のあいだの 6 本の矢印に、給料・代金・預金・貸し出し・税金・公共サービスの札をはめる。ぜんぶ合うとお金が流れだす。' },
     { date: '2026-11-16', seal: '絵', tone: 'gold', href: 'quiz.html#ehon', eyebrow: 'クイズ', title: '絵本「お札マンと千円札の旅」', text: '1 枚の千円札が、給料・買い物・お店・銀行・税金・学校や道路へ。8 ページの絵本で、お金のめぐりを。声で読む・自動でめくるも。' },
@@ -182,7 +182,7 @@ window.AZAKEI = {
     { date: '2026-11-14', seal: '尻', tone: 'shu', href: 'glossary.html#shiritori', eyebrow: '用語辞典', title: '経済しりとり', text: '辞典の言葉だけで、コンピューターとしりとり。15 秒以内に選んで、「ん」で終わる言葉にはご用心。' },
     { date: '2026-11-13', seal: '辞', tone: 'green', href: 'glossary.html', eyebrow: '用語辞典', title: '辞典が 300 語に', text: '「経済」「一人あたり GDP」「日銀短観」「逆進性」「地租改正」「インバウンド」「生成 AI」など 24 語を新しく。'},
     { date: '2026-11-13', seal: '巡', tone: 'gold', href: 'sim.html#meguri', eyebrow: '経済ラボ', title: 'お金のめぐり', text: '家計・企業・銀行・政府のあいだを流れるお金を、動く図で。「1 万円のゆくえ」で順にたどれます。' },
-    { date: '2026-11-13', seal: '券', tone: 'shu', href: 'festival.html#bill', eyebrow: '文化祭', title: '麻経券をデザインする', text: '金額・色・まん中の絵・名前を選んで、自分だけの遊び券を絵に。画像で保存できます。' },
+    { date: '2026-11-13', seal: '券', tone: 'shu', href: 'sekkeishitsu.html#bill', eyebrow: '文化祭', title: '麻経券をデザインする', text: '金額・色・まん中の絵・名前を選んで、自分だけの遊び券を絵に。画像で保存できます。' },
     { date: '2026-11-11', seal: '映', tone: 'green', href: 'taiken.html#deck', eyebrow: '紹介', title: '1 分でわかる麻経', text: '画面いっぱいの 13 枚のスライドで、親しむ・知る・つくるの流れにそって麻経を紹介。自動で進みます。' },
     { date: '2026-11-11', seal: '探', tone: 'shu', href: 'glossary.html#newsfind', eyebrow: '用語辞典', title: 'ニュースの言葉さがし', text: '読みたい記事を貼りつけると、辞典にある言葉に印がつく。押せば、その場で意味が開きます。' },
     { date: '2026-11-10', seal: '暦', tone: 'gold', href: 'events.html#koyomi', eyebrow: '日程とイベント', title: '経済の暦', text: '「円」が生まれた日、プラザ合意、リーマン・ショック。月ごとに 33 のできごと。今日は、経済の何の日？' },

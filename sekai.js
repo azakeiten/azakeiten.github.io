@@ -134,7 +134,7 @@
       end.innerHTML = `<p class="zk2-end-k"><span aria-hidden="true">決</span>8 枚ぜんぶ、めくりました</p>
         <p class="zk2-end-t">世界と同じ形を選んだのは <b>${same}</b> 枚。</p>
         <p class="zk2-end-m">${same >= 6 ? 'あなたの考えた決め方は、世界の設計者とかなり近い！' : same >= 3 ? '世界の設計者と同じところも、ちがうところも。' : '世界とはちがう形を、たくさん選びました。'}ちがう形にも、それぞれの良さとすき間があります。どの決め方にも、完ぺきなものはありません。</p>
-        <p class="zk2-end-go"><a href="sim.html#koubou">工房で、自分の仕組みをつくる</a><a href="azakei.html#buhin">仕組みの部品の引き出しを見る</a></p>`;
+        <p class="zk2-end-go"><a href="sim.html#koubou">工房で、自分の仕組みをつくる</a><a href="sekkeishitsu.html#buhin">仕組みの部品の引き出しを見る</a></p>`;
     } else end.hidden = true;
   };
 

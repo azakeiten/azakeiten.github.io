@@ -45,7 +45,7 @@
         <div class="dy-body">
           <div class="dy-main">
             ${lead ? `<section class="dy-lead"><p class="dy-kicker"><span>${esc(lead.seal)}</span>${esc(lead.eyebrow)}</p><h3>${esc(lead.title)}</h3><p>${esc(lead.text)}</p><p class="dy-link">${esc(lead.date.slice(5).replace('-', ' 月 '))} 日　<a href="${esc(lead.href)}">サイトで見る →</a></p></section>` : `<section class="dy-lead"><h3>今月の新しいお知らせは、まだありません。</h3><p>月の途中でも、サイトに新しいものが加わると、この号に記事がふえていきます。</p></section>`}
-            ${rest.length ? `<div class="dy-cols">${rest.map(p => `<section class="dy-art"><p class="dy-kicker"><span>${esc(p.seal)}</span>${esc(p.eyebrow)}</p><h4>${esc(p.title)}</h4><p>${esc(p.text)}</p><p class="dy-link">${esc(p.date.slice(5).replace('-', ' 月 '))} 日　<a href="${esc(p.href)}">見る →</a></p></section>`).join('')}</div>` : ''}
+            ${rest.length ? `<div class="dy-cols">${rest.map(p => `<section class="dy-art"><p class="dy-kicker"><span>${esc(p.seal)}</span>${esc(p.eyebrow)}</p><h4>${esc(p.title)}</h4><p>${esc(p.text)}</p><p class="dy-link">${esc(p.date.slice(5).replace('-', ' 月 '))} 日　<a href="${esc(p.href)}">見る →</a></p></section>`).join('')}</div>${rest.length > 6 ? `<p class="dy-more"><button type="button" class="dy-all">すべて見る（ほか ${rest.length - 6} 本）</button></p>` : ''}` : ''}
           </div>
           <aside class="dy-side">
             <section class="dy-box"><h4><span>暦</span>${kanjiNum(m)}月の、経済の何の日</h4>${cal.length ? `<ol>${cal.map(e => `<li><b>${e[1]} 日</b><span>${e[2]} 年　${esc(e[3])}</span></li>`).join('')}</ol>` : '<p>この月の記録は、まだありません。</p>'}<p class="dy-link"><a href="events.html#koyomi">経済の暦 →</a></p></section>
@@ -64,6 +64,7 @@
   };
   box.addEventListener('click', e => {
     const b = e.target.closest('[data-k]'); if (b) { cur = b.dataset.k; render(); return; }
+    if (e.target.closest('.dy-all')) { box.querySelector('.dy-cols').classList.add('is-all'); e.target.closest('.dy-more').remove(); return; }
     if (e.target.closest('.dy-print')) {
       const prev = document.documentElement.dataset.theme;
       document.documentElement.dataset.theme = 'light';

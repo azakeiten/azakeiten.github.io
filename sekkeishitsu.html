@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-DdQ+G746Z39yzSbD18Pl+Y3fcwuE0jZ44zIqJ8XNjgE=' 'sha256-Ltj5Mr+mAwjNqdWh/ABe2KQ0u+7BqJgpFVPfPH0gudA=' 'sha256-GOqsrI8YNJBq+Odhuo07wpfXJpf30jUz3ualABmmk/Y=' 'sha256-ySI54ZC13CWxJ4RfnEabb6PEObkohq+JRGFZe9oFiLQ=' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' 'unsafe-hashes' 'unsafe-inline' https://www.googletagmanager.com https://www.gstatic.com https://apis.google.com https://cdnjs.cloudflare.com; default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://www.gstatic.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://abacus.jasoncameron.dev https://formsubmit.co; frame-src 'self' https://azakei.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>設計室 | 麻経 AZAKEI</title>
+  <meta name="description" content="困りごとを解く仕組み、麻経券、マスコット。自分でつくる 6 つの体験です。" />
+  <meta name="theme-color" content="#f8f9fa" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f0e0c" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="icon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="icon-180.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="麻経" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AZAKEI" />
+  <meta property="og:title" content="設計室 | 麻経 AZAKEI" />
+  <meta property="og:description" content="困りごとを解く仕組み、麻経券、マスコット。自分でつくる 6 つの体験です。" />
+  <meta property="og:url" content="https://azakeiten.github.io/sekkeishitsu.html" />
+  <link rel="canonical" href="https://azakeiten.github.io/sekkeishitsu.html" />
+  <meta property="og:image" content="https://azakeiten.github.io/og-azakei.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>/* テーマを描画前に決めてチラつきを防ぐ */(function(){var t;try{t=localStorage.getItem('azakei-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');try{var fs=localStorage.getItem('azakei-fs');if(fs)document.documentElement.dataset.fs=fs}catch(e){}try{var cs=sessionStorage.getItem('azakei-curtain'),de=document.documentElement;if(cs){de.classList.add('curtain-pending');if(/^[\u3040-\u30ff\u3400-\u9fff]$/.test(cs)){de.classList.add('cseal');de.style.setProperty('--cseal','"'+cs+'"')}}}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- 書体は、ページの表示を止めないように後から読みこむ（通信が遅いときも、先に文字が出る） -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300..700&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="p-sekkeishitsu.min.css?v=20261227b" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-S1YQ2P951D"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-S1YQ2P951D');
+  </script>
+</head>
+<body>
+
+  <header class="page-hero" data-bg="設">
+    <div class="container">
+      <p class="breadcrumb"><a href="index.html">AZAKEI</a> / <a href="azakei.html">AZAKEI として</a> / 設計室</p>
+      <p class="section-label"><span class="ph-seal" aria-hidden="true">設</span></p>
+      <h1 class="section-title"><span class="keep-phrase">AZAKEI</span><span class="keep-phrase"><em>設計室</em></span></h1>
+      <p class="page-hero-lead">困りごとを解く仕組み、麻経券、マスコット。自分でつくる 6 つの体験を集めました。</p>
+    </div>
+  </header>
+
+  <!-- 仕組みの設計室（sekkei.js・sekkei.css） -->
+  <section class="services tight" id="sekkei" data-toc="仕組みの設計室">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-label"><span class="sl-seal" aria-hidden="true">設</span></p>
+        <h2 class="section-title">仕組みの設計室</h2>
+        <p class="lead">麻経がいちばん大事にしているのは、「新しい仕組みを、自分たちでつくる」こと。学校によくある困りごとを 1 つ選んで、どんなしかけで解くかを考えてみよう。しかけには、かならず“すき間”があります。そこまで考えるのが、仕組みづくりです。</p>
+      </div>
+      <div class="sk reveal" data-sekkei></div>
+    </div>
+  </section>
+
+  <!-- 世の中の仕組み図鑑（zukan.js・zukan.css） -->
+  <link rel="stylesheet" href="zukan.css?v=20261227b" media="print" onload="this.media='all'" />
+  <section class="about tight" id="zukan" data-toc="仕組み図鑑">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-label"><span class="sl-seal" aria-hidden="true">鑑</span></p>
+        <h2 class="section-title"><span class="keep-phrase">世の中の</span><span class="keep-phrase"><em>仕組み図鑑</em></span></h2>
+        <p class="lead">設計室の 4 種類のしかけは、世の中でも使われています。ごほうび・ばっそく・見える化・手間を減らす。カードをめくると、そのしかけの「すき間」が見えます。完ぺきな仕組みは、ひとつもありません。だれが何を受けとるかの「決め方」は、2 冊めの<a href="sekai.html">決め方の図鑑</a>へ。</p>
+      </div>
+      <div class="zk" data-zukan>
+        <div class="zk-f" role="group" aria-label="しかけの種類でしぼる"><button type="button" aria-pressed="true" data-f="all">すべて</button><button type="button" aria-pressed="false" data-f="toku"><i aria-hidden="true">得</i>ごほうび</button><button type="button" aria-pressed="false" data-f="son"><i aria-hidden="true">損</i>ばっそく</button><button type="button" aria-pressed="false" data-f="mieru"><i aria-hidden="true">見</i>見える化</button><button type="button" aria-pressed="false" data-f="kantan"><i aria-hidden="true">楽</i>手間を減らす</button><small class="zk-n" data-zk-n></small></div>
+        <ul class="zk-g">
+          <li class="zk-c reveal" data-lv="son" data-i="1"><div class="zk-in">
+            <div class="zk-fr"><p class="zk-tag"><i aria-hidden="true">損</i>ばっそく</p><h3>レジ袋の有料化</h3><p class="zk-w">日本・2020 年 7 月から</p><p class="zk-p"><b>困りごと</b>使い捨てのレジ袋が、ごみや海のプラスチックになる。</p><button type="button" class="zk-b" aria-expanded="false" aria-controls="zk-bk1">すき間を見る</button></div>
+            <div class="zk-bk" id="zk-bk1"><p class="zk-m"><b>しかけ</b>お店のレジ袋を、全国で有料にした。数円でも「お金がかかる」と、もらう前に一度考える。</p><p class="zk-gap"><b>すき間</b>家でごみ袋として使っていた人は、かわりにごみ袋を買うことになる。袋がどれだけ減ったかは、何を数えるかで見え方が変わる。</p><button type="button" class="zk-b is-back" aria-label="レジ袋の有料化 の表にもどす">表にもどす</button></div>
+          </div></li>
+          <li class="zk-c reveal" data-lv="toku" data-i="2"><div class="zk-in">
+            <div class="zk-fr"><p class="zk-tag"><i aria-hidden="true">得</i>ごほうび</p><h3>空き容器のデポジット</h3><p class="zk-w">ドイツなど</p><p class="zk-p"><b>困りごと</b>飲み物の空き容器が、道や公園に捨てられる。</p><button type="button" class="zk-b" aria-expanded="false" aria-controls="zk-bk2">すき間を見る</button></div>
+            <div class="zk-bk" id="zk-bk2"><p class="zk-m"><b>しかけ</b>飲み物の値段に容器のお金を上乗せしておき、空き容器を店に返すと、そのお金がもどる。</p><p class="zk-gap"><b>すき間</b>返しに行く手間がかかる。いっぽうで、捨てられた容器を拾って返す人もいて、町がきれいになる面もある。</p><button type="button" class="zk-b is-back" aria-label="空き容器のデポジット の表にもどす">表にもどす</button></div>
+          </div></li>
+          <li class="zk-c reveal" data-lv="son" data-i="3"><div class="zk-in">
+            <div class="zk-fr"><p class="zk-tag"><i aria-hidden="true">損</i>ばっそく</p><h3>ロンドンの混雑料金</h3><p class="zk-w">イギリス・2003 年から</p><p class="zk-p"><b>困りごと</b>町の中心が車で混み、バスもおくれる。</p><button type="button" class="zk-b" aria-expanded="false" aria-controls="zk-bk3">すき間を見る</button></div>
+            <div class="zk-bk" id="zk-bk3"><p class="zk-m"><b>しかけ</b>平日の昼間に、中心部へ車で入るときは料金をはらう。道路の「混む時間」に値段をつけた。</p><p class="zk-gap"><b>すき間</b>料金を気にせずはらえる人は、そのまま車で来られる。区域のすぐ外の道が混まないかも、見ておく必要がある。</p><button type="button" class="zk-b is-back" aria-label="ロンドンの混雑料金 の表にもどす">表にもどす</button></div>
+          </div></li>
+          <li class="zk-c reveal" data-lv="toku" data-i="4"><div class="zk-in">
+            <div class="zk-fr"><p class="zk-tag"><i aria-hidden="true">得</i>ごほうび</p><h3>ふるさと納税</h3><p class="zk-w">日本・2008 年から</p><p class="zk-p"><b>困りごと</b>生まれた町を出た人が、その町を応援しにくい。</p><button type="button" class="zk-b" aria-expanded="false" aria-controls="zk-bk4">すき間を見る</button></div>
+            <div class="zk-bk" id="zk-bk4"><p class="zk-m"><b>しかけ</b>選んだ自治体に寄付すると、そのぶん税金が軽くなる。お礼の品を送る自治体も多い。</p><p class="zk-gap"><b>すき間</b>お礼の品の競争が行きすぎた。そこで 2019 年から「お礼の品は寄付額の 3 割以下で、地元の産品に」というルールが加わった。</p><button type="button" class="zk-b is-back" aria-label="ふるさと納税 の表にもどす">表にもどす</button></div>
+          </div></li>
+          <li class="zk-c reveal" data-lv="son" data-i="5"><div class="zk-in">
+            <div class="zk-fr"><p class="zk-tag"><i aria-hidden="true">損</i>ばっそく</p><h3>ごみの有料指定袋</h3><p class="zk-w">日本の多くの市町村</p><p class="zk-p"><b>困りごと</b>ごみが減らず、集めて燃やすお金もふえていく。</p><button type="button" class="zk-b" aria-expanded="false" aria-controls="zk-bk5">すき間を見る</button></div>
+            <div class="zk-bk" id="zk-bk5"><p class="zk-m"><b>しかけ</b>ごみを出すときは、市町村が決めた有料の袋を使う。たくさん出すほど、お金がかかる。</p><p class="zk-gap"><b>すき間</b>お金をはらいたくなくて、決まりを守らずに捨てる人が出る心配がある。資源ごみの出し先を用意することが、セットで大事。</p><button type="button" class="zk-b is-back" aria-label="ごみの有料指定袋 の表にもどす">表にもどす</button></div>
+          </div></li>
+          <li class="zk-c reveal" data-lv="kantan" data-i="6"><div class="zk-in">
+            <div class="zk-fr"><p class="zk-tag"><i aria-hidden="true">楽</i>手間を減らす</p><h3>年金の自動加入</h3><p class="zk-w">イギリスなど</p><p class="zk-p"><b>困りごと</b>老後のための積み立てを、始めないままの人が多い。</p><button type="button" class="zk-b" aria-expanded="false" aria-controls="zk-bk6">すき間を見る</button></div>
+            <div class="zk-bk" id="zk-bk6"><p class="zk-m"><b>しかけ</b>職場の年金に「はじめから入っている」形にして、入りたくない人が自分でぬける。手間の向きを逆にした。</p><p class="zk-gap"><b>すき間</b>自分で考えずに、そのままにする人も多い。だから、はじめの設定の中身が、とても大事になる。</p><button type="button" class="zk-b is-back" aria-label="年金の自動加入 の表にもどす">表にもどす</button></div>
+          </div></li>
+          <li class="zk-c reveal" data-lv="kantan" data-i="7"><div class="zk-in">
+            <div class="zk-fr"><p class="zk-tag"><i aria-hidden="true">楽</i>手間を減らす</p><h3>IC カードの乗車</h3><p class="zk-w">日本の多くの駅</p><p class="zk-p"><b>困りごと</b>切符を買う列と、改札が混む。</p><button type="button" class="zk-b" aria-expanded="false" aria-controls="zk-bk7">すき間を見る</button></div>
+            <div class="zk-bk" id="zk-bk7"><p class="zk-m"><b>しかけ</b>カードをかざすだけで通れるようにして、切符を買う手間をなくした。</p><p class="zk-gap"><b>すき間</b>残高が足りないと改札で止まり、うしろの流れも止まる。チャージという手間が、別の場所に移った。</p><button type="button" class="zk-b is-back" aria-label="IC カードの乗車 の表にもどす">表にもどす</button></div>
+          </div></li>
+          <li class="zk-c reveal" data-lv="mieru" data-i="8"><div class="zk-in">
+            <div class="zk-fr"><p class="zk-tag"><i aria-hidden="true">見</i>見える化</p><h3>便器の中のハエの絵</h3><p class="zk-w">オランダの空港の例が有名</p><p class="zk-p"><b>困りごと</b>トイレの床がよごれて、そうじが大変。</p><button type="button" class="zk-b" aria-expanded="false" aria-controls="zk-bk8">すき間を見る</button></div>
+            <div class="zk-bk" id="zk-bk8"><p class="zk-m"><b>しかけ</b>便器の中に小さなハエの絵を描く。人はつい、的をねらいたくなる。</p><p class="zk-gap"><b>すき間</b>見なれると、効き目が弱まるかもしれない。強制しないので、守らない人を止める力はない。</p><button type="button" class="zk-b is-back" aria-label="便器の中のハエの絵 の表にもどす">表にもどす</button></div>
+          </div></li>
+          <li class="zk-c reveal" data-lv="mieru" data-i="9"><div class="zk-in">
+            <div class="zk-fr"><p class="zk-tag"><i aria-hidden="true">見</i>見える化</p><h3>信号の待ち時間の表示</h3><p class="zk-w">日本の多くの交差点</p><p class="zk-p"><b>困りごと</b>あとどれくらい待つかわからず、信号を待ちきれない人がいる。</p><button type="button" class="zk-b" aria-expanded="false" aria-controls="zk-bk9">すき間を見る</button></div>
+            <div class="zk-bk" id="zk-bk9"><p class="zk-m"><b>しかけ</b>あと何秒くらいで変わるかを、目もりが減っていく形で見せる。</p><p class="zk-gap"><b>すき間</b>終わりが見えると待ちやすくなる。いっぽうで、ぎりぎりで走りこもうとする人が出ないかは、気をつけたい。</p><button type="button" class="zk-b is-back" aria-label="信号の待ち時間の表示 の表にもどす">表にもどす</button></div>
+          </div></li>
+        </ul>
+        <p class="zk-note">年や場所は、広く知られている始まりの目安です。すき間は、よく話題になる点を考え方の例として書いたもので、効き目のよしあしを決めるものではありません。<a href="#sekkei">自分の困りごとのしかけは、設計室で描けます</a>。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 仕組みの部品箱（buhin.js・buhin.css。近づいてから読みこむ） -->
+  <section class="services tight" id="buhin" data-toc="仕組みの部品箱">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-label"><span class="sl-seal" aria-hidden="true">部</span></p>
+        <h2 class="section-title"><span class="keep-phrase">仕組みの</span><span class="keep-phrase"><em>部品箱</em></span></h2>
+        <p class="lead">経済ラボとあそび場の実験は、ばらばらに見えて、同じ部品を使っています。席がえと腎臓の交換は「交換と組み合わせ」、募金と空き容器のデポジットは「足す・ごほうび」。新しい仕組みは、この部品の組み合わせからつくれます。引き出しを開けてみよう。</p>
+      </div>
+      <div class="reveal" data-buhin></div>
+    </div>
+  </section>
+  <script>/* 仕組みの部品箱（buhin.js）は、近づいてから読みこむ */(function(){var el=document.querySelector("[data-buhin]");if(!el)return;var go=function(){var s=document.createElement("script");s.src="buhin.js?v=20261227b";document.body.appendChild(s);};if(!("IntersectionObserver" in window)||location.hash==="#buhin")return go();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"600px 0px"});io.observe(el);})();</script>
+
+  <!-- しかけのアイデア箱（ideabox.js・ideabox.css。近づいてから読みこむ。守りは firestore.rules の ideas） -->
+  <section class="services tight" id="ideabox" data-toc="しかけのアイデア箱">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-label"><span class="sl-seal" aria-hidden="true">箱</span></p>
+        <h2 class="section-title"><span class="keep-phrase">しかけの</span><span class="keep-phrase"><em>アイデア箱</em></span></h2>
+        <p class="lead">身の回りの困りごとに、あなたならどんなしかけを考える？ 設計室と同じ 4 種類から選んで、1 枚の案にしてアイデア箱へ。名前は聞きません。部員が読んでから、ここに載せます。</p>
+      </div>
+      <div class="ib reveal" data-ideabox></div>
+    </div>
+  </section>
+  <script>/* しかけのアイデア箱（ideabox.js）は、近づいてから読みこむ */(function(){var el=document.querySelector("[data-ideabox]");if(!el)return;var go=function(){var s=document.createElement("script");s.src="ideabox.js?v=20261227b";document.body.appendChild(s);};if(!("IntersectionObserver" in window)||location.hash==="#ideabox"||location.hash==="#buhin")return go();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"600px 0px"});io.observe(el);})();</script>
+
+  <!-- 麻経券をつくる（billmaker.js） -->
+  <section class="bm-sec" id="bill">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-label"><span class="sl-seal" aria-hidden="true">券</span></p>
+        <h2 class="section-title"><span class="keep-phrase">自分だけの</span><span class="keep-phrase"><em>麻経券</em>を。</span></h2>
+        <p class="lead">会場では、入口でオリジナルの券（チップ）を受けとって遊びました。ここでは、金額・色・まん中の絵・名前を選んで、自分だけの「麻経券」を絵にできます。本物のお金に似せないよう、単位は「チップ」で、大きく「見本」と入ります。</p>
+      </div>
+      <div class="bm reveal" data-billmaker></div>
+    </div>
+  </section>
+
+  <!-- お札マンの着せかえ（kisekae.js） -->
+  <section class="services tight" id="kisekae" data-toc="お札マンの着せかえ">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-label"><span class="sl-seal" aria-hidden="true">装</span></p>
+        <h2 class="section-title"><span class="keep-phrase">お札マンの</span><span class="keep-phrase"><em>着せかえ</em></span></h2>
+        <p class="lead">帽子、かお、手に持つもの、背景、ふきだし。組み合わせて、あなただけのお札マンをつくってみましょう。できたら、画像で保存できます。</p>
+      </div>
+      <div class="ki reveal" data-kisekae></div>
+    </div>
+  </section>
+
+  <footer id="site-footer"></footer>
+
+  <script src="curtain.js?v=20261227b"></script>
+  <script src="content.js?v=20261227b"></script>
+  <script src="layout.js?v=20261227b"></script>
+  <script src="brand.js?v=20261227b"></script>
+  <script src="nav.js?v=20261227b"></script>
+  <script src="reveal.js?v=20261227b"></script>
+  <script src="osatsu.js?v=20261227b"></script>
+  <script src="billmaker.js?v=20261227b"></script>
+  <script src="kisekae.js?v=20261227b"></script>
+  <script src="sekkei.js?v=20261227b"></script>
+  <script src="zukan.js?v=20261227b"></script>
+  <script src="pagetoc.js?v=20261227b"></script>
+  <script src="site.js?v=20261227b"></script>
+</body>
+</html>

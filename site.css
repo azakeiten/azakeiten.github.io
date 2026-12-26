@@ -9998,3 +9998,18 @@ html.curtain-pending.cseal::after { content: var(--cseal); font-family: 'Shippor
 .rn-col a span { display: block; font-size: 13px; line-height: 1.6; color: var(--color-muted); }
 .rn-all { margin: 32px 0 0; text-align: center; }
 @media (max-width: 760px) { .rn { grid-template-columns: 1fr; gap: 34px; } }
+
+/* 紹介と体験を分けたときの、小さな部品（2026-12-27） */
+.form-aside .os-bubble { color: #3a2f1f; }
+.gl-play { margin: 14px 0 0; font-size: 14px; font-weight: 700; }
+.gl-play a { color: var(--color-accent-deep); }
+.ev-more { margin-top: 28px; border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-surface); }
+.ev-more summary { padding: 18px 22px; font-size: 15px; font-weight: 700; cursor: pointer; }
+.ev-more .timeline-wrap { padding: 0 clamp(14px, 3vw, 28px) 24px; }
+@media screen { .dy[data-dayori] .dy-cols:not(.is-all) .dy-art:nth-child(n + 7) { display: none; } }
+.dy-more { margin: 22px 0 6px; text-align: center; }
+.dy-all { padding: 12px 24px; border: 1.5px solid #1d1d1d; border-radius: 999px; background: transparent; color: #1d1d1d; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.dy-all:hover { background: #1d1d1d; color: #fffdf6; }
+@media print { .dy-more { display: none; } }
+#asobu #wordmap + *, #asobu #glCards { margin-top: 20px; }
+html[data-theme] .bm-sec .section-head .lead { color: rgba(243, 238, 228, .82); }

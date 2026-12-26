@@ -115,7 +115,7 @@
       <p class="hm-score"><b>${st.ok}</b> / ${Q.length}<span>称号「${ti}」</span></p>
       <ol class="hm-list">${Q.map((q, k) => `<li class="${st.got[k] ? 'is-ok' : ''}" style="--d:${k * 70}ms"><b>${q[1]}</b><span>${esc(q[3])}</span><small>${esc(q[2])}</small></li>`).join('')}</ol>
       <p class="hm-next">どの仕組みも、すき間をかかえながら、少しずつ直されてきました。次の発明は、あなたの番。身の回りの困りごとに、しかけを考えてみよう。</p>
-      <span class="hm-acts"><button type="button" class="hm-go" data-a="start">もう一度</button>${window.AZAKEI_SHARE_IMG ? '<button type="button" class="hm-go is-ghost" data-a="img">画像で保存</button>' : ''}<a class="hm-go is-ghost" href="azakei.html#ideabox">アイデア箱に案を入れる</a></span>
+      <span class="hm-acts"><button type="button" class="hm-go" data-a="start">もう一度</button>${window.AZAKEI_SHARE_IMG ? '<button type="button" class="hm-go is-ghost" data-a="img">画像で保存</button>' : ''}<a class="hm-go is-ghost" href="sekkeishitsu.html#ideabox">アイデア箱に案を入れる</a></span>
     </div>`;
     if (st.ok === Q.length && window.AZAKEI_TALK) window.AZAKEI_TALK(stage.querySelector('.hm-next'), 'hatsumei', st.ok, Q.length);
   }

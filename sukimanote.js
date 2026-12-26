@@ -76,7 +76,7 @@
       ['ii-boston', '正直者が損をする', '第一希望から順に決めると、人気の委員会を正直に書いた人が、2 回目にはどこも埋まっていて損をする。みんなが作戦を考え、本当の希望が見えなくなる。', 'hide'],
       ['ii-hayai', '早い者勝ちの競争', '正直に書いても損はしないが、早く出す競争になる。先に入れるはずの人が入れないこともある。', 'weak'],
       ['ii-envy', '正当な不満', '入りたかった委員会に、自分より後の順番の人が入っている。決め方しだいで、こういう不満が残る。', 'weakfx']] },
-    { s: '設', nm: '仕組みの設計室', href: 'azakei.html#sekkei', how: '困りごととしかけを選んで、設計図を描いてみよう', list: [
+    { s: '設', nm: '仕組みの設計室', href: 'sekkeishitsu.html#sekkei', how: '困りごととしかけを選んで、設計図を描いてみよう', list: [
       ['sd-gomi-gohobi', 'ゴミ・ごほうび', 'ゴミをわざと出して、袋をふやす人が出るかも。ごほうびには、ねらいとちがう近道ができやすい。', 'cheat'],
       ['sd-gomi-bassoku', 'ゴミ・ばっそく', '見つからないように、ほかの場所へ捨てる人がふえるかも。見張りの手間もかかる。', 'cost'],
       ['sd-gomi-mieru', 'ゴミ・見える化', '数字が多いクラスを責める空気になりやすい。くらべ方の工夫がいる。', 'weakfx'],
@@ -140,16 +140,16 @@
     <div class="sn-sum">
       <p class="sn-sh">すき間を、種類で数える</p>
       ${n ? `<ul class="sn-bars">${tags.map(t => `<li><span>${TAG[t.k][0]}<small>${TAG[t.k][1]}</small></span><i class="is-${t.k}" style="width:${(t.c / max * 100).toFixed(1)}%"></i><b>${t.c}<small> / ${t.t}</small></b></li>`).join('')}</ul>
-      <p class="sn-next">自分で仕組みをつくるときは、この 6 つの種類を「点検表」にしてみよう。<a href="glossary.html#sekkei-sheet">仕組みの設計シート</a>の「すき間さがし」の欄や、<a href="azakei.html#ideabox">アイデア箱</a>で使えます。</p>`
+      <p class="sn-next">自分で仕組みをつくるときは、この 6 つの種類を「点検表」にしてみよう。<a href="glossary.html#sekkei-sheet">仕組みの設計シート</a>の「すき間さがし」の欄や、<a href="sekkeishitsu.html#ideabox">アイデア箱</a>で使えます。</p>`
       : '<p class="sn-next">まだ 1 つも見つけていません。まずは<a href="sim.html#kasa">「貸し傘、なぜ消える？」</a>で、しかけを 1 つ選んでみよう。</p>'}
       ${n === N ? '<p class="sn-all">すき間を全部見つけました。ここまで見つけられたら、もう立派な「仕組みの点検係」です。</p>' : ''}
     </div>
   </div>`;
-  /* つくる道：見つけたすき間 → 部品箱（azakei.html#buhin）→ アイデア箱。メモはこのタブの中だけ（sessionStorage azakei_make） */
+  /* つくる道：見つけたすき間 → 部品箱（sekkeishitsu.html#buhin）→ アイデア箱。メモはこのタブの中だけ（sessionStorage azakei_make） */
   box.addEventListener('click', e => {
     const b = e.target.closest('[data-make]'); if (!b) return;
     const l = LABS.find(z => z.list.some(x => x[0] === b.dataset.make)), x = l.list.find(y => y[0] === b.dataset.make);
     try { sessionStorage.setItem('azakei_make', JSON.stringify({ gap: { lab: l.nm, nm: x[1], text: x[2] } })); } catch (err) {}
-    location.href = 'azakei.html#buhin';
+    location.href = 'sekkeishitsu.html#buhin';
   });
 })();
