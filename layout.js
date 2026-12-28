@@ -56,6 +56,7 @@
       { ico: 'M4 8h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM10 8v10', href: 'festival.html',   ja: '文化祭「麻布経済展」', en: 'Festival', desc: '経済とエンタメが交差する、体験型展示。',       img: 'photos/room-diagnosis.jpg' },
       { ico: 'M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z', href: 'activities.html', ja: '活動風景・日常',    en: 'Activity', desc: 'ミーティングから放課後の雑談まで。',           img: 'photos/setup.jpg' },
       { ico: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6', href: 'glossary.html',   ja: '経済用語ミニ辞典', en: 'Glossary', desc: '317 語。GDP から NISA、世界の経済まで、やさしく。', img: 'photos/rules-posters.jpg', badge: 'NEW' },
+      { ico: 'M4 20h16M6 20V8h12v12M9 8V4h6v4M9 13h6', href: 'junbi.html', ja: '次の麻布経済展ができるまで', en: 'Making', desc: '2027 年 5 月（予定）に向けた準備の進み具合。', img: 'photos/setup.jpg' },
     ]},
     { group: '挑む', en: 'Challenge', pages: [
       { ico: 'M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4', href: 'contests.html',   ja: '各種コンテスト',    en: 'Contests', desc: 'ビジネスコンテスト・日経ストックリーグ ほか。', img: 'tokyo-s.jpg' },
@@ -83,8 +84,12 @@
   window.AZAKEI_ICONS = Object.fromEntries(INDEX.flatMap(g => g.pages).map(p => [p.href, p.ico]));
   window.AZAKEI_PAGES = INDEX.flatMap(g => g.pages.map(p => ({ href: p.href, ja: p.ja, en: p.en, desc: p.desc, ico: p.ico, group: g.group })));
   let n = 0;
-  const indexGroups = INDEX.map(g => `
-    <div class="si-group si-g-${g.en.toLowerCase()}">
+  // はじめての人には「まずはこれ」の 5 つ。のこりは「もっと見る」で全部ならぶ
+  const PICK = ['about.html', 'festival.html', 'contests.html', 'quiz.html', 'sim.html'];
+  const all = INDEX.flatMap(g => g.pages);
+  const LISTS = [{ group: 'まずはこれ', en: 'First', pages: PICK.map(h => all.find(p => p.href === h)) }].concat(INDEX.map(g => ({ group: g.group, en: g.en, more: 1, pages: g.pages.filter(p => !PICK.includes(p.href)) })));
+  const indexGroups = LISTS.map(g => `${g.more && g.en === 'Know' ? `<p class="si-more"><button type="button" aria-expanded="false">もっと見る（ほか ${all.length - PICK.length} ページ）</button></p>` : ''}
+    <div class="si-group si-g-${g.en.toLowerCase()}${g.more ? ' is-more' : ''}">
       <p class="si-group-head">${g.group}</p>
       <ul>${g.pages.map(p => { n++; const cur = p.href === here; return `
         <li><a href="${p.href}" class="mobile-link si-link${cur ? ' is-current' : ''}"${cur ? ' aria-current="page"' : ''}
@@ -100,9 +105,9 @@
   const P = Object.fromEntries(INDEX.flatMap(g => g.pages).map(p => [p.href, p]));
   const MENU = [
     { ja: 'AZAKEIについて', en: 'About', lead: '私たちが何者で、何を大切にしているか。', pages: ['about.html', 'report.html', 'azakei.html', 'activities.html', 'glossary.html'] },
-    { ja: '文化祭', en: 'Festival', lead: '体験型展示「麻布経済展」と、その日程。', pages: ['festival.html', 'events.html', 'vote.html'] },
+    { ja: '文化祭', en: 'Festival', lead: '体験型展示「麻布経済展」と、その日程。', pages: ['festival.html', 'junbi.html', 'events.html', 'vote.html'] },
     { ja: 'コンテスト', en: 'Contests', href: 'contests.html' },
-    { ja: '体験する', en: 'Play', lead: '登録なし・スマホで、すぐに遊べます。', pages: ['quiz.html', 'sim.html', 'sekkeishitsu.html', 'renshu.html', 'hakubutsu.html', 'satsu.html', 'monogatari.html', 'rosen.html', 'sekai.html', 'taiken.html', 'diagnosis.html'] },
+    { ja: '体験する', en: 'Play', lead: '登録なし・スマホで、すぐに遊べます。', first: 4, pages: ['quiz.html', 'sim.html', 'diagnosis.html', 'sekkeishitsu.html', 'renshu.html', 'hakubutsu.html', 'satsu.html', 'monogatari.html', 'rosen.html', 'sekai.html', 'taiken.html'] },
     { ja: '協賛・取材', en: 'Partners', lead: '企業・団体のみなさま、取材・報道のみなさまへ。', pages: ['sponsor.html', 'press.html', 'contact.html'] }
   ];
   const navLinks = MENU.map((m, i) => {
@@ -112,8 +117,8 @@
       <button type="button" class="nav-top nav-dd-btn" aria-expanded="false" aria-controls="navp${i}">${m.ja}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
       <div class="nav-panel" id="navp${i}">
         <div class="nav-panel-head"><p>${m.ja}</p><small>${m.lead}</small></div>
-        <ul>${m.pages.map(h => { const p = P[h] || { ja: h, desc: '' }; const cur = h === here; return `
-          <li><a href="${h}"${cur ? ' aria-current="page" class="active"' : ''}>
+        <ul>${m.pages.map((h, k) => { const p = P[h] || { ja: h, desc: '' }; const cur = h === here; return `
+          ${m.first === k ? '<li class="nav-more">もっと見る</li>' : ''}<li${m.first <= k ? ' class="is-sub"' : ''}><a href="${h}"${cur ? ' aria-current="page" class="active"' : ''}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p.ico || ''}"/></svg>
             <b>${p.ja}${h === 'vote.html' ? '<em>受付中</em>' : ''}</b><small>${p.desc}</small>
           </a></li>`; }).join('')}</ul>
@@ -171,6 +176,12 @@
     en:   menu.querySelector('.si-preview-en'),
     desc: menu.querySelector('.si-preview-desc')
   };
+  menu.querySelector('.si-more button').addEventListener('click', e => {
+    const on = menu.querySelector('.si-list').classList.toggle('is-all');
+    e.currentTarget.setAttribute('aria-expanded', on);
+    e.currentTarget.textContent = on ? '閉じる' : `もっと見る（ほか ${all.length - PICK.length} ページ）`;
+  });
+  const first = () => { const c = menu.querySelector('.si-link.is-current'); return c && c.offsetParent ? c : menu.querySelector('.si-link'); };
   function preview(a) {
     if (!a) return;
     pv.img.style.backgroundImage = `url("${a.dataset.img}")`;
@@ -189,8 +200,8 @@
     burger.setAttribute('aria-label', open ? 'サイトの目次を閉じる' : 'サイトの目次を開く');
     menu.setAttribute('aria-hidden', !open);
     if (open) {
-      preview(menu.querySelector('.si-link.is-current') || menu.querySelector('.si-link'));
-      setTimeout(() => (menu.querySelector('.si-link.is-current') || menu.querySelector('.si-link')).focus({ preventScroll: true }), 350);
+      preview(first());
+      setTimeout(() => first().focus({ preventScroll: true }), 350);
     }
   }).observe(menu, { attributes: true, attributeFilter: ['class'] });
   document.addEventListener('keydown', e => {
@@ -210,7 +221,7 @@
   const tick = '<span>仕組みを、<em>つくろう。</em></span>';
   // フッターのリンクは「知る」「遊ぶ・学ぶ」「つながる」の 3 つに分ける
   const FOOT_GROUPS = [
-    { en: 'Explore', ja: '知る', links: [['about.html', '麻経とは'], ['report.html', '2026 年の活動報告'], ['azakei.html', 'AZAKEI として'], ['contests.html', '各種コンテスト'], ['festival.html', '文化祭'], ['activities.html', '活動風景・日常'], ['events.html', '日程・イベント']] },
+    { en: 'Explore', ja: '知る', links: [['about.html', '麻経とは'], ['report.html', '2026 年の活動報告'], ['azakei.html', 'AZAKEI として'], ['contests.html', '各種コンテスト'], ['junbi.html', '次の麻布経済展'], ['festival.html', '文化祭'], ['activities.html', '活動風景・日常'], ['events.html', '日程・イベント']] },
     { en: 'Play', ja: '遊ぶ・学ぶ', links: [['quiz.html', '経済のあそび場'], ['diagnosis.html', 'エコノミスト診断'], ['sim.html', '経済ラボ'], ['sekkeishitsu.html', 'AZAKEI 設計室'], ['renshu.html', 'コンテスト練習室'], ['rosen.html', '経済の路線図'], ['hakubutsu.html', '夜の、仕組み博物館'], ['satsu.html', '絵巻 1 枚のお札の、長い一日'], ['monogatari.html', '物語 200 人と、1 つの教室'], ['sekai.html', '決め方の図鑑'], ['taiken.html', '動く展示'], ['glossary.html', '経済用語ミニ辞典'], ['vote.html', '文化祭投票']] },
     { en: 'Connect', ja: 'つながる', links: [['contact.html', 'お問い合わせ'], ['sponsor.html', '協賛のご案内'], ['press.html', '取材・報道のみなさまへ'], ...sns.map(s => [s.url, s.name, s.handle])] }
   ];

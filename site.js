@@ -509,7 +509,7 @@ try {
 
   /* ---- ④ 下層ページの見出しに写真 ---- */
   const PHOTO = {
-    'about.html': 'members.jpg', 'azakei.html': 'photos/board-special.jpg', 'activities.html': 'photos/setup.jpg', 'contests.html': 'photos/star-bills.jpg', 'renshu.html': 'photos/rules-posters.jpg', 'sekkeishitsu.html': 'photos/star-bills.jpg',
+    'about.html': 'members.jpg', 'azakei.html': 'photos/board-special.jpg', 'activities.html': 'photos/setup.jpg', 'contests.html': 'photos/star-bills.jpg', 'junbi.html': 'photos/setup.jpg', 'renshu.html': 'photos/rules-posters.jpg', 'sekkeishitsu.html': 'photos/star-bills.jpg',
     'events.html': 'photos/balloons.jpg', 'festival.html': 'photos/hallway-wave.jpg', 'vote.html': 'photos/hallway-game.jpg',
     'sponsor.html': 'photos/room-paper.jpg', 'report.html': 'photos/room-diagnosis.jpg', 'contact.html': 'photos/star-door.jpg', 'diagnosis.html': 'photos/room-diagnosis.jpg',
     'en-diagnosis.html': 'photos/room-diagnosis.jpg', 'quiz.html': 'photos/board-millionaire.jpg', 'sim.html': 'photos/board-special.jpg', 'glossary.html': 'photos/rules-posters.jpg', '404.html': 'photos/entrance.jpg'
@@ -634,7 +634,7 @@ try {
       ? { u: ['days', 'hours', 'min', 'sec'], foot: 'Until opening day, May 1, 2027 (dates are provisional)', more: 'About the exhibition →' }
       : { u: ['日', '時間', '分', '秒'], foot: '2027 年 5 月 1 日の開幕日まで（日程は予定です）', more: '展示の内容を見る →' };
     cd.innerHTML = `
-      <div class="cd-head"><p>Next Festival</p><h2>${cd.dataset.title}</h2></div>
+      <div class="cd-head"><p>開幕まで</p><h2>${cd.dataset.title}</h2></div>
       <div class="cd-digits" role="timer" aria-live="off">
         <div class="cd-unit"><b data-u="d">0</b><small>${L.u[0]}</small></div>
         <div class="cd-unit"><b data-u="h">00</b><small>${L.u[1]}</small></div>
@@ -1066,7 +1066,7 @@ try {
 (function() {
   const page = location.pathname.split('/').pop() || 'index.html';
   const CAT = {
-    know: ['about.html', 'report.html', 'azakei.html', 'festival.html', 'activities.html', 'glossary.html'],
+    know: ['about.html', 'report.html', 'azakei.html', 'festival.html', 'junbi.html', 'activities.html', 'glossary.html'],
     challenge: ['contests.html', 'events.html'],
     join: ['diagnosis.html', 'quiz.html', 'sim.html', 'renshu.html', 'sekkeishitsu.html', 'vote.html', 'sponsor.html', 'contact.html']
   };
@@ -1418,7 +1418,7 @@ try {
 /* 「1 分でわかる麻経」スライド：[data-deck] を押したとき・#deck で来たときだけ deck.js を読みこむ */
 (function() {
   let loading = null;
-  const V = '20261227b';
+  const V = '20261228a';
   const css = () => new Promise(ok => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'deck.css?v=' + V; l.onload = l.onerror = ok; document.head.appendChild(l); });
   const js = () => new Promise((ok, ng) => { const s = document.createElement('script'); s.src = 'deck.js?v=' + V; s.onload = ok; s.onerror = ng; document.body.appendChild(s); });
   const load = () => loading || (loading = Promise.all([css(), js()]).catch(e => { loading = null; throw e; }));
@@ -1437,14 +1437,14 @@ try {
   if (!['quiz.html', 'sim.html', 'glossary.html', 'festival.html'].includes(page)) return;
   const c = document.querySelector('.page-hero .container'); if (!c) return;
   const p = document.createElement('p'); p.className = 'tour-go is-ph';
-  p.innerHTML = '<button type="button" data-tour><span class="tour-face" aria-hidden="true">札</span>お札マンと、このページを回る<span aria-hidden="true">→</span></button>';
+  p.innerHTML = '<button type="button" data-tour><span class="tour-face" aria-hidden="true">案</span>案内つきで、このページを回る<span aria-hidden="true">→</span></button>';
   c.appendChild(p);
 })();
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-tour]'); if (!b) return;
   e.preventDefault();
   if (window.AZAKEI_TOUR) { window.AZAKEI_TOUR.start(); return; }
-  const s = document.createElement('script'); s.src = 'tour.js?v=20261227b'; s.onload = () => window.AZAKEI_TOUR && window.AZAKEI_TOUR.start(); document.body.appendChild(s);
+  const s = document.createElement('script'); s.src = 'tour.js?v=20261228a'; s.onload = () => window.AZAKEI_TOUR && window.AZAKEI_TOUR.start(); document.body.appendChild(s);
 });
 
 /* [data-until="YYYY-MM-DD"]：その日まで「あと ○ 日」を出す（過ぎたら出さない） */

@@ -10013,3 +10013,26 @@ html.curtain-pending.cseal::after { content: var(--cseal); font-family: 'Shippor
 @media print { .dy-more { display: none; } }
 #asobu #wordmap + *, #asobu #glCards { margin-top: 20px; }
 html[data-theme] .bm-sec .section-head .lead { color: rgba(243, 238, 228, .82); }
+
+/* 目次の「まずはこれ／もっと見る」と、スマホで閉じる説明（2026-12-27） */
+.si-list:not(.is-all) .si-group.is-more { display: none; }
+.si-g-first .si-group-head::before { background: #d9bb7e; }
+.si-more { margin: 24px 0 0; }
+.si-more button { min-height: 48px; padding: 12px 26px; border: 1px solid rgba(217, 187, 126, .55); border-radius: 999px; background: transparent; color: #ece6da; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.si-more button:hover { background: rgba(217, 187, 126, .16); }
+.nav-panel ul:has(.nav-more) { grid-template-columns: 1fr 1fr; }
+.nav-panel ul:has(.nav-more) li:not(.is-sub) { grid-column: 1 / -1; }
+.nav-more { margin: 6px 12px 0; padding-top: 12px; border-top: 1px solid var(--color-border); font-size: 12px; font-weight: 700; color: var(--color-muted); }
+.nav-panel .is-sub a { display: block; padding: 8px 12px; }
+.nav-panel .is-sub a svg, .nav-panel .is-sub a small { display: none; }
+.nav-panel .is-sub a b { font-size: 13.5px; font-weight: 500; }
+.fold { margin-top: 20px; }
+.fold > summary { display: none; }
+@media (max-width: 760px) {
+  .fold { border: 1px solid var(--color-border); border-radius: 14px; }
+  .fold > summary { display: list-item; list-style-position: inside; padding: 16px 18px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .fold[open] { padding-bottom: 14px; }
+  .fold[open] > :not(summary) { margin-left: 12px; margin-right: 12px; }
+  .story .story-steps li, .story .story-steps li:first-child, .story .story-steps li:last-child { min-height: 48vh; }
+}
+.si-results[hidden] { display: none !important; }
